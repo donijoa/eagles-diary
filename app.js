@@ -10,10 +10,12 @@
      1. 상수 & 메타데이터
      ========================================================= */
 
-  var APP_VERSION = '1.0.0';
+  var APP_VERSION = '2.0.0';
   var LS_ENTRIES = 'eagles-diary.entries.v1';
   var LS_GAMES = 'eagles-diary.games-cache.v1';
   var LS_SCHEDULE = 'eagles-diary.schedule-2027-cache.v1';
+  var LS_STADIUMS = 'eagles-diary.stadiums-cache.v1';
+  var LS_GOODS = 'eagles-diary.goods.v1';
   var LS_PREFS = 'eagles-diary.prefs.v1';
   var DB_NAME = 'eagles-diary-db';
   var DB_VERSION = 1;
@@ -54,6 +56,21 @@
     '치킨', '핫도그', '피자', '떡볶이', '맥주', '컵라면',
     '김밥', '오징어', '츄러스', '아이스크림', '커피·음료', '편의점 간식'
   ];
+
+  /* v2: 가계부 항목 · 메이트 · 유니폼 · 굿즈 */
+  var EXPENSE_CATS = [
+    { key: 'ticket', label: '티켓', emoji: '🎫' },
+    { key: 'food', label: '먹거리', emoji: '🍗' },
+    { key: 'transport', label: '교통·주차', emoji: '🚌' },
+    { key: 'lodging', label: '숙박', emoji: '🏨' },
+    { key: 'goods', label: '유니폼·굿즈', emoji: '👕' },
+    { key: 'etc', label: '기타', emoji: '✨' }
+  ];
+
+  var MATE_PRESETS = ['혼관', '가족', '친구', '연인'];
+  var UNIFORM_PRESETS = ['홈', '원정', '오렌지', '검정/어센틱', '스페셜', '사복'];
+  var GOODS_CATS = ['유니폼', '응원용품', '인형·키링', '의류', '기타'];
+  var GOODS_PHOTO_PREFIX = 'goods:';
 
   var RESULT_META = {
     '승': { cls: 'win', label: '승', short: '승' },
@@ -146,11 +163,18 @@
     tab: 'home',
     entries: [],
     photos: new Map(),          // photoId -> { id, entryId, dataUrl, createdAt }
+    goods: [],                  // 굿즈 컬렉션 (v2)
     games: null,
     gamesSource: 'loading',     // network | cache | fallback | loading
     gamesAt: null,
     gamesLoading: false,
     schedule: null,             // 2027 정규시즌 일정 (data/schedule-2027.json)
+    stadiums: null,             // 구장 가이드 (data/stadiums.json)
+    stadiumsSource: 'loading',  // network | cache | loading
+    stadiumSel: 'daejeon',
+    djFloor: 'all',             // 대전 층·존 필터
+    djZone: null,               // 지도에서 고른 존 (내 자리 핀)
+    logMode: 'entries',         // 기록장: entries | goods
     prefs: { calView: 'calendar', lastBackupAt: null },
     calMonth: { y: 0, m: 0 },
     calSelected: null,
@@ -160,9 +184,11 @@
     logSort: 'newest',
     logQuery: '',
     editing: null,              // { mode, entryId, draft, photos:[], removedPhotoIds:[] }
+    goodsEditing: null,         // { mode, id, draft, photo, removedPhotoId }
     detailId: null,
     lightbox: { photos: [], index: 0 },
     foodPool: FOOD_TAGS.slice(),
+    imgCache: {},
     deferredInstall: null
   };
 
@@ -229,6 +255,82 @@
   function fmtGb(v) {
     if (v === null || v === undefined || v === '' || isNaN(Number(v))) return '—';
     return Number(v).toFixed(1);
+  }
+
+  function fmtWon(v) {
+    var n = Number(v);
+    if (!isFinite(n) || n <= 0) return '0원';
+    return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '원';
+  }
+
+  function parseWonInput(v) {
+    var s = String(v === null || v === undefined ? '' : v).replace(/[^0-9]/g, '');
+    if (s === '') return 0;
+    var n = Number(s);
+    if (!isFinite(n) || n < 0) return 0;
+    return Math.min(Math.floor(n), 999999999);
+  }
+
+  function normalizeExpenses(raw) {
+    var src = (raw && typeof raw === 'object') ? raw : {};
+    var out = {};
+    EXPENSE_CATS.forEach(function (c) {
+      var n = Number(src[c.key]);
+      out[c.key] = (isFinite(n) && n > 0) ? Math.round(n) : 0;
+    });
+    return out;
+  }
+
+  function entryExpenseTotal(e) {
+    if (!e || !e.expenses) return 0;
+    var t = 0;
+    EXPENSE_CATS.forEach(function (c) { t += Number(e.expenses[c.key]) || 0; });
+    return t;
+  }
+
+  function normalizeGoods(raw) {
+    var now = new Date().toISOString();
+    var g = Object.assign({
+      id: uid('g'),
+      name: '',
+      category: '기타',
+      price: 0,
+      purchaseDate: '',
+      memo: '',
+      photoId: '',
+      createdAt: now,
+      updatedAt: now
+    }, raw || {});
+    if (GOODS_CATS.indexOf(g.category) === -1) g.category = '기타';
+    g.name = String(g.name || '').trim().slice(0, 40);
+    var p = Number(g.price);
+    g.price = (isFinite(p) && p > 0) ? Math.round(p) : 0;
+    g.purchaseDate = /^\d{4}-\d{2}-\d{2}$/.test(String(g.purchaseDate || '')) ? String(g.purchaseDate) : '';
+    g.memo = String(g.memo || '').trim().slice(0, 80);
+    g.photoId = typeof g.photoId === 'string' ? g.photoId : '';
+    return g;
+  }
+
+  function loadGoods() {
+    try {
+      var raw = localStorage.getItem(LS_GOODS);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (err) {
+      console.warn('goods load failed', err);
+      return [];
+    }
+  }
+
+  function saveGoods() {
+    try {
+      localStorage.setItem(LS_GOODS, JSON.stringify(state.goods));
+      return true;
+    } catch (err) {
+      console.warn('goods save failed', err);
+      toast('저장 공간이 부족해 굿즈를 저장하지 못했어요');
+      return false;
+    }
   }
 
   function teamMeta(name) {
@@ -318,6 +420,9 @@
       oppScore: null,
       foodTags: [],
       foodNote: '',
+      mates: [],
+      uniform: '',
+      expenses: { ticket: 0, food: 0, transport: 0, lodging: 0, goods: 0, etc: 0 },
       memo: '',
       photoIds: [],
       createdAt: now,
@@ -330,6 +435,15 @@
     e.hanwhaScore = toScoreOrNull(e.hanwhaScore);
     e.oppScore = toScoreOrNull(e.oppScore);
     e.homeAway = e.homeAway === 'away' ? 'away' : 'home';
+    e.expenses = normalizeExpenses(e.expenses);
+    var mateArr = Array.isArray(e.mates) ? e.mates : (e.mates ? [e.mates] : []);
+    var seenMate = {};
+    e.mates = [];
+    mateArr.forEach(function (m) {
+      var v = String(m === null || m === undefined ? '' : m).trim().slice(0, 16);
+      if (v && !seenMate[v] && e.mates.length < 10) { seenMate[v] = true; e.mates.push(v); }
+    });
+    e.uniform = typeof e.uniform === 'string' ? e.uniform.trim().slice(0, 24) : '';
     return e;
   }
 
@@ -871,6 +985,257 @@
   }
 
   /* =========================================================
+     7-C. 구장 가이드 (data/stadiums.json)
+     ========================================================= */
+
+  function validateStadiumsData(d) {
+    return !!(d && Array.isArray(d.stadiums) && d.stadiums.length);
+  }
+
+  function initStadiumsSync() {
+    try {
+      var cached = JSON.parse(localStorage.getItem(LS_STADIUMS) || 'null');
+      if (cached && validateStadiumsData(cached.data)) {
+        state.stadiums = cached.data;
+        state.stadiumsSource = 'cache';
+      }
+    } catch (err) { /* ignore */ }
+  }
+
+  async function fetchStadiums(showToast) {
+    try {
+      var res = await fetch('./data/stadiums.json?ts=' + Date.now(), { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      var data = await res.json();
+      if (!validateStadiumsData(data)) throw new Error('invalid stadiums');
+      state.stadiums = data;
+      state.stadiumsSource = 'network';
+      try {
+        localStorage.setItem(LS_STADIUMS, JSON.stringify({ savedAt: new Date().toISOString(), data: data }));
+      } catch (err) { /* ignore */ }
+      if (state.tab === 'stadium') renderStadium();
+      if (showToast) toast('구장 정보를 불러왔어요');
+    } catch (err) {
+      console.warn('stadiums fetch failed', err);
+      if (state.tab === 'stadium') renderStadium();
+      if (showToast && !state.stadiums) toast('구장 정보를 불러오지 못했어요');
+    }
+  }
+
+  function getStadiumsData() {
+    var d = state.stadiums;
+    return validateStadiumsData(d) ? d : null;
+  }
+
+  function stadiumById(id) {
+    var d = getStadiumsData();
+    if (!d) return null;
+    for (var i = 0; i < d.stadiums.length; i++) {
+      if (d.stadiums[i].id === id) return d.stadiums[i];
+    }
+    return null;
+  }
+
+  var BP_DJ_GEO = {
+    '2f': { x: 8, y: 8, w: 168, h: 40, cx: 92, cy: 28, rx: 12, fs: 13 },
+    '4f': { x: 184, y: 8, w: 168, h: 40, cx: 268, cy: 28, rx: 12, fs: 13 },
+    'of': { x: 68, y: 54, w: 224, h: 56, cx: 180, cy: 82, rx: 16, fs: 15 },
+    '1b': { x: 242, y: 116, w: 110, h: 132, cx: 297, cy: 182, rx: 16, fs: 15 },
+    '3b': { x: 8, y: 116, w: 110, h: 132, cx: 63, cy: 182, rx: 16, fs: 15 },
+    'ext': { x: 8, y: 256, w: 106, h: 46, cx: 61, cy: 279, rx: 14, fs: 13 },
+    'c': { x: 122, y: 256, w: 116, h: 46, cx: 180, cy: 279, rx: 14, fs: 14 }
+  };
+
+  var BP_STD_GEO = {
+    'of': { x: 68, y: 8, w: 224, h: 54, cx: 180, cy: 35, rx: 16, fs: 15 },
+    '3b': { x: 8, y: 70, w: 110, h: 124, cx: 63, cy: 132, rx: 16, fs: 15 },
+    '1b': { x: 242, y: 70, w: 110, h: 124, cx: 297, cy: 132, rx: 16, fs: 15 },
+    'c': { x: 122, y: 202, w: 116, h: 46, cx: 180, cy: 225, rx: 14, fs: 14 }
+  };
+
+  function ballparkMapSvg(st, activeZoneId) {
+    var isDj = st.id === 'daejeon';
+    var geoMap = isDj ? BP_DJ_GEO : BP_STD_GEO;
+    var vh = isDj ? 310 : 258;
+    var s = '<svg class="bp-svg" viewBox="0 0 360 ' + vh + '" role="group" aria-label="' + esc((st.short || st.name) + ' 좌석 존 지도') + '">';
+    s += '<rect x="1" y="1" width="358" height="' + (vh - 2) + '" rx="22" fill="#FFFDF9" stroke="#2B2623" stroke-width="3"/>';
+    var dy = isDj ? 186 : 148;
+    var hy = isDj ? 244 : 198;
+    s += '<polygon points="180,' + hy + ' 238,' + dy + ' 180,' + (dy - 58) + ' 122,' + dy + '" fill="#FFF3EA" stroke="#2B2623" stroke-width="3" stroke-linejoin="round"/>';
+    s += '<polygon points="180,' + (hy - 22) + ' 216,' + dy + ' 180,' + (dy - 36) + ' 144,' + dy + '" fill="#DDF3E7" stroke="#2B2623" stroke-width="2" stroke-linejoin="round"/>';
+    s += '<circle cx="180" cy="' + dy + '" r="4" fill="#2B2623"/>';
+    s += '<circle cx="180" cy="' + hy + '" r="6" fill="#FF6B2B" stroke="#2B2623" stroke-width="2.5"/>';
+    s += '<text x="180" y="' + (hy + 18) + '" text-anchor="middle" font-size="9" font-weight="800" fill="#7A5A43">홈</text>';
+    s += '<rect x="234" y="' + (dy - 4) + '" width="8" height="8" fill="#FFD166" stroke="#2B2623" stroke-width="1.8" transform="rotate(45 238 ' + dy + ')"/>';
+    s += '<rect x="176" y="' + (dy - 62) + '" width="8" height="8" fill="#FFD166" stroke="#2B2623" stroke-width="1.8" transform="rotate(45 180 ' + (dy - 58) + ')"/>';
+    s += '<rect x="118" y="' + (dy - 4) + '" width="8" height="8" fill="#FFD166" stroke="#2B2623" stroke-width="1.8" transform="rotate(45 122 ' + dy + ')"/>';
+    (st.zones || []).forEach(function (z) {
+      var g = geoMap[z.id];
+      if (!g) return;
+      var on = z.id === activeZoneId;
+      var fill = on ? '#FF6B2B' : (z.id === 'of' ? '#DDF3E7' : '#FFE3D1');
+      var txt = on ? '#FFFFFF' : '#2B2623';
+      s += '<g class="bp-zone' + (on ? ' active' : '') + '" data-action="' + (isDj ? 'dj-zone' : 'st-zone') + '" data-zone="' + esc(z.id) + '" role="button" tabindex="0" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc(z.label + ' — ' + (z.tip || '')) + '">';
+      s += '<title>' + esc(z.label) + '</title>';
+      s += '<rect x="' + g.x + '" y="' + g.y + '" width="' + g.w + '" height="' + g.h + '" rx="' + g.rx + '" fill="' + fill + '" stroke="#2B2623" stroke-width="3"/>';
+      if (on && g.h <= 46) {
+        s += '<circle cx="' + (g.x + 14) + '" cy="' + g.cy + '" r="5" fill="#FFFDF9" stroke="#2B2623" stroke-width="2"/>';
+        s += '<text x="' + (g.cx + 8) + '" y="' + (g.cy + 4.5) + '" text-anchor="middle" font-size="' + g.fs + '" font-weight="900" fill="' + txt + '">' + esc(z.label) + '</text>';
+      } else if (on) {
+        s += '<circle cx="' + g.cx + '" cy="' + (g.cy - 12) + '" r="10" fill="#FFFDF9" stroke="#2B2623" stroke-width="2.5"/>';
+        s += '<circle cx="' + g.cx + '" cy="' + (g.cy - 12) + '" r="4" fill="#2B2623"/>';
+        s += '<text x="' + g.cx + '" y="' + (g.cy + 17) + '" text-anchor="middle" font-size="' + g.fs + '" font-weight="900" fill="' + txt + '">' + esc(z.label) + '</text>';
+      } else {
+        s += '<text x="' + g.cx + '" y="' + (g.cy + 4.5) + '" text-anchor="middle" font-size="' + g.fs + '" font-weight="900" fill="' + txt + '">' + esc(z.label) + '</text>';
+      }
+      s += '</g>';
+    });
+    if (isDj) {
+      s += '<rect x="242" y="256" width="110" height="46" rx="14" fill="#FFF1C9" stroke="#2B2623" stroke-width="3"/>';
+      s += '<text x="297" y="284" text-anchor="middle" font-size="13" font-weight="900" fill="#2B2623">🦅 이글스</text>';
+    }
+    s += '</svg>';
+    return s;
+  }
+
+  function storeCardHtml(store, floorLabel) {
+    var html = '<div class="store-card' + (store.place ? ' place' : '') + '">';
+    html += '<div class="store-top"><b class="store-name">' + esc(store.name) + '</b><span class="store-floor">' + esc(floorLabel) + '</span></div>';
+    if (store.note) html += '<div class="store-note">' + esc(store.note) + '</div>';
+    if (store.menu && store.menu.length) {
+      html += '<div class="store-menu">';
+      store.menu.forEach(function (m) {
+        html += '<div class="menu-row"><span>' + esc(m.name) + '</span><b>' + fmtWon(m.price) + '</b></div>';
+      });
+      html += '</div>';
+    }
+    html += '</div>';
+    return html;
+  }
+
+  function stadiumHeaderHtml(st) {
+    var html = '<section class="card stadium-head-card">';
+    html += '<span class="stadium-home-pill">' + (st.home ? '🏠 HOME' : '🚌 원정') + '</span>';
+    html += '<h2 class="sh-name">' + esc(st.name) + '</h2>';
+    html += '<p class="sh-team">🦅 ' + esc(st.team || '') + (st.opened ? ' · ' + esc(st.opened) : '') + '</p>';
+    html += '<p class="sh-summary">' + esc(st.summary || '') + '</p>';
+    html += '<div class="sh-info">';
+    if (st.address) html += '<div class="sh-info-row"><span aria-hidden="true">📍</span><span>' + esc(st.address) + '</span></div>';
+    (st.transit || []).forEach(function (t) {
+      html += '<div class="sh-info-row"><span aria-hidden="true">🚇</span><span>' + esc(t) + '</span></div>';
+    });
+    html += '</div>';
+    var badges = [];
+    if (st.qrOrder) badges.push('<span class="chip chip-soft">📱 QR / 키오스크 주문 가능</span>');
+    if (badges.length) html += '<div class="sh-badges">' + badges.join('') + '</div>';
+    if (st.note) html += '<div class="sh-note' + (st.id === 'jamsil' ? ' warn' : '') + '">' + (st.id === 'jamsil' ? '⚠️ ' : '💡 ') + esc(st.note) + '</div>';
+    html += '</section>';
+    return html;
+  }
+
+  function stadiumLinksHtml(st) {
+    if (!st.links || !st.links.length) return '';
+    var html = '<section class="card"><h2 class="section-title" style="margin-bottom:10px">🔗 시야·먹거리 더 알아보기</h2><div class="link-list">';
+    st.links.forEach(function (l) {
+      html += '<a class="ext-link" href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer"><span>' + esc(l.label) + '</span><span aria-hidden="true">↗</span></a>';
+    });
+    html += '</div></section>';
+    return html;
+  }
+
+  function daejeonHtml(st) {
+    var floors = st.floors || [{ id: 'all', label: '전체' }];
+    var floorId = state.djFloor || 'all';
+    var floorLabels = {};
+    floors.forEach(function (f) { floorLabels[f.id] = f.label; });
+    var zone = null;
+    (st.zones || []).forEach(function (z) { if (z.id === state.djZone) zone = z; });
+    var html = '';
+
+    html += '<section class="card bp-card"><span class="card-tape" aria-hidden="true"></span>';
+    html += '<h2 class="section-title">🗺️ 좌석·먹거리 존 지도</h2>';
+    html += '<p class="bp-hint">존을 누르면 <b>내 자리 📍</b> 핀과 가까운 매장이 자동으로 골라져요</p>';
+    html += '<div class="bp-map">' + ballparkMapSvg(st, state.djZone) + '</div>';
+    html += '<div class="bp-pin-banner' + (zone ? ' has-pin' : '') + '" id="djPinBanner">' + (zone ? '📍 <b>내 자리: ' + esc(zone.label) + '</b> · ' + esc(zone.tip) : '지도에서 존을 눌러 <b>내 자리</b>를 찍어 보세요') + '</div>';
+    html += '<div class="bp-floor-label">층·구역 필터</div>';
+    html += '<div class="chip-row bp-floors" id="djFloors" role="group" aria-label="층·구역 필터">';
+    floors.forEach(function (f) {
+      var on = f.id === floorId;
+      html += '<button type="button" class="chip-btn' + (on ? ' selected' : '') + '" data-action="dj-floor" data-floor="' + esc(f.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(f.label) + '</button>';
+    });
+    html += '</div></section>';
+
+    var stores = (st.stores || []).filter(function (s) { return floorId === 'all' || s.floor === floorId; });
+    html += '<section class="card" id="djStores"><div class="stores-head"><h2 class="section-title">🍗 ' + (floorId === 'all' ? '전체 매장' : '내 자리 가까운 매장') + '</h2><span class="stat-pill">' + stores.length + '곳</span></div>';
+    if (floorId !== 'all') html += '<p class="stores-sub">📍 ' + esc(floorLabels[floorId] || floorId) + (zone ? ' · 내 자리: ' + esc(zone.label) : '') + ' 기준 · 2026 시즌 가격</p>';
+    else html += '<p class="stores-sub">층 필터를 누르면 그 층 매장만 볼 수 있어요 · 2026 시즌 가격</p>';
+    if (!stores.length) html += '<div class="inline-empty"><span>이 층에 등록된 매장이 없어요.</span></div>';
+    html += '<div class="store-list">';
+    stores.forEach(function (s) { html += storeCardHtml(s, floorLabels[s.floor] || ''); });
+    html += '</div>';
+    html += '<p class="note-text">존별 가장 가까운 매장은 참고용 안내예요. 매장·메뉴·가격은 2026 시즌 기준이고 바뀔 수 있어요.</p>';
+    html += '</section>';
+
+    html += '<section class="card"><h2 class="section-title" style="margin-bottom:10px">🎫 좌석 등급</h2><div class="chip-grid">';
+    (st.seatTiers || []).forEach(function (t) { html += '<span class="chip chip-soft">' + esc(t) + '</span>'; });
+    html += '</div></section>';
+    html += stadiumLinksHtml(st);
+    return html;
+  }
+
+  function otherStadiumHtml(st) {
+    var zone = null;
+    (st.zones || []).forEach(function (z) { if (z.id === state.djZone) zone = z; });
+    var html = '';
+    html += '<section class="card bp-card"><h2 class="section-title">🗺️ 좌석 존 지도</h2>';
+    html += '<p class="bp-hint">존을 누르면 <b>내 자리 📍</b> 팁을 보여줘요</p>';
+    html += '<div class="bp-map">' + ballparkMapSvg(st, state.djZone) + '</div>';
+    html += '<div class="bp-pin-banner' + (zone ? ' has-pin' : '') + '">' + (zone ? '📍 <b>내 자리: ' + esc(zone.label) + '</b> · ' + esc(zone.tip) : '지도에서 존을 눌러 <b>내 자리</b> 팁을 확인해 보세요') + '</div>';
+    if (st.seatTiers && st.seatTiers.length) {
+      html += '<div class="bp-floor-label">좌석 정보</div><div class="chip-grid">';
+      st.seatTiers.forEach(function (t) { html += '<span class="chip chip-soft">' + esc(t) + '</span>'; });
+      html += '</div>';
+    }
+    html += '</section>';
+    html += '<section class="card"><div class="stores-head"><h2 class="section-title">🍗 대표 먹거리</h2><span class="chip">2026 기준 · 변동 가능</span></div>';
+    html += '<div class="food-list">';
+    (st.foods || []).forEach(function (f) {
+      html += '<div class="food-item"><span class="food-emoji" aria-hidden="true">🍽️</span><div class="food-item-main"><div class="food-name">' + esc(f.name) + '</div>' + (f.note ? '<div class="food-note">' + esc(f.note) + '</div>' : '') + '</div></div>';
+    });
+    if (!(st.foods || []).length) html += '<div class="inline-empty"><span>등록된 대표 먹거리가 아직 없어요.</span></div>';
+    html += '</div><p class="note-text">매장·메뉴·가격은 2026 시즌 기준이고 2027 시즌에는 바뀔 수 있어요.</p></section>';
+    html += stadiumLinksHtml(st);
+    return html;
+  }
+
+  function renderStadium() {
+    var el = $('#view-stadium');
+    if (!el) return;
+    var data = getStadiumsData();
+    if (!data) {
+      el.innerHTML = '<div class="page-head"><div><h1 class="page-title">🏟️ 구장 가이드</h1><p class="page-sub">직관 전에 좌석·먹거리·시야를 미리 체크!</p></div></div>' +
+        '<div class="card"><div class="empty-state">' + suriSvg('home', 'empty-suri sm', '') + '구장 정보를 아직 불러오지 못했어요.<br><button class="btn btn-sm btn-soft mt-8" type="button" data-action="refresh-stadiums">🔄 다시 불러오기</button></div></div>';
+      return;
+    }
+    var list = data.stadiums;
+    var st = stadiumById(state.stadiumSel) || list[0];
+    if (!st) return;
+    state.stadiumSel = st.id;
+    var badge = data.badge || '2026 시즌 기준 · 2027 변경분 추후 업데이트';
+    var html = '<div class="page-head"><div><h1 class="page-title">🏟️ 구장 가이드</h1><p class="page-sub">직관 전에 좌석·먹거리·시야를 미리 체크!</p></div></div>';
+    html += '<div class="asof-pill" role="note">📌 ' + esc(badge) + '</div>';
+    html += '<div class="chip-row stadium-picker" role="group" aria-label="구장 선택">';
+    list.forEach(function (s) {
+      var on = s.id === st.id;
+      html += '<button type="button" class="chip-btn' + (on ? ' selected' : '') + '" data-action="stadium-select" data-stadium="' + esc(s.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + (s.home ? '🏠 ' : '') + esc(s.short || s.name) + (s.home ? ' HOME' : '') + '</button>';
+    });
+    html += '</div>';
+    html += stadiumHeaderHtml(st);
+    html += st.id === 'daejeon' ? daejeonHtml(st) : otherStadiumHtml(st);
+    el.innerHTML = html;
+  }
+
+  /* =========================================================
      8. 홈 화면
      ========================================================= */
 
@@ -1089,6 +1454,14 @@
 
     if (e.hanwhaPitcher || e.oppPitcher) {
       html += '<div class="entry-meta-row"><span>⚾ 한화 선발 <b>' + esc(e.hanwhaPitcher || '미정') + '</b></span><span>상대 선발 <b>' + esc(e.oppPitcher || '미정') + '</b></span></div>';
+    }
+    var extraExp = entryExpenseTotal(e);
+    if ((e.mates && e.mates.length) || e.uniform || extraExp > 0) {
+      html += '<div class="entry-extra">';
+      if (e.mates && e.mates.length) html += '<span class="extra-chip">👥 ' + esc(e.mates.join(', ')) + '</span>';
+      if (e.uniform) html += '<span class="extra-chip">👕 ' + esc(e.uniform) + '</span>';
+      if (extraExp > 0) html += '<span class="extra-chip exp">💸 ' + fmtWon(extraExp) + '</span>';
+      html += '</div>';
     }
     if ((e.foodTags && e.foodTags.length) || e.foodNote) {
       html += '<div class="entry-food"><img class="suri-svg food-suri" src="./assets/svg/suri-chimaek.svg" alt="치맥 수리" draggable="false">';
@@ -1344,11 +1717,70 @@
     return sortEntries(list, state.logSort);
   }
 
+  function logModeSegHtml() {
+    var m = state.logMode === 'goods' ? 'goods' : 'entries';
+    return '<div class="log-mode-row"><div class="seg log-mode-seg" role="group" aria-label="기록장 보기 방식">' +
+      '<button type="button" data-action="log-mode" data-mode="entries" class="' + (m === 'entries' ? 'active' : '') + '" aria-pressed="' + (m === 'entries' ? 'true' : 'false') + '">📖 직관 기록</button>' +
+      '<button type="button" data-action="log-mode" data-mode="goods" class="' + (m === 'goods' ? 'active' : '') + '" aria-pressed="' + (m === 'goods' ? 'true' : 'false') + '">🎁 굿즈</button>' +
+      '</div></div>';
+  }
+
+  function goodsCollectionHtml() {
+    var total = 0;
+    var counts = {};
+    state.goods.forEach(function (g) {
+      total += Number(g.price) || 0;
+      counts[g.category] = (counts[g.category] || 0) + 1;
+    });
+    var html = '<section class="card goods-summary"><span class="card-tape" aria-hidden="true"></span>';
+    html += '<div class="goods-summary-top"><div><div class="gs-label">🎁 내 굿즈 컬렉션</div><div class="gs-total">' + fmtWon(total) + '</div><div class="gs-sub">' + state.goods.length + '개 아이템' + (state.goods.length ? ' · 컬렉션 가치 합계' : '') + '</div></div>';
+    html += '<img class="suri-svg goods-suri" src="./assets/svg/suri-bread.svg" alt="식빵 수리" draggable="false"></div>';
+    if (state.goods.length) {
+      html += '<div class="goods-cat-row">';
+      GOODS_CATS.forEach(function (c) {
+        if (counts[c]) html += '<span class="chip chip-soft">' + esc(c) + ' ' + counts[c] + '</span>';
+      });
+      html += '</div>';
+    }
+    html += '<button class="btn btn-primary btn-block mt-8" type="button" data-action="add-goods">＋ 굿즈 추가</button>';
+    html += '</section>';
+    if (!state.goods.length) {
+      html += '<div class="card"><div class="empty-state">' + suriSvg('bread', 'empty-suri sm', '') + '아직 등록한 굿즈가 없어요.<br>유니폼·응원용품·키링을 모아 보세요!<br><span class="hint">유니폼으로 등록하면 직관 기록의 착용 유니폼 칩에도 떠요</span></div></div>';
+      return html;
+    }
+    var list = state.goods.slice().sort(function (a, b) {
+      var da = a.purchaseDate || a.createdAt || '';
+      var db = b.purchaseDate || b.createdAt || '';
+      if (da !== db) return da < db ? 1 : -1;
+      return 0;
+    });
+    html += '<div class="goods-grid">';
+    list.forEach(function (g) {
+      var p = g.photoId && state.photos.get(g.photoId);
+      html += '<article class="goods-card" data-action="edit-goods" data-id="' + esc(g.id) + '" tabindex="0" role="button" aria-label="' + esc(g.name) + ' 굿즈 수정">' +
+        '<div class="goods-thumb">' + (p ? '<img src="' + p.dataUrl + '" alt="' + esc(g.name) + ' 사진" loading="lazy">' : '<span class="goods-ph" aria-hidden="true">🎁</span>') + '<span class="goods-cat">' + esc(g.category) + '</span></div>' +
+        '<div class="goods-info"><div class="goods-name">' + esc(g.name) + '</div><div class="goods-price">' + fmtWon(g.price) + '</div>' +
+        (g.purchaseDate ? '<div class="goods-date">📅 ' + esc(g.purchaseDate) + '</div>' : '') +
+        (g.memo ? '<div class="goods-memo">' + esc(g.memo) + '</div>' : '') +
+        '</div>' +
+        '<button class="goods-del" type="button" data-action="delete-goods" data-id="' + esc(g.id) + '" aria-label="' + esc(g.name) + ' 삭제">✕</button>' +
+        '</article>';
+    });
+    html += '</div>';
+    return html;
+  }
+
   function renderLog() {
     var el = $('#view-log');
     if (!el) return;
     var counts = resultCounts(state.entries);
-    var html = '<div class="page-head"><div><h1 class="page-title">📖 기록장</h1><p class="page-sub">모은 직관을 한 장씩 넘겨 봐요</p></div></div>';
+    var isGoods = state.logMode === 'goods';
+    var html = '<div class="page-head"><div><h1 class="page-title">' + (isGoods ? '🎁 굿즈 컬렉션' : '📖 기록장') + '</h1><p class="page-sub">' + (isGoods ? '내가 모은 이글스 굿즈를 정리해 봐요' : '모은 직관을 한 장씩 넘겨 봐요') + '</p></div></div>';
+    html += logModeSegHtml();
+    if (isGoods) {
+      el.innerHTML = html + goodsCollectionHtml();
+      return;
+    }
     html += '<div class="log-top">' +
       '<span class="stat-pill">전체 <b>' + state.entries.length + '</b></span>' +
       '<span class="stat-pill win">승 <b>' + counts['승'] + '</b></span>' +
@@ -1456,6 +1888,94 @@
       '<div class="bar-track"><div class="bar-fill' + (blue ? ' blue' : '') + '" style="width:' + pct + '%"></div></div></div>';
   }
 
+  function mateBuckets(entries) {
+    var map = {};
+    (entries || []).forEach(function (e) {
+      var mates = Array.isArray(e.mates) ? e.mates : [];
+      mates.forEach(function (m) {
+        if (!m) return;
+        if (!map[m]) map[m] = { total: 0, w: 0, d: 0, l: 0, planned: 0 };
+        bucketAdd(map[m], entryResult(e));
+      });
+    });
+    return map;
+  }
+
+  function uniformBuckets(entries) {
+    var map = {};
+    (entries || []).forEach(function (e) {
+      var u = e.uniform ? String(e.uniform).trim() : '';
+      if (!u) return;
+      if (!map[u]) map[u] = { total: 0, w: 0, d: 0, l: 0, planned: 0 };
+      bucketAdd(map[u], entryResult(e));
+    });
+    return map;
+  }
+
+  function breakdownCardHtml(title, map, emptyMsg) {
+    var keys = Object.keys(map);
+    var html = '<section class="card"><h2 class="section-title" style="margin-bottom:12px">' + title + '</h2>';
+    if (!keys.length) html += '<div class="inline-empty">' + suriSvg('home', 'empty-suri sm', '') + '<span>' + emptyMsg + '</span></div>';
+    else html += barRowsHtml(map, 'plain');
+    html += '</section>';
+    return html;
+  }
+
+  function ledgerSummary(entries) {
+    var total = 0, expEntries = 0;
+    var byMonth = {}, byCat = {};
+    (entries || []).forEach(function (e) {
+      var t = entryExpenseTotal(e);
+      if (!t) return;
+      expEntries++;
+      total += t;
+      var ym = (e.date || '').slice(0, 7) || '날짜 미상';
+      byMonth[ym] = (byMonth[ym] || 0) + t;
+      EXPENSE_CATS.forEach(function (c) {
+        var v = e.expenses ? Number(e.expenses[c.key]) || 0 : 0;
+        if (v > 0) byCat[c.key] = (byCat[c.key] || 0) + v;
+      });
+    });
+    return { total: total, expEntries: expEntries, avg: expEntries ? Math.round(total / expEntries) : 0, byMonth: byMonth, byCat: byCat };
+  }
+
+  function ledgerCardHtml(entries) {
+    var s = ledgerSummary(entries);
+    var html = '<section class="card ledger-card"><h2 class="section-title">💸 가계부 요약</h2>';
+    if (!s.expEntries) {
+      html += '<div class="inline-empty">' + suriSvg('chimaek', 'empty-suri sm', '') + '<span>직관 기록에 <b>오늘 쓴 비용</b>을 적으면<br>여기에 총지출·월별·항목별 가계부가 모여요.</span></div></section>';
+      return html;
+    }
+    html += '<div class="ledger-totals">';
+    html += '<div class="ledger-tile main"><span class="lt-label">총 지출</span><b class="lt-val">' + fmtWon(s.total) + '</b></div>';
+    html += '<div class="ledger-tile"><span class="lt-label">경기당 평균</span><b class="lt-val">' + fmtWon(s.avg) + '</b><span class="lt-sub">지출 기록 ' + s.expEntries + '경기 기준</span></div>';
+    html += '</div>';
+
+    var months = Object.keys(s.byMonth).sort();
+    var maxM = 1;
+    months.forEach(function (k) { if (s.byMonth[k] > maxM) maxM = s.byMonth[k]; });
+    html += '<h3 class="ledger-sub">📅 월별 지출</h3>';
+    months.forEach(function (ym) {
+      var v = s.byMonth[ym];
+      var pct = Math.max(4, Math.round(v / maxM * 100));
+      var label = /^\d{4}-\d{2}$/.test(ym) ? (ym.slice(0, 4) + '.' + ym.slice(5, 7)) : ym;
+      html += '<div class="ledger-row"><div class="ledger-row-head"><span class="lr-label">' + esc(label) + '</span><b class="lr-val">' + fmtWon(v) + '</b></div><div class="bar-track ledger-track"><div class="bar-fill" style="width:' + pct + '%"></div></div></div>';
+    });
+
+    var cats = EXPENSE_CATS.filter(function (c) { return s.byCat[c.key]; }).sort(function (a, b) { return s.byCat[b.key] - s.byCat[a.key]; });
+    var maxC = 1;
+    cats.forEach(function (c) { if (s.byCat[c.key] > maxC) maxC = s.byCat[c.key]; });
+    html += '<h3 class="ledger-sub">🏷️ 항목별 지출</h3>';
+    cats.forEach(function (c) {
+      var v = s.byCat[c.key];
+      var pct = Math.max(4, Math.round(v / maxC * 100));
+      var share = Math.round(v / s.total * 100);
+      html += '<div class="ledger-row"><div class="ledger-row-head"><span class="lr-label">' + c.emoji + ' ' + esc(c.label) + '</span><span class="lr-right"><span class="lr-share">' + share + '%</span><b class="lr-val">' + fmtWon(v) + '</b></span></div><div class="bar-track ledger-track"><div class="bar-fill' + (c.key === 'goods' ? ' yellow' : (c.key === 'transport' ? ' blue' : '')) + '" style="width:' + pct + '%"></div></div></div>';
+    });
+    html += '</section>';
+    return html;
+  }
+
   function renderStats() {
     var el = $('#view-stats');
     if (!el) return;
@@ -1505,6 +2025,9 @@
     }
     html += '<p class="stats-hero-note">승률 = 승 ÷ (승 + 패) · 무승부와 예정 경기는 제외했어요</p></section>';
 
+    /* 시즌 리캡 카드 저장 */
+    html += '<div class="recap-cta"><button class="btn btn-primary btn-block" type="button" data-action="recap-card">✨ 시즌 리캡 카드 저장</button><p class="recap-cta-note">승률·연속 기록·최애 구장·총지출을 1080×1350 PNG 한 장으로!</p></div>';
+
     /* 구장/상대 집계 */
     var stadiums = {};
     var opps = {};
@@ -1553,6 +2076,13 @@
       splitRowHtml('홈', '🏠', ha.home, false) +
       splitRowHtml('원정', '🚌', ha.away, true) +
       '</section>';
+
+    /* 메이트별 · 유니폼별 승률 */
+    html += breakdownCardHtml('👥 메이트별 승률', mateBuckets(entries), '직관 기록에 <b>함께 간 사람</b>을 적으면 여기에 메이트별 승률이 모여요. 기록을 수정해 메이트를 골라 보세요!');
+    html += breakdownCardHtml('👕 유니폼별 승률', uniformBuckets(entries), '직관 기록에 <b>착용 유니폼</b>을 고르면 여기에 유니폼별 승률이 모여요. 어떤 유니폼이 이기는지 확인해 보세요!');
+
+    /* 가계부 요약 */
+    html += ledgerCardHtml(entries);
 
     /* 구장별 */
     html += '<section class="card"><h2 class="section-title" style="margin-bottom:12px">🏟️ 구장별 승률</h2>' + barRowsHtml(stadiums, 'stadium') + '</section>';
@@ -1717,6 +2247,86 @@
     }).join('');
   }
 
+  /* v2: 함께 간 사람(메이트) 칩 — 여러 명 선택 가능 */
+  function renderMateChips() {
+    var wrap = $('#edMates');
+    if (!wrap || !state.editing) return;
+    var sel = state.editing.draft.mates || [];
+    var pool = MATE_PRESETS.slice();
+    sel.forEach(function (m) { if (pool.indexOf(m) === -1) pool.push(m); });
+    wrap.innerHTML = pool.map(function (name) {
+      var on = sel.indexOf(name) !== -1;
+      return '<button type="button" class="chip-btn' + (on ? ' selected' : '') + '" data-mate="' + esc(name) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + (on ? '✓ ' : '') + esc(name) + '</button>';
+    }).join('');
+  }
+
+  function addCustomMate() {
+    if (!state.editing) return;
+    var inp = $('#edMateCustom');
+    var v = inp.value.trim().replace(/\s+/g, ' ').slice(0, 16);
+    if (!v) return;
+    var arr = state.editing.draft.mates || [];
+    if (arr.indexOf(v) === -1 && arr.length < 10) arr.push(v);
+    state.editing.draft.mates = arr;
+    inp.value = '';
+    renderMateChips();
+  }
+
+  /* v2: 착용 유니폼 칩 — 기본 프리셋 + 굿즈 컬렉션의 '유니폼' 아이템 */
+  function renderUniformChips() {
+    var wrap = $('#edUniform');
+    if (!wrap || !state.editing) return;
+    var cur = state.editing.draft.uniform || '';
+    var pool = UNIFORM_PRESETS.slice();
+    var goodsUniforms = {};
+    state.goods.forEach(function (g) {
+      if (g.category === '유니폼' && g.name && pool.indexOf(g.name) === -1) {
+        pool.push(g.name);
+        goodsUniforms[g.name] = true;
+      }
+    });
+    if (cur && pool.indexOf(cur) === -1) pool.push(cur);
+    wrap.innerHTML = pool.map(function (name) {
+      var on = name === cur;
+      return '<button type="button" class="chip-btn' + (on ? ' selected' : '') + '" data-uniform="' + esc(name) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + (on ? '✓ ' : '') + (goodsUniforms[name] ? '🎽 ' : '') + esc(name) + '</button>';
+    }).join('');
+  }
+
+  function addCustomUniform() {
+    if (!state.editing) return;
+    var inp = $('#edUniformCustom');
+    var v = inp.value.trim().replace(/\s+/g, ' ').slice(0, 24);
+    if (!v) return;
+    state.editing.draft.uniform = v;
+    inp.value = '';
+    renderUniformChips();
+  }
+
+  /* v2: 오늘 쓴 비용 입력 읽기 · 합계 라벨 */
+  function readExpenseInputs() {
+    var out = {};
+    EXPENSE_CATS.forEach(function (c) {
+      var inp = document.querySelector('#entryForm [data-exp="' + c.key + '"]');
+      out[c.key] = inp ? parseWonInput(inp.value) : 0;
+    });
+    return normalizeExpenses(out);
+  }
+
+  function updateExpenseTotalLabel() {
+    var label = $('#edExpenseTotalLabel');
+    if (!label) return;
+    label.textContent = fmtWon(entryExpenseTotal({ expenses: readExpenseInputs() }));
+  }
+
+  function fillExpenseInputs(exp) {
+    var e = normalizeExpenses(exp);
+    EXPENSE_CATS.forEach(function (c) {
+      var inp = document.querySelector('#entryForm [data-exp="' + c.key + '"]');
+      if (inp) inp.value = e[c.key] > 0 ? String(e[c.key]) : '';
+    });
+    updateExpenseTotalLabel();
+  }
+
   function renderEditorPhotos() {
     var wrap = $('#edPhotos');
     if (!wrap || !state.editing) return;
@@ -1797,12 +2407,19 @@
     $('#edFoodNote').value = draft.foodNote || '';
     $('#edMemo').value = draft.memo || '';
     $('#edFoodCustom').value = '';
+    $('#edMateCustom').value = '';
+    $('#edUniformCustom').value = '';
     $('#edPhotoStatus').textContent = '';
     setStadiumValue(draft.stadium || STADIUMS[0].name);
     renderOpponentChips();
     renderHomeAwaySeg();
     renderStickerGrid();
     renderFoodChips();
+    renderMateChips();
+    renderUniformChips();
+    fillExpenseInputs(draft.expenses);
+    var expDetails = $('#edExpenseDetails');
+    if (expDetails) expDetails.open = entryExpenseTotal(draft) > 0;
     renderEditorPhotos();
     updateResultPreview();
     openOverlay('#editorOverlay');
@@ -1885,6 +2502,9 @@
       oppScore: b,
       foodTags: draft.foodTags.slice(),
       foodNote: $('#edFoodNote').value.trim(),
+      mates: (draft.mates || []).slice(),
+      uniform: draft.uniform || '',
+      expenses: readExpenseInputs(),
       memo: $('#edMemo').value.trim(),
       sticker: ed.stickerAuto ? '' : (stickerById(draft.sticker) ? draft.sticker : ''),
       photoIds: ed.photos.map(function (p) { return p.id; }),
@@ -1982,7 +2602,19 @@
     html += dlTile('🎫 좌석', seat || '미입력');
     html += dlTile('⚾ 한화 선발', e.hanwhaPitcher || '미정');
     html += dlTile('⚾ 상대 선발', e.oppPitcher || '미정');
+    if (e.mates && e.mates.length) html += dlTile('👥 함께 간 사람', e.mates.join(', '));
+    if (e.uniform) html += dlTile('👕 착용 유니폼', e.uniform);
     html += '</div>';
+
+    var expTotal = entryExpenseTotal(e);
+    if (expTotal > 0) {
+      html += '<div class="detail-section"><h3>💸 오늘 쓴 비용 <span class="exp-total-inline">' + fmtWon(expTotal) + '</span></h3><div class="exp-breakdown">';
+      EXPENSE_CATS.forEach(function (c) {
+        var v = e.expenses ? Number(e.expenses[c.key]) || 0 : 0;
+        if (v > 0) html += '<div class="exp-chip"><span>' + c.emoji + ' ' + esc(c.label) + '</span><b>' + fmtWon(v) + '</b></div>';
+      });
+      html += '</div></div>';
+    }
 
     if ((e.foodTags && e.foodTags.length) || e.foodNote) {
       html += '<div class="detail-section"><h3>🍗 먹거리 <img class="emoji-svg" src="./assets/svg/suri-chimaek.svg" alt="치맥 수리" draggable="false"></h3><div class="entry-food">';
@@ -2003,6 +2635,10 @@
       });
       html += '</div></div>';
     }
+    html += '<div class="detail-share">' +
+      '<button class="btn btn-primary btn-block" type="button" data-action="share-card" data-id="' + esc(e.id) + '">🎟️ 공유 카드 저장</button>' +
+      '<button class="btn btn-soft btn-block mt-8' + (canNativeShare() ? '' : ' hidden') + '" type="button" data-action="share-card-native" data-id="' + esc(e.id) + '">📤 공유하기</button>' +
+      '<p class="share-note">1080×1350 PNG로 저장돼요 · 인스타·블로그에 올리기 좋아요</p></div>';
     body.innerHTML = html;
     body.scrollTop = 0;
   }
@@ -2029,12 +2665,765 @@
   }
 
   /* =========================================================
+     16-B. 굿즈 컬렉션 편집
+     ========================================================= */
+
+  function renderGoodsCatChips() {
+    var wrap = $('#gdCats');
+    if (!wrap || !state.goodsEditing) return;
+    var cur = state.goodsEditing.draft.category || '기타';
+    wrap.innerHTML = GOODS_CATS.map(function (c) {
+      var on = c === cur;
+      return '<button type="button" class="chip-btn' + (on ? ' selected' : '') + '" data-gcat="' + esc(c) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(c) + '</button>';
+    }).join('');
+  }
+
+  function renderGoodsPhoto() {
+    var wrap = $('#gdPhoto');
+    if (!wrap || !state.goodsEditing) return;
+    var p = state.goodsEditing.photo;
+    wrap.innerHTML = p
+      ? '<div class="photo-thumb"><img src="' + p.dataUrl + '" alt="굿즈 사진"><button type="button" class="photo-remove" data-remove-gphoto="1" aria-label="굿즈 사진 삭제">✕</button></div>'
+      : '';
+  }
+
+  function openGoodsEditor(opts) {
+    opts = opts || {};
+    var mode = 'new', id = null, draft, photo = null;
+    if (opts.id) {
+      var found = null;
+      for (var i = 0; i < state.goods.length; i++) {
+        if (state.goods[i].id === opts.id) { found = state.goods[i]; break; }
+      }
+      if (!found) { toast('굿즈를 찾을 수 없어요'); return; }
+      mode = 'edit';
+      id = found.id;
+      draft = normalizeGoods(found);
+      if (draft.photoId && state.photos.has(draft.photoId)) {
+        var p = state.photos.get(draft.photoId);
+        photo = { id: p.id, dataUrl: p.dataUrl, isNew: false };
+      }
+    } else {
+      draft = normalizeGoods({ id: uid('g'), category: '기타' });
+    }
+    state.goodsEditing = { mode: mode, id: id, draft: draft, photo: photo, removedPhotoId: null };
+
+    $('#goodsTitle').textContent = mode === 'edit' ? '굿즈 수정' : '굿즈 추가';
+    $('#gdDeleteBtn').classList.toggle('hidden', mode !== 'edit');
+    $('#gdName').value = draft.name || '';
+    $('#gdPrice').value = draft.price > 0 ? String(draft.price) : '';
+    $('#gdDate').value = draft.purchaseDate || '';
+    $('#gdMemo').value = draft.memo || '';
+    $('#gdPhotoStatus').textContent = '';
+    renderGoodsCatChips();
+    renderGoodsPhoto();
+    openOverlay('#goodsOverlay');
+    var body = $('#goodsForm');
+    if (body) body.scrollTop = 0;
+  }
+
+  function closeGoodsEditor() {
+    state.goodsEditing = null;
+    closeOverlay('#goodsOverlay');
+  }
+
+  async function handleGoodsPhotoFile(file) {
+    if (!state.goodsEditing || !file || !file.type || file.type.indexOf('image/') !== 0) return;
+    var status = $('#gdPhotoStatus');
+    if (status) status.textContent = '사진을 압축하는 중…';
+    try {
+      var dataUrl = await compressImage(file);
+      if (state.goodsEditing && dataUrl) {
+        var old = state.goodsEditing.photo;
+        if (old && !old.isNew) state.goodsEditing.removedPhotoId = old.id;
+        state.goodsEditing.photo = { id: uid('p'), dataUrl: dataUrl, isNew: true };
+        renderGoodsPhoto();
+        if (status) status.textContent = '사진을 추가했어요';
+      }
+    } catch (err) {
+      console.warn('goods photo compress failed', err);
+      if (status) status.textContent = '사진을 불러오지 못했어요';
+    }
+  }
+
+  async function saveGoodsFromForm() {
+    var ged = state.goodsEditing;
+    if (!ged) return;
+    var name = $('#gdName').value.trim().slice(0, 40);
+    if (!name) { toast('굿즈 이름을 입력해 주세요'); return; }
+    var nowIso = new Date().toISOString();
+    var g = normalizeGoods(Object.assign({}, ged.draft, {
+      id: ged.mode === 'edit' ? ged.id : uid('g'),
+      name: name,
+      category: ged.draft.category || '기타',
+      price: parseWonInput($('#gdPrice').value),
+      purchaseDate: $('#gdDate').value || '',
+      memo: $('#gdMemo').value.trim(),
+      createdAt: ged.mode === 'edit' ? (ged.draft.createdAt || nowIso) : nowIso,
+      updatedAt: nowIso
+    }));
+
+    /* 굿즈 사진: 새 사진이면 IndexedDB에 저장, 지운 사진은 삭제 */
+    try {
+      if (ged.photo && ged.photo.isNew) {
+        var rec = { id: ged.photo.id, entryId: GOODS_PHOTO_PREFIX + g.id, dataUrl: ged.photo.dataUrl, createdAt: nowIso, kind: 'goods' };
+        await photoPut(rec);
+        state.photos.set(rec.id, rec);
+        g.photoId = rec.id;
+      } else if (ged.photo && !ged.photo.isNew) {
+        g.photoId = ged.photo.id;
+      } else {
+        g.photoId = '';
+      }
+      if (ged.removedPhotoId && (!ged.photo || ged.photo.id !== ged.removedPhotoId)) {
+        try { await photoDelete(ged.removedPhotoId); } catch (err) { console.warn('goods photo delete failed', err); }
+        state.photos.delete(ged.removedPhotoId);
+      }
+    } catch (err) {
+      console.warn('goods photo save failed', err);
+      toast('굿즈 사진 저장에 실패해 사진 없이 저장했어요');
+      g.photoId = '';
+    }
+
+    var idx = -1;
+    for (var i = 0; i < state.goods.length; i++) {
+      if (state.goods[i].id === g.id) { idx = i; break; }
+    }
+    if (idx >= 0) state.goods[idx] = g; else state.goods.push(g);
+    saveGoods();
+
+    state.goodsEditing = null;
+    closeOverlay('#goodsOverlay');
+    renderCurrent();
+    updateSettingsSummary();
+    toast(ged.mode === 'edit' ? '굿즈를 수정했어요 ✨' : '굿즈를 추가했어요 🎁');
+  }
+
+  async function deleteGoodsById(id) {
+    var g = null;
+    for (var i = 0; i < state.goods.length; i++) {
+      if (state.goods[i].id === id) { g = state.goods[i]; break; }
+    }
+    if (!g) return false;
+    var ok = await showConfirm({
+      title: '굿즈 삭제',
+      message: '“' + g.name + '” 굿즈를 삭제할까요?\n삭제하면 되돌릴 수 없어요.',
+      confirmText: '삭제',
+      cancelText: '취소',
+      danger: true
+    });
+    if (!ok) return false;
+    if (g.photoId) {
+      try { await photoDelete(g.photoId); } catch (err) { console.warn('goods photo delete failed', err); }
+      state.photos.delete(g.photoId);
+    }
+    state.goods = state.goods.filter(function (x) { return x.id !== id; });
+    saveGoods();
+    renderCurrent();
+    updateSettingsSummary();
+    toast('굿즈를 삭제했어요');
+    return true;
+  }
+
+  /* =========================================================
+     16-C. 티켓 공유 카드 & 시즌 리캡 PNG (1080×1350)
+     ========================================================= */
+
+  var CANVAS_FONT = '"Noto Sans CJK KR", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "Pretendard", sans-serif';
+  var CV = {
+    cream: '#FFF8F0', cream2: '#FFF1E2', paper: '#FFFDF9', ink: '#2B2623', soft: '#7A5A43', faint: '#A88E7C',
+    orange: '#FF6B2B', orangeSoft: '#FFE3D1', orangeTint: '#FFF3EA', yellow: '#FFD166', yellowSoft: '#FFF1C9',
+    blue: '#7C97B8', blueSoft: '#E3EDF9', greenSoft: '#DDF3E7'
+  };
+
+  function cfont(weight, size) { return weight + ' ' + size + 'px ' + CANVAS_FONT; }
+
+  function rr(ctx, x, y, w, h, r) {
+    var rad = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rad, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rad);
+    ctx.arcTo(x + w, y + h, x, y + h, rad);
+    ctx.arcTo(x, y + h, x, y, rad);
+    ctx.arcTo(x, y, x + w, y, rad);
+    ctx.closePath();
+  }
+
+  function canvasBg(ctx, W, H) {
+    ctx.fillStyle = CV.cream;
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = 'rgba(74,43,22,0.08)';
+    for (var y = 18; y < H; y += 36) {
+      for (var x = 18; x < W; x += 36) {
+        ctx.beginPath(); ctx.arc(x, y, 2.6, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+  }
+
+  function drawTape(ctx, cx, cy, w, h) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(-2 * Math.PI / 180);
+    ctx.fillStyle = CV.orangeSoft;
+    ctx.fillRect(-w / 2, -h / 2, w, h);
+    ctx.save();
+    ctx.beginPath(); ctx.rect(-w / 2, -h / 2, w, h); ctx.clip();
+    ctx.fillStyle = 'rgba(255,107,43,0.55)';
+    for (var x = -w / 2 - h; x < w / 2 + h; x += 32) {
+      ctx.beginPath();
+      ctx.moveTo(x, h / 2); ctx.lineTo(x + 16, h / 2);
+      ctx.lineTo(x + 16 + h, -h / 2); ctx.lineTo(x + h, -h / 2);
+      ctx.closePath(); ctx.fill();
+    }
+    ctx.restore();
+    ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(43,38,35,0.45)';
+    ctx.strokeRect(-w / 2, -h / 2, w, h);
+    ctx.restore();
+  }
+
+  function dashedLine(ctx, x1, y1, x2, y2, color, lw) {
+    ctx.save();
+    ctx.setLineDash([14, 12]);
+    ctx.strokeStyle = color; ctx.lineWidth = lw || 3;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    ctx.restore();
+  }
+
+  function wrapCanvasLines(ctx, text, maxWidth) {
+    var str = String(text === null || text === undefined ? '' : text);
+    var lines = [];
+    str.split(/\n/).forEach(function (p) {
+      if (p === '') { lines.push(''); return; }
+      var cur = '';
+      for (var i = 0; i < p.length; i++) {
+        var ch = p.charAt(i);
+        var test = cur + ch;
+        if (ctx.measureText(test).width > maxWidth && cur !== '') {
+          lines.push(cur);
+          cur = ch;
+        } else {
+          cur = test;
+        }
+      }
+      if (cur !== '') lines.push(cur);
+    });
+    return lines;
+  }
+
+  function fitFontSize(ctx, text, weight, startSize, minSize, maxWidth) {
+    var size = startSize;
+    while (size > minSize) {
+      ctx.font = cfont(weight, size);
+      if (ctx.measureText(String(text)).width <= maxWidth) break;
+      size -= 2;
+    }
+    return size;
+  }
+
+  function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight, maxLines, weight, size, color, align) {
+    ctx.font = cfont(weight, size);
+    ctx.fillStyle = color;
+    ctx.textAlign = align || 'left';
+    ctx.textBaseline = 'alphabetic';
+    var lines = wrapCanvasLines(ctx, text, maxWidth);
+    var shown = lines.slice(0, maxLines);
+    if (lines.length > maxLines && shown.length) {
+      var last = shown[shown.length - 1];
+      while (last.length > 1 && ctx.measureText(last + '…').width > maxWidth) last = last.slice(0, -1);
+      shown[shown.length - 1] = last + '…';
+    }
+    shown.forEach(function (line, i) { ctx.fillText(line, x, y + i * lineHeight); });
+    return shown.length;
+  }
+
+  function loadCanvasSvg(src) {
+    if (state.imgCache[src]) return Promise.resolve(state.imgCache[src]);
+    return fetch(src).then(function (res) {
+      if (!res.ok) throw new Error('img load failed');
+      return res.text();
+    }).then(function (txt) {
+      var svg = txt.replace('<svg ', '<svg width="480" height="480" ');
+      var url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      return new Promise(function (resolve, reject) {
+        var img = new Image();
+        img.onload = function () { state.imgCache[src] = img; resolve(img); };
+        img.onerror = function () { reject(new Error('svg decode failed')); };
+        img.src = url;
+      });
+    });
+  }
+
+  function drawStickerCard(ctx, img, cx, cy, size, angle) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate((angle || 0) * Math.PI / 180);
+    rr(ctx, -size / 2 + 6, -size / 2 + 10, size, size, size * 0.16);
+    ctx.fillStyle = 'rgba(43,38,35,0.18)'; ctx.fill();
+    rr(ctx, -size / 2, -size / 2, size, size, size * 0.16);
+    ctx.fillStyle = CV.cream; ctx.fill();
+    ctx.lineWidth = 7; ctx.strokeStyle = CV.ink; ctx.stroke();
+    if (img) ctx.drawImage(img, -size * 0.43, -size * 0.43, size * 0.86, size * 0.86);
+    ctx.restore();
+  }
+
+  function drawResultStamp(ctx, cx, cy, r, result, angle) {
+    var bg = { '승': CV.orange, '패': CV.blue, '무': CV.yellow, '예정': CV.paper };
+    var fg = { '승': '#FFFFFF', '패': '#FFFFFF', '무': CV.ink, '예정': CV.soft };
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate((angle || -8) * Math.PI / 180);
+    ctx.beginPath(); ctx.arc(3, 5, r, 0, Math.PI * 2); ctx.fillStyle = 'rgba(43,38,35,0.25)'; ctx.fill();
+    ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fillStyle = bg[result] || CV.paper; ctx.fill();
+    ctx.lineWidth = 7; ctx.strokeStyle = CV.ink; ctx.stroke();
+    if (result === '예정') {
+      ctx.setLineDash([10, 8]); ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.arc(0, 0, r - 12, 0, Math.PI * 2); ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    ctx.fillStyle = fg[result] || CV.ink;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = cfont(900, result === '예정' ? Math.round(r * 0.6) : Math.round(r * 0.92));
+    ctx.fillText(result === '예정' ? '예정' : result, 0, 4);
+    ctx.restore();
+  }
+
+  function drawNotches(ctx, y) {
+    [[56, y], [1024, y]].forEach(function (pt) {
+      ctx.beginPath(); ctx.arc(pt[0], pt[1], 24, 0, Math.PI * 2);
+      ctx.fillStyle = CV.cream; ctx.fill();
+      ctx.lineWidth = 8; ctx.strokeStyle = CV.ink; ctx.stroke();
+    });
+  }
+
+  function drawBarcode(ctx, x, y) {
+    var widths = [4, 2, 6, 2, 4, 8, 2, 4, 6, 2, 4, 8];
+    ctx.fillStyle = CV.ink;
+    var bx = x;
+    widths.forEach(function (bw) { ctx.fillRect(bx, y, bw, 46); bx += bw + 5; });
+  }
+
+  function buildShareCanvas(e, stickerImg) {
+    var W = 1080, H = 1350;
+    var canvas = document.createElement('canvas');
+    canvas.width = W; canvas.height = H;
+    var ctx = canvas.getContext('2d');
+    canvasBg(ctx, W, H);
+
+    /* 종이 티켓 카드 */
+    rr(ctx, 64, 70, 968, 1230, 48); ctx.fillStyle = 'rgba(43,38,35,0.16)'; ctx.fill();
+    rr(ctx, 56, 56, 968, 1230, 48); ctx.fillStyle = CV.paper; ctx.fill();
+    ctx.lineWidth = 8; ctx.strokeStyle = CV.ink; ctx.stroke();
+    drawTape(ctx, 540, 62, 180, 42);
+
+    var r = entryResult(e);
+    var t = teamMeta(e.opponent);
+    var hasScore = e.hanwhaScore !== null && e.oppScore !== null;
+    var ha = e.homeAway === 'away' ? 'away' : 'home';
+
+    /* 헤더 */
+    ctx.textBaseline = 'alphabetic';
+    ctx.textAlign = 'left';
+    ctx.fillStyle = CV.soft; ctx.font = cfont(900, 30);
+    ctx.fillText('🦅 한화 이글스 직관 티켓', 108, 122);
+    ctx.fillStyle = CV.faint; ctx.font = cfont(800, 24); ctx.textAlign = 'right';
+    ctx.fillText('No. ' + String(e.date || '').replace(/-/g, '.'), 972, 120);
+    ctx.textAlign = 'left';
+
+    var dateSize = fitFontSize(ctx, fmtDateKorean(e.date), 900, 50, 36, 860);
+    ctx.fillStyle = CV.ink; ctx.font = cfont(900, dateSize);
+    ctx.fillText(fmtDateKorean(e.date), 108, 200);
+    var shareSeat = seatText(e);
+    var subLine = (ha === 'away' ? '🚌 원정' : '🏠 홈') + ' · ' + (e.stadium || '구장 미입력') + (shareSeat ? ' · 🎫 ' + shareSeat : '');
+    var subSize = fitFontSize(ctx, subLine, 800, 30, 20, 860);
+    ctx.fillStyle = CV.soft; ctx.font = cfont(800, subSize);
+    ctx.fillText(subLine, 108, 248);
+    dashedLine(ctx, 108, 282, 972, 282, 'rgba(43,38,35,0.25)', 3);
+
+    /* 상대 + 스코어 + 결과 스탬프 */
+    var oppText = 'vs ' + (e.opponent || '상대 미정');
+    var oppSize = fitFontSize(ctx, oppText, 900, 58, 34, 520);
+    ctx.fillStyle = t.color || CV.orange;
+    ctx.beginPath(); ctx.arc(124, 352, 16, 0, Math.PI * 2); ctx.fill();
+    ctx.lineWidth = 3; ctx.strokeStyle = CV.ink; ctx.stroke();
+    ctx.fillStyle = CV.ink; ctx.font = cfont(900, oppSize); ctx.textAlign = 'left';
+    ctx.fillText(oppText, 154, 372);
+
+    if (hasScore) {
+      var sA = String(e.hanwhaScore), sB = String(e.oppScore);
+      ctx.fillStyle = CV.ink; ctx.font = cfont(900, 146);
+      ctx.fillText(sA, 108, 522);
+      var wA = ctx.measureText(sA).width;
+      ctx.fillStyle = CV.faint; ctx.font = cfont(900, 104);
+      ctx.fillText(':', 108 + wA + 14, 512);
+      var wC = ctx.measureText(':').width;
+      ctx.fillStyle = CV.ink; ctx.font = cfont(900, 146);
+      ctx.fillText(sB, 108 + wA + wC + 30, 522);
+      ctx.fillStyle = CV.soft; ctx.font = cfont(800, 26);
+      ctx.fillText('한화 : 상대', 112, 570);
+    } else {
+      ctx.fillStyle = CV.ink; ctx.font = cfont(900, 126);
+      ctx.fillText('vs', 108, 520);
+      ctx.fillStyle = CV.soft; ctx.font = cfont(800, 28);
+      ctx.fillText('스코어 전 · 예정 경기', 112, 568);
+    }
+    drawResultStamp(ctx, 596, 420, 66, r, -8);
+
+    /* 수리 스티커 카드 */
+    drawStickerCard(ctx, stickerImg, 838, 432, 268, 5);
+
+    dashedLine(ctx, 108, 648, 972, 648, 'rgba(43,38,35,0.25)', 3);
+
+    /* 정보 2열 */
+    function infoItem(x, y, label, value) {
+      ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+      ctx.fillStyle = CV.faint; ctx.font = cfont(800, 22);
+      ctx.fillText(label, x, y);
+      ctx.fillStyle = CV.ink; ctx.font = cfont(800, 32);
+      var lines = wrapCanvasLines(ctx, value || '—', 392);
+      ctx.fillText(lines[0] || '—', x, y + 40);
+    }
+    infoItem(108, 704, '⚾ 한화 선발', e.hanwhaPitcher || '미정');
+    infoItem(566, 704, '⚾ 상대 선발', e.oppPitcher || '미정');
+    infoItem(108, 796, '👥 함께 간 사람', (e.mates && e.mates.length) ? e.mates.join(', ') : '—');
+    infoItem(566, 796, '👕 착용 유니폼', e.uniform || '—');
+
+    /* 먹거리 칩 */
+    var expTotal = entryExpenseTotal(e);
+    var chipsMaxRight = expTotal > 0 ? 560 : 972;
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = CV.faint; ctx.font = cfont(800, 22);
+    ctx.fillText('🍗 먹거리', 108, 892);
+    var chips = (e.foodTags || []).slice(0, 5).map(function (tag) { return '🍗 ' + tag; });
+    if (e.foodNote) chips.push('✏️ ' + e.foodNote.slice(0, 12));
+    if (!chips.length) {
+      ctx.fillStyle = CV.ink; ctx.font = cfont(800, 30);
+      ctx.fillText('—', 108, 936);
+    } else {
+      var cx = 108, cy = 908, ch = 44;
+      ctx.font = cfont(800, 23);
+      chips.forEach(function (txt) {
+        var tw = ctx.measureText(txt).width + 30;
+        if (cx + tw > chipsMaxRight) return;
+        rr(ctx, cx, cy, tw, ch, 22);
+        ctx.fillStyle = CV.orangeSoft; ctx.fill();
+        ctx.lineWidth = 2.5; ctx.strokeStyle = CV.ink; ctx.stroke();
+        ctx.fillStyle = CV.ink; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+        ctx.fillText(txt, cx + 15, cy + ch / 2 + 1);
+        ctx.textBaseline = 'alphabetic';
+        cx += tw + 10;
+      });
+    }
+
+    /* 총 지출 */
+    if (expTotal > 0) {
+      ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic';
+      ctx.fillStyle = CV.faint; ctx.font = cfont(800, 22);
+      ctx.fillText('💸 오늘 쓴 비용', 972, 892);
+      ctx.fillStyle = CV.orange; ctx.font = cfont(900, 38);
+      ctx.fillText(fmtWon(expTotal), 972, 940);
+      var brk = [];
+      ctx.font = cfont(800, 20);
+      EXPENSE_CATS.forEach(function (c) {
+        var v = e.expenses ? Number(e.expenses[c.key]) || 0 : 0;
+        if (v <= 0) return;
+        var part = c.label + ' ' + fmtWon(v);
+        var test = brk.concat([part]).join(' · ');
+        if (ctx.measureText(test).width <= 380) brk.push(part);
+      });
+      if (brk.length) {
+        ctx.fillStyle = CV.soft; ctx.font = cfont(800, 20);
+        ctx.fillText(brk.join(' · '), 972, 968);
+      }
+      ctx.textAlign = 'left';
+    }
+
+    /* 메모 박스 */
+    rr(ctx, 108, 992, 864, 164, 24);
+    ctx.fillStyle = CV.orangeTint; ctx.fill();
+    ctx.save();
+    ctx.setLineDash([10, 8]); ctx.lineWidth = 3; ctx.strokeStyle = CV.ink; ctx.stroke();
+    ctx.restore();
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = CV.soft; ctx.font = cfont(800, 22);
+    ctx.fillText('✏️ 오늘의 한 줄', 132, 1030);
+    if (e.memo) {
+      drawWrappedText(ctx, e.memo, 132, 1072, 816, 40, 2, 700, 30, CV.ink, 'left');
+    } else {
+      ctx.fillStyle = CV.faint; ctx.font = cfont(700, 28);
+      ctx.fillText('메모 없이도 오늘의 직관은 기록됐어요 🦅', 132, 1072);
+    }
+
+    /* 티켓 절취선 + 푸터 */
+    dashedLine(ctx, 56, 1196, 1024, 1196, 'rgba(43,38,35,0.3)', 4);
+    drawNotches(ctx, 1196);
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = CV.soft; ctx.font = cfont(800, 22);
+    ctx.fillText('이글스 직관 다꾸 🦅 · 내 기기에만 저장되는 직관 기록', 108, 1252);
+    drawBarcode(ctx, 836, 1224);
+
+    return canvas;
+  }
+
+  function computeRecap() {
+    var entries = state.entries;
+    var counts = resultCounts(entries);
+    var completed = entries.filter(function (e) { var r = entryResult(e); return r === '승' || r === '패' || r === '무'; });
+    var completedAsc = completed.slice().sort(compareDateAsc);
+    var decided = counts['승'] + counts['패'];
+    var rate = decided > 0 ? counts['승'] / decided : null;
+    var streak = computeStreak(completedAsc);
+
+    var stadiumCnt = {};
+    entries.forEach(function (e) {
+      var k = e.stadium || '구장 미입력';
+      stadiumCnt[k] = (stadiumCnt[k] || 0) + 1;
+    });
+    var favStadium = '', maxS = 0;
+    Object.keys(stadiumCnt).forEach(function (k) { if (stadiumCnt[k] > maxS) { maxS = stadiumCnt[k]; favStadium = k; } });
+
+    var stickerCnt = {};
+    entries.forEach(function (e) { var sid = entryStickerId(e); stickerCnt[sid] = (stickerCnt[sid] || 0) + 1; });
+    var topSticker = SURI_STICKERS[0].id, maxSt = 0;
+    SURI_STICKERS.forEach(function (s) { if ((stickerCnt[s.id] || 0) > maxSt) { maxSt = stickerCnt[s.id]; topSticker = s.id; } });
+
+    var mB = mateBuckets(entries);
+    var topMate = '', maxM = 0;
+    Object.keys(mB).forEach(function (k) { if (mB[k].total > maxM) { maxM = mB[k].total; topMate = k; } });
+
+    var uB = uniformBuckets(entries);
+    var topUniform = '', maxU = 0;
+    Object.keys(uB).forEach(function (k) { if (uB[k].total > maxU) { maxU = uB[k].total; topUniform = k; } });
+
+    var ledger = ledgerSummary(entries);
+
+    var years = {};
+    entries.forEach(function (e) { if (e.date) years[String(e.date).slice(0, 4)] = true; });
+    var yList = Object.keys(years).sort();
+    var seasonLabel = yList.length ? (yList[0] === yList[yList.length - 1] ? yList[0] + ' 시즌' : yList[0] + '–' + yList[yList.length - 1] + ' 시즌') : '시즌';
+    var last5 = completedAsc.slice(-5).map(function (e) { return entryResult(e); });
+
+    return {
+      count: entries.length,
+      counts: counts,
+      rate: rate,
+      totalCompleted: completed.length,
+      streak: streak,
+      favStadium: favStadium,
+      favStadiumCount: maxS,
+      topSticker: topSticker,
+      topStickerName: (stickerById(topSticker) || SURI_STICKERS[0]).name,
+      topMate: topMate,
+      topMateCount: maxM,
+      topUniform: topUniform,
+      topUniformCount: maxU,
+      ledger: ledger,
+      seasonLabel: seasonLabel,
+      last5: last5
+    };
+  }
+
+  function buildRecapCanvas(recap, stickerImg) {
+    var W = 1080, H = 1350;
+    var canvas = document.createElement('canvas');
+    canvas.width = W; canvas.height = H;
+    var ctx = canvas.getContext('2d');
+    canvasBg(ctx, W, H);
+
+    rr(ctx, 64, 70, 968, 1230, 48); ctx.fillStyle = 'rgba(43,38,35,0.16)'; ctx.fill();
+    rr(ctx, 56, 56, 968, 1230, 48); ctx.fillStyle = CV.paper; ctx.fill();
+    ctx.lineWidth = 8; ctx.strokeStyle = CV.ink; ctx.stroke();
+    drawTape(ctx, 540, 62, 180, 42);
+
+    ctx.textBaseline = 'alphabetic';
+    ctx.textAlign = 'left';
+    ctx.fillStyle = CV.soft; ctx.font = cfont(900, 30);
+    ctx.fillText('🦅 이글스 직관 다꾸', 108, 122);
+    ctx.fillStyle = CV.faint; ctx.font = cfont(800, 24); ctx.textAlign = 'right';
+    ctx.fillText('SEASON RECAP', 972, 120);
+    ctx.textAlign = 'left';
+
+    ctx.fillStyle = CV.ink; ctx.font = cfont(900, 58);
+    ctx.fillText('나의 직관 시즌 리캡', 108, 204);
+
+    ctx.font = cfont(800, 26);
+    var seasonTxt = recap.seasonLabel;
+    var sw = ctx.measureText(seasonTxt).width + 36;
+    rr(ctx, 108, 224, sw, 44, 22);
+    ctx.fillStyle = CV.yellowSoft; ctx.fill();
+    ctx.lineWidth = 3; ctx.strokeStyle = CV.ink; ctx.stroke();
+    ctx.fillStyle = CV.ink; ctx.textBaseline = 'middle';
+    ctx.fillText(seasonTxt, 126, 247);
+    ctx.textBaseline = 'alphabetic';
+
+    dashedLine(ctx, 108, 290, 972, 290, 'rgba(43,38,35,0.25)', 3);
+
+    /* 승률 도넛 */
+    var cx = 300, cy = 486, rad = 112, lw = 42;
+    var totalDec = recap.totalCompleted;
+    ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+    ctx.lineWidth = lw; ctx.strokeStyle = CV.orangeSoft; ctx.stroke();
+    if (totalDec > 0) {
+      var segs = [
+        { n: recap.counts['승'], color: CV.orange },
+        { n: recap.counts['무'], color: CV.yellow },
+        { n: recap.counts['패'], color: CV.blue }
+      ];
+      var start = -Math.PI / 2;
+      segs.forEach(function (sg) {
+        if (!sg.n) return;
+        var ang = Math.PI * 2 * sg.n / totalDec;
+        ctx.beginPath(); ctx.arc(cx, cy, rad, start, start + ang);
+        ctx.lineWidth = lw; ctx.strokeStyle = sg.color; ctx.stroke();
+        start += ang;
+      });
+    }
+    ctx.textAlign = 'center';
+    ctx.fillStyle = CV.ink; ctx.font = cfont(900, 60); ctx.textBaseline = 'middle';
+    ctx.fillText(fmtPct(recap.rate), cx, cy - 4);
+    ctx.fillStyle = CV.soft; ctx.font = cfont(800, 22);
+    ctx.fillText('직관 승률', cx, cy + 36);
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = CV.ink; ctx.font = cfont(800, 28);
+    ctx.fillText('승 ' + recap.counts['승'] + '  ·  무 ' + recap.counts['무'] + '  ·  패 ' + recap.counts['패'], cx, 648);
+
+    /* 최애 수리 스티커 */
+    drawStickerCard(ctx, stickerImg, 790, 428, 246, 4);
+    ctx.textAlign = 'center';
+    ctx.fillStyle = CV.faint; ctx.font = cfont(800, 22);
+    ctx.fillText('최애 수리 스티커', 790, 592);
+    var stNameSize = fitFontSize(ctx, recap.topStickerName, 900, 32, 22, 290);
+    ctx.fillStyle = CV.ink; ctx.font = cfont(900, stNameSize);
+    ctx.fillText(recap.topStickerName, 790, 630);
+    ctx.textAlign = 'left';
+
+    dashedLine(ctx, 108, 682, 972, 682, 'rgba(43,38,35,0.25)', 3);
+
+    /* 스탯 타일 2열 × 3행 */
+    function tile(x, y, label, value, sub) {
+      var w = 420, h = 140;
+      rr(ctx, x + 4, y + 6, w, h, 22); ctx.fillStyle = 'rgba(43,38,35,0.15)'; ctx.fill();
+      rr(ctx, x, y, w, h, 22); ctx.fillStyle = CV.cream; ctx.fill();
+      ctx.lineWidth = 4; ctx.strokeStyle = CV.ink; ctx.stroke();
+      ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+      ctx.fillStyle = CV.soft; ctx.font = cfont(800, 22);
+      ctx.fillText(label, x + 22, y + 38);
+      var vs = fitFontSize(ctx, value, 900, 40, 24, w - 44);
+      ctx.fillStyle = CV.ink; ctx.font = cfont(900, vs);
+      ctx.fillText(value, x + 22, y + 88);
+      if (sub) {
+        ctx.fillStyle = CV.soft; ctx.font = cfont(800, 20);
+        var subLines = wrapCanvasLines(ctx, sub, w - 44);
+        ctx.fillText(subLines[0] || '', x + 22, y + 120);
+      }
+    }
+
+    var streakVal = '—';
+    if (recap.streak.type === 'win') streakVal = recap.streak.n + '연승 중!';
+    else if (recap.streak.type === 'lose') streakVal = recap.streak.n + '연패 중…';
+    else if (recap.streak.type === 'draw') streakVal = '최근 무승부';
+
+    var subGames = '결과 기록 ' + recap.totalCompleted + '경기' + (recap.counts['예정'] ? ' · 예정 ' + recap.counts['예정'] : '');
+    tile(108, 704, '📖 총 직관', recap.count + '경기', subGames);
+    tile(564, 704, '🔥 현재 연속', streakVal, recap.last5.length ? '최근 5경기 ' + recap.last5.join(' ') : '결과 기록 없음');
+    tile(108, 860, '🏟️ 최애 구장', recap.favStadium || '—', recap.favStadium ? recap.favStadiumCount + '번 직관' : '구장 기록 없음');
+    tile(564, 860, '💸 총 지출', recap.ledger.total > 0 ? fmtWon(recap.ledger.total) : '—', recap.ledger.expEntries ? '경기당 평균 ' + fmtWon(recap.ledger.avg) : '지출 기록 없음');
+    tile(108, 1016, '👥 최다 메이트', recap.topMate || '—', recap.topMate ? recap.topMateCount + '경기 함께' : '메이트 기록 없음');
+    tile(564, 1016, '👕 최다 유니폼', recap.topUniform || '—', recap.topUniform ? recap.topUniformCount + '번 착용' : '유니폼 기록 없음');
+
+    /* 티켓 절취선 + 푸터 */
+    dashedLine(ctx, 56, 1196, 1024, 1196, 'rgba(43,38,35,0.3)', 4);
+    drawNotches(ctx, 1196);
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = CV.soft; ctx.font = cfont(800, 22);
+    ctx.fillText('이글스 직관 다꾸 🦅 · 시즌 리캡', 108, 1252);
+    drawBarcode(ctx, 836, 1224);
+
+    return canvas;
+  }
+
+  function canvasToBlob(canvas) {
+    return new Promise(function (resolve, reject) {
+      if (!canvas.toBlob) { reject(new Error('toBlob unavailable')); return; }
+      canvas.toBlob(function (blob) {
+        if (blob) resolve(blob); else reject(new Error('toBlob null'));
+      }, 'image/png');
+    });
+  }
+
+  function downloadBlob(blob, filename) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+  }
+
+  async function downloadCanvasPng(canvas, filename) {
+    var blob = await canvasToBlob(canvas);
+    downloadBlob(blob, filename);
+    return blob;
+  }
+
+  function canNativeShare() {
+    return !!(navigator && navigator.share && navigator.canShare);
+  }
+
+  async function generateShareCard(entryId, preferNativeShare) {
+    var e = findEntry(entryId);
+    if (!e) { toast('기록을 찾을 수 없어요'); return null; }
+    try {
+      var img = await loadCanvasSvg(stickerSrc(entryStickerId(e)));
+      var canvas = buildShareCanvas(e, img);
+      if (preferNativeShare && canNativeShare()) {
+        try {
+          var blob0 = await canvasToBlob(canvas);
+          var file = new File([blob0], 'eagles-' + e.date + '.png', { type: 'image/png' });
+          if (navigator.canShare({ files: [file] })) {
+            await navigator.share({ files: [file], title: '이글스 직관 티켓 ' + e.date, text: fmtDateKorean(e.date) + ' vs ' + (e.opponent || '') });
+            toast('📤 공유 시트를 열었어요');
+            return blob0;
+          }
+        } catch (err) {
+          if (err && err.name === 'AbortError') return null;
+          console.warn('native share failed', err);
+        }
+      }
+      await downloadCanvasPng(canvas, 'eagles-' + e.date + '.png');
+      toast('🎟️ 공유 카드를 PNG로 저장했어요');
+      return canvas;
+    } catch (err) {
+      console.warn('share card failed', err);
+      toast('공유 카드를 만들지 못했어요');
+      return null;
+    }
+  }
+
+  async function generateRecapCard() {
+    if (!state.entries.length) { toast('직관 기록이 있으면 리캡 카드를 만들 수 있어요'); return null; }
+    try {
+      var recap = computeRecap();
+      var img = await loadCanvasSvg(stickerSrc(recap.topSticker || 'home'));
+      var canvas = buildRecapCanvas(recap, img);
+      await downloadCanvasPng(canvas, 'eagles-recap-' + todayStr().replace(/-/g, '') + '.png');
+      toast('✨ 시즌 리캡 카드를 PNG로 저장했어요');
+      return canvas;
+    } catch (err) {
+      console.warn('recap card failed', err);
+      toast('시즌 리캡 카드를 만들지 못했어요');
+      return null;
+    }
+  }
+
+  /* =========================================================
      17. 설정 · 백업
      ========================================================= */
 
   function updateSettingsSummary() {
     var summary = $('#settingsSummary');
-    if (summary) summary.textContent = '기록 ' + state.entries.length + '개 · 사진 ' + state.photos.size + '장 저장됨';
+    if (summary) summary.textContent = '기록 ' + state.entries.length + '개 · 굿즈 ' + state.goods.length + '개 · 사진 ' + state.photos.size + '장 저장됨';
     var last = state.prefs.lastBackupAt;
     var note = $('#lastBackupNote');
     if (note) note.textContent = last ? ('마지막 백업: ' + fmtStamp(last)) : '';
@@ -2071,10 +3460,11 @@
     var payload = {
       app: 'eagles-diary',
       appName: '이글스 직관 다꾸',
-      version: 1,
+      version: 2,
       exportedAt: new Date().toISOString(),
       includePhotos: !!includePhotos,
       entries: state.entries,
+      goods: state.goods,
       photos: photoList
     };
     try {
@@ -2106,6 +3496,7 @@
     var entries = Array.isArray(data) ? data : (data && Array.isArray(data.entries) ? data.entries : null);
     if (!entries) { toast('이글스 직관 다꾸 백업 파일이 아니에요'); return; }
     var photos = (data && Array.isArray(data.photos)) ? data.photos : [];
+    var goodsIncoming = (data && Array.isArray(data.goods)) ? data.goods.filter(function (x) { return x && typeof x === 'object'; }).map(normalizeGoods) : [];
 
     var existingIds = {};
     state.entries.forEach(function (e) { existingIds[e.id] = true; });
@@ -2118,11 +3509,21 @@
       newOnes.push(e);
     });
 
+    var existingGoodsIds = {};
+    state.goods.forEach(function (g) { existingGoodsIds[g.id] = true; });
+    var newGoods = [];
+    var seenG = {};
+    goodsIncoming.forEach(function (g) {
+      if (!g.id || !g.name || existingGoodsIds[g.id] || seenG[g.id]) return;
+      seenG[g.id] = true;
+      newGoods.push(g);
+    });
+
     var photoById = {};
     photos.forEach(function (p) { if (p && p.id && p.dataUrl) photoById[p.id] = p; });
 
-    if (!newOnes.length) {
-      toast('새로 추가할 기록이 없어요 (이미 있는 기록이에요)');
+    if (!newOnes.length && !newGoods.length) {
+      toast('새로 추가할 기록이나 굿즈가 없어요 (이미 있는 항목이에요)');
       return;
     }
 
@@ -2131,14 +3532,24 @@
       e.photoIds = e.photoIds.filter(function (id) { return !!photoById[id] || state.photos.has(id); });
       e.photoIds.forEach(function (id) { referenced[id] = true; });
     });
+    newGoods.forEach(function (g) {
+      if (g.photoId && (photoById[g.photoId] || state.photos.has(g.photoId))) {
+        referenced[g.photoId] = true;
+      } else {
+        g.photoId = '';
+      }
+    });
     var photoToAdd = 0;
     Object.keys(referenced).forEach(function (id) {
       if (!state.photos.has(id) && photoById[id]) photoToAdd++;
     });
 
+    var parts = [];
+    if (newOnes.length) parts.push('기록 ' + newOnes.length + '개');
+    if (newGoods.length) parts.push('굿즈 ' + newGoods.length + '개');
     var ok = await showConfirm({
       title: '백업 가져오기',
-      message: '기록 ' + newOnes.length + '개' + (photoToAdd ? ' · 사진 ' + photoToAdd + '장' : '') + '을 추가할까요?\n기존 기록은 그대로 유지돼요.',
+      message: parts.join(' · ') + (photoToAdd ? ' · 사진 ' + photoToAdd + '장' : '') + '을 추가할까요?\n기존 기록은 그대로 유지돼요.',
       confirmText: '가져오기',
       cancelText: '취소'
     });
@@ -2152,6 +3563,7 @@
       var p = photoById[pid];
       if (!p) continue;
       var rec = { id: p.id, entryId: p.entryId || '', dataUrl: p.dataUrl, createdAt: p.createdAt || new Date().toISOString() };
+      if (p.kind === 'goods' || String(rec.entryId).indexOf(GOODS_PHOTO_PREFIX) === 0) rec.kind = 'goods';
       try {
         await photoPut(rec);
         state.photos.set(rec.id, rec);
@@ -2161,16 +3573,20 @@
       }
     }
     newOnes.forEach(function (e) { state.entries.push(e); });
-    saveEntries();
+    if (newOnes.length) saveEntries();
+    if (newGoods.length) {
+      newGoods.forEach(function (g) { state.goods.push(g); });
+      saveGoods();
+    }
     updateSettingsSummary();
     renderCurrent();
-    toast('기록 ' + newOnes.length + '개' + (addedPhotos ? ' · 사진 ' + addedPhotos + '장' : '') + '을 가져왔어요 📥');
+    toast(parts.join(' · ') + (addedPhotos ? ' · 사진 ' + addedPhotos + '장' : '') + '을 가져왔어요 📥');
   }
 
   async function wipeAll() {
     var ok = await showConfirm({
       title: '모든 기록·사진 삭제',
-      message: '기록 ' + state.entries.length + '개와 사진 ' + state.photos.size + '장을 이 기기에서 모두 지울까요?\n되돌릴 수 없어요.',
+      message: '기록 ' + state.entries.length + '개 · 굿즈 ' + state.goods.length + '개 · 사진 ' + state.photos.size + '장을 이 기기에서 모두 지울까요?\n되돌릴 수 없어요.',
       confirmText: '전부 삭제',
       cancelText: '취소',
       danger: true
@@ -2186,27 +3602,37 @@
     if (!ok2) return;
     state.entries = [];
     saveEntries();
+    state.goods = [];
+    saveGoods();
     try { await photoClearAll(); } catch (err) { console.warn('photo clear failed', err); }
     state.photos = new Map();
     updateSettingsSummary();
     renderCurrent();
-    toast('모든 기록과 사진을 지웠어요');
+    toast('모든 기록과 굿즈, 사진을 지웠어요');
   }
 
   /* =========================================================
      18. 탭 & 라우팅
      ========================================================= */
 
+  function updateFabVisibility() {
+    var fab = $('#fab');
+    if (!fab) return;
+    var hide = state.tab === 'stats' || state.tab === 'stadium' || (state.tab === 'log' && state.logMode === 'goods');
+    fab.classList.toggle('hidden-fab', hide);
+  }
+
   function renderCurrent() {
     if (state.tab === 'home') renderHome();
     else if (state.tab === 'calendar') renderCalendar();
     else if (state.tab === 'log') renderLog();
+    else if (state.tab === 'stadium') renderStadium();
     else if (state.tab === 'stats') renderStats();
   }
 
   function switchTab(tab, initial) {
     state.tab = tab;
-    ['home', 'calendar', 'log', 'stats'].forEach(function (v) {
+    ['home', 'calendar', 'log', 'stadium', 'stats'].forEach(function (v) {
       var el = document.getElementById('view-' + v);
       if (el) el.classList.toggle('active', v === tab);
     });
@@ -2215,8 +3641,7 @@
       b.classList.toggle('active', on);
       if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
     });
-    var fab = $('#fab');
-    if (fab) fab.classList.toggle('hidden-fab', tab === 'stats');
+    updateFabVisibility();
     renderCurrent();
     if (!initial) window.scrollTo(0, 0);
   }
@@ -2284,6 +3709,8 @@
       fetchSchedule();
     } else if (action === 'goto-stats') {
       switchTab('stats');
+    } else if (action === 'recap-card') {
+      generateRecapCard();
     } else if (action === 'cal-view') {
       state.calView = target.getAttribute('data-view');
       state.prefs.calView = state.calView;
@@ -2304,6 +3731,53 @@
     } else if (action === 'log-sort') {
       state.logSort = state.logSort === 'newest' ? 'oldest' : 'newest';
       renderLog();
+    } else if (action === 'log-mode') {
+      state.logMode = target.getAttribute('data-mode') === 'goods' ? 'goods' : 'entries';
+      updateFabVisibility();
+      renderLog();
+    } else if (action === 'add-goods') {
+      openGoodsEditor({});
+    } else if (action === 'edit-goods') {
+      openGoodsEditor({ id: target.getAttribute('data-id') });
+    } else if (action === 'delete-goods') {
+      e.stopPropagation();
+      deleteGoodsById(target.getAttribute('data-id'));
+    } else if (action === 'stadium-select') {
+      state.stadiumSel = target.getAttribute('data-stadium') || 'daejeon';
+      state.djFloor = 'all';
+      state.djZone = null;
+      renderStadium();
+      window.scrollTo(0, 0);
+    } else if (action === 'dj-zone') {
+      var dzid = target.getAttribute('data-zone');
+      var dst = stadiumById('daejeon');
+      var dZone = null;
+      if (dst && dst.zones) {
+        for (var dzi = 0; dzi < dst.zones.length; dzi++) {
+          if (dst.zones[dzi].id === dzid) { dZone = dst.zones[dzi]; break; }
+        }
+      }
+      state.djZone = dzid;
+      state.djFloor = (dZone && dZone.floor) ? dZone.floor : 'all';
+      renderStadium();
+    } else if (action === 'st-zone') {
+      var szid = target.getAttribute('data-zone');
+      state.djZone = (state.djZone === szid) ? null : szid;
+      renderStadium();
+    } else if (action === 'dj-floor') {
+      var fid = target.getAttribute('data-floor') || 'all';
+      state.djFloor = fid;
+      var fst = stadiumById('daejeon');
+      var fZone = null;
+      if (fst && fst.zones && fid !== 'all') {
+        for (var fzi = 0; fzi < fst.zones.length; fzi++) {
+          if (fst.zones[fzi].floor === fid) { fZone = fst.zones[fzi]; break; }
+        }
+      }
+      state.djZone = fZone ? fZone.id : null;
+      renderStadium();
+    } else if (action === 'refresh-stadiums') {
+      fetchStadiums(true);
     }
   }
 
@@ -2313,6 +3787,12 @@
     if (t && t.classList && t.classList.contains('entry-card')) {
       e.preventDefault();
       openDetail(t.getAttribute('data-id'));
+      return;
+    }
+    if (t && t.getAttribute && t.getAttribute('data-action') && t.getAttribute('role') === 'button') {
+      e.preventDefault();
+      if (t.click) t.click();
+      else t.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
     }
   }
 
@@ -2327,8 +3807,11 @@
     }
     else if (action === 'close-editor') closeEditor();
     else if (action === 'close-detail') closeDetail();
+    else if (action === 'close-goods') closeGoodsEditor();
     else if (action === 'close-settings') closeOverlay('#settingsOverlay');
     else if (action === 'close-lightbox') closeLightbox();
+    else if (action === 'share-card') generateShareCard(t.getAttribute('data-id'), false);
+    else if (action === 'share-card-native') generateShareCard(t.getAttribute('data-id'), true);
     else if (action === 'lightbox-prev') stepLightbox(-1);
     else if (action === 'lightbox-next') stepLightbox(1);
   }
@@ -2340,6 +3823,7 @@
       else if ($('#confirmOverlay').classList.contains('open')) settleConfirm(false);
       else if ($('#editorOverlay').classList.contains('open')) closeEditor();
       else if ($('#detailOverlay').classList.contains('open')) closeDetail();
+      else if ($('#goodsOverlay').classList.contains('open')) closeGoodsEditor();
       else if ($('#settingsOverlay').classList.contains('open')) closeOverlay('#settingsOverlay');
     } else if (lbOpen) {
       if (e.key === 'ArrowLeft') stepLightbox(-1);
@@ -2428,6 +3912,40 @@
     $('#edFoodCustom').addEventListener('keydown', function (e) {
       if (e.key === 'Enter') { e.preventDefault(); addCustomFood(); }
     });
+
+    /* v2: 메이트 · 유니폼 · 가계부 입력 */
+    $('#edMates').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-mate]') : null;
+      if (!b || !state.editing) return;
+      var name = b.getAttribute('data-mate');
+      var arr = state.editing.draft.mates || [];
+      var i = arr.indexOf(name);
+      if (i >= 0) arr.splice(i, 1); else if (arr.length < 10) arr.push(name);
+      state.editing.draft.mates = arr;
+      renderMateChips();
+    });
+    $('#edMateAddBtn').addEventListener('click', addCustomMate);
+    $('#edMateCustom').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); addCustomMate(); }
+    });
+    $('#edUniform').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-uniform]') : null;
+      if (!b || !state.editing) return;
+      var name = b.getAttribute('data-uniform');
+      state.editing.draft.uniform = (state.editing.draft.uniform === name) ? '' : name;
+      renderUniformChips();
+    });
+    $('#edUniformAddBtn').addEventListener('click', addCustomUniform);
+    $('#edUniformCustom').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); addCustomUniform(); }
+    });
+    $all('#entryForm [data-exp]').forEach(function (inp) {
+      inp.addEventListener('input', function () {
+        this.value = this.value.replace(/[^0-9]/g, '').slice(0, 9);
+        updateExpenseTotalLabel();
+      });
+    });
+
     $('#edPhotoAddBtn').addEventListener('click', function () { $('#edPhotoInput').click(); });
     $('#edPhotoInput').addEventListener('change', function () {
       var files = Array.prototype.slice.call(this.files || []);
@@ -2516,6 +4034,38 @@
     });
     $('#btnWipe').addEventListener('click', wipeAll);
 
+    /* v2: 굿즈 컬렉션 편집 시트 */
+    $('#gdCats').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-gcat]') : null;
+      if (!b || !state.goodsEditing) return;
+      state.goodsEditing.draft.category = b.getAttribute('data-gcat');
+      renderGoodsCatChips();
+    });
+    $('#gdPhotoAddBtn').addEventListener('click', function () { $('#gdPhotoInput').click(); });
+    $('#gdPhotoInput').addEventListener('change', function () {
+      var f = this.files && this.files[0];
+      this.value = '';
+      if (f) handleGoodsPhotoFile(f);
+    });
+    $('#gdPhoto').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-remove-gphoto]') : null;
+      if (!b || !state.goodsEditing) return;
+      var old = state.goodsEditing.photo;
+      if (old && !old.isNew) state.goodsEditing.removedPhotoId = old.id;
+      state.goodsEditing.photo = null;
+      renderGoodsPhoto();
+    });
+    $('#goodsForm').addEventListener('submit', function (e) { e.preventDefault(); saveGoodsFromForm(); });
+    $('#gdSaveBtn').addEventListener('click', function () { saveGoodsFromForm(); });
+    $('#gdDeleteBtn').addEventListener('click', async function () {
+      if (!state.goodsEditing || state.goodsEditing.mode !== 'edit') return;
+      var gid = state.goodsEditing.id;
+      state.goodsEditing = null;
+      closeOverlay('#goodsOverlay');
+      await deleteGoodsById(gid);
+    });
+    $('#goodsOverlay').addEventListener('click', function (e) { if (e.target === this) closeGoodsEditor(); });
+
     /* 앱 설치 프롬프트 */
     window.addEventListener('beforeinstallprompt', function (e) {
       e.preventDefault();
@@ -2547,6 +4097,7 @@
   function init() {
     loadPrefs();
     state.entries = loadEntries().map(normalizeEntry);
+    state.goods = loadGoods().map(normalizeGoods);
     state.calMonth = (function () {
       var n = new Date();
       return { y: n.getFullYear(), m: n.getMonth() + 1 };
@@ -2556,6 +4107,7 @@
 
     initGamesSync();
     initScheduleSync();
+    initStadiumsSync();
     fillStadiumSelect();
     bindEvents();
     switchTab('home', true);
@@ -2566,6 +4118,7 @@
 
     fetchGames(false);
     fetchSchedule();
+    fetchStadiums(false);
     registerServiceWorker();
 
     /* 바로가기: ?add=1 로 열면 편집 시트가 열려요 */
@@ -2574,7 +4127,7 @@
       setTimeout(function () { openEditor({ prefill: defaultPrefill() }); }, 60);
     }
     var tabParam = params.get('tab');
-    if (tabParam && ['home', 'calendar', 'log', 'stats'].indexOf(tabParam) !== -1) {
+    if (tabParam && ['home', 'calendar', 'log', 'stadium', 'stats'].indexOf(tabParam) !== -1) {
       switchTab(tabParam, true);
     }
 

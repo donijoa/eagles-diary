@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>이글스 직관 다꾸 🦅</title>
-  <meta name="description" content="한화 이글스 직관 기록장 — 수리 스티커와 함께하는 직관 달력, 승률 통계, 먹거리·사진 다이어리. 기록은 내 기기에만 저장돼요.">
+  <meta name="description" content="한화 이글스 직관 기록장 — 수리 스티커와 함께하는 직관 달력, 승률 통계, 야구 가계부·굿즈 컬렉션, 구장 가이드, 티켓 공유 카드. 기록은 내 기기에만 저장돼요.">
   <meta name="theme-color" content="#FF6B2B">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -38,6 +38,7 @@
     <section id="view-home" class="view" role="region" aria-label="홈"></section>
     <section id="view-calendar" class="view" role="region" aria-label="직관 달력"></section>
     <section id="view-log" class="view" role="region" aria-label="기록장"></section>
+    <section id="view-stadium" class="view" role="region" aria-label="구장 가이드"></section>
     <section id="view-stats" class="view" role="region" aria-label="승률과 통계"></section>
   </main>
 
@@ -50,13 +51,16 @@
       <span class="nav-ico">🏠</span><span class="nav-label">홈</span>
     </button>
     <button class="nav-btn" type="button" data-tab="calendar">
-      <span class="nav-ico">📅</span><span class="nav-label">직관 달력</span>
+      <span class="nav-ico">📅</span><span class="nav-label">달력</span>
     </button>
     <button class="nav-btn" type="button" data-tab="log">
-      <span class="nav-ico">📖</span><span class="nav-label">기록장</span>
+      <span class="nav-ico">📖</span><span class="nav-label">기록</span>
+    </button>
+    <button class="nav-btn" type="button" data-tab="stadium">
+      <span class="nav-ico">🏟️</span><span class="nav-label">구장</span>
     </button>
     <button class="nav-btn" type="button" data-tab="stats">
-      <span class="nav-ico">📊</span><span class="nav-label">승률·통계</span>
+      <span class="nav-ico">📊</span><span class="nav-label">통계</span>
     </button>
   </nav>
 </div>
@@ -164,6 +168,47 @@
         <input type="text" id="edFoodNote" placeholder="예: 3루 뒤 핫도그 맛집, 맥주 2잔" maxlength="80">
       </div>
 
+      <!-- 함께 간 사람(메이트) -->
+      <div class="field">
+        <span class="field-label">👥 함께 간 사람 (메이트) <span class="hint">여러 명 선택할 수 있어요</span></span>
+        <div class="chip-grid" id="edMates" role="group" aria-label="함께 간 사람 선택"></div>
+        <div class="row-inline mt-8">
+          <input type="text" id="edMateCustom" placeholder="직접 입력 (예: 어머님)" maxlength="16" aria-label="메이트 직접 입력">
+          <button class="btn btn-sm btn-soft" type="button" id="edMateAddBtn">추가</button>
+        </div>
+      </div>
+
+      <!-- 착용 유니폼 -->
+      <div class="field">
+        <span class="field-label">👕 착용 유니폼</span>
+        <div class="chip-grid" id="edUniform" role="group" aria-label="착용 유니폼 선택"></div>
+        <div class="row-inline mt-8">
+          <input type="text" id="edUniformCustom" placeholder="직접 입력 (예: 2026 홈 어센틱)" maxlength="24" aria-label="유니폼 직접 입력">
+          <button class="btn btn-sm btn-soft" type="button" id="edUniformAddBtn">추가</button>
+        </div>
+      </div>
+
+      <!-- 오늘 쓴 비용 (접었다 펼 수 있는 선택 섹션) -->
+      <div class="field">
+        <details class="expense-details" id="edExpenseDetails">
+          <summary class="expense-summary">
+            <span class="expense-summary-title">💸 오늘 쓴 비용 <span class="hint">선택 · 원 단위</span></span>
+            <span class="expense-summary-total" id="edExpenseTotalLabel">0원</span>
+          </summary>
+          <div class="expense-body">
+            <div class="exp-grid">
+              <label class="exp-field"><span>🎫 티켓</span><input type="number" id="edExpTicket" data-exp="ticket" inputmode="numeric" min="0" step="500" placeholder="0"></label>
+              <label class="exp-field"><span>🍗 먹거리</span><input type="number" id="edExpFood" data-exp="food" inputmode="numeric" min="0" step="500" placeholder="0"></label>
+              <label class="exp-field"><span>🚌 교통·주차</span><input type="number" id="edExpTransport" data-exp="transport" inputmode="numeric" min="0" step="500" placeholder="0"></label>
+              <label class="exp-field"><span>🏨 숙박</span><input type="number" id="edExpLodging" data-exp="lodging" inputmode="numeric" min="0" step="500" placeholder="0"></label>
+              <label class="exp-field"><span>👕 유니폼·굿즈</span><input type="number" id="edExpGoods" data-exp="goods" inputmode="numeric" min="0" step="500" placeholder="0"></label>
+              <label class="exp-field"><span>✨ 기타</span><input type="number" id="edExpEtc" data-exp="etc" inputmode="numeric" min="0" step="500" placeholder="0"></label>
+            </div>
+            <p class="expense-note">비워 두면 0원으로 저장돼요 · 입력한 금액은 이 기기에만 저장돼요</p>
+          </div>
+        </details>
+      </div>
+
       <!-- 사진 -->
       <div class="field">
         <span class="field-label">📸 사진 <span class="hint">기기에만 저장돼요</span></span>
@@ -200,6 +245,55 @@
     <footer class="sheet-foot">
       <button class="btn btn-danger" type="button" id="detailDeleteBtn">삭제</button>
       <button class="btn btn-primary grow" type="button" id="detailEditBtn">✏️ 수정하기</button>
+    </footer>
+  </section>
+</div>
+
+<!-- ============ 굿즈 컬렉션 편집 시트 ============ -->
+<div class="overlay" id="goodsOverlay" role="presentation">
+  <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="goodsTitle">
+    <header class="sheet-head">
+      <div class="sheet-grip" aria-hidden="true"></div>
+      <h2 id="goodsTitle">굿즈 추가</h2>
+      <button class="icon-btn sm" type="button" data-action="close-goods" aria-label="닫기">✕</button>
+    </header>
+    <form id="goodsForm" class="sheet-body" novalidate autocomplete="off">
+      <div class="field">
+        <label class="field-label" for="gdName">🎁 굿즈 이름 <span class="req">*</span></label>
+        <input type="text" id="gdName" placeholder="예: 2026 홈 어센틱 유니폼" maxlength="40">
+      </div>
+      <div class="field">
+        <span class="field-label">🏷️ 카테고리</span>
+        <div class="chip-grid" id="gdCats" role="group" aria-label="굿즈 카테고리"></div>
+      </div>
+      <div class="field">
+        <div class="grid-2">
+          <div>
+            <label class="sub-label" for="gdPrice">가격 (원)</label>
+            <input type="number" id="gdPrice" inputmode="numeric" min="0" step="1000" placeholder="0">
+          </div>
+          <div>
+            <label class="sub-label" for="gdDate">구매일</label>
+            <input type="date" id="gdDate">
+          </div>
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-label" for="gdMemo">✏️ 메모</label>
+        <input type="text" id="gdMemo" placeholder="예: 개막전 기념 구매, 사이즈 100" maxlength="80">
+      </div>
+      <div class="field">
+        <span class="field-label">📸 사진 <span class="hint">기기에만 저장돼요</span></span>
+        <div class="photo-grid" id="gdPhoto"></div>
+        <input type="file" id="gdPhotoInput" accept="image/*" hidden>
+        <button class="btn btn-soft btn-block mt-8" type="button" id="gdPhotoAddBtn">📷 굿즈 사진 추가하기</button>
+        <p class="photo-status" id="gdPhotoStatus" aria-live="polite"></p>
+      </div>
+    </form>
+    <footer class="sheet-foot">
+      <button class="btn btn-danger" type="button" id="gdDeleteBtn">삭제</button>
+      <button class="btn" type="button" data-action="close-goods">취소</button>
+      <button class="btn btn-primary grow" type="button" id="gdSaveBtn">저장하기</button>
     </footer>
   </section>
 </div>
@@ -258,7 +352,7 @@
         <button class="btn btn-danger btn-block" type="button" id="btnWipe">모든 기록·사진 삭제</button>
       </section>
 
-      <p class="app-version">이글스 직관 다꾸 v1.0.0 · 오프라인에서도 열려요</p>
+      <p class="app-version">이글스 직관 다꾸 v2.0.0 · 오프라인에서도 열려요</p>
     </div>
   </section>
 </div>

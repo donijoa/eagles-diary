@@ -2,10 +2,11 @@
    이글스 직관 다꾸 🦅 — Service Worker
    - 정적 셸(HTML/CSS/JS/아이콘/수리 SVG 스티커): stale-while-revalidate
    - data/games.json: network-first (온라인이면 항상 최신, 오프라인이면 캐시)
+   - data/stadiums.json: 정적 셸 precache (오프라인에서도 구장 가이드 열림)
    - 페이지 이동(navigation): network-first → 오프라인일 때 캐시된 index.html
    ===================================================================== */
 
-var VERSION = 'eagles-diary-v1.2.0';
+var VERSION = 'eagles-diary-v2.0.0';
 
 var SHELL = [
   './',
@@ -15,6 +16,7 @@ var SHELL = [
   './manifest.json',
   './data/games.json',
   './data/schedule-2027.json',
+  './data/stadiums.json',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
