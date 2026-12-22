@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <rect width="240" height="240" rx="48" fill="#FFF8F0"/>
+  <!-- tiny fairy wings -->
+  <path d="M54 128 C28 110 22 122 36 135 C22 140 26 154 42 152 C32 162 44 170 58 156" fill="#FFFFFF" stroke="#2B2623" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M186 128 C212 110 218 122 204 135 C218 140 214 154 198 152 C208 162 196 170 182 156" fill="#FFFFFF" stroke="#2B2623" stroke-width="4.5" stroke-linejoin="round"/>
+  <circle cx="42" cy="134" r="3" fill="#FFD23F"/>
+  <circle cx="198" cy="134" r="3" fill="#FF6B2B"/>
+  <!-- floating hearts -->
+  <path d="M44 68 C44 60 54 60 54 67 C54 60 64 60 64 68 C64 76 54 83 54 83 C54 83 44 76 44 68 Z" fill="#FF6B2B" stroke="#2B2623" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M180 62 C180 55 188 55 188 61 C188 55 196 55 196 62 C196 69 188 75 188 75 C188 75 180 69 180 62 Z" fill="#FF8FA3" stroke="#2B2623" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- feet -->
+  <path d="M98 192 L92 208 M98 192 L98 210 M98 192 L105 207" stroke="#2B2623" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M142 192 L135 207 M142 192 L142 210 M142 192 L148 208" stroke="#2B2623" stroke-width="5.5" stroke-linecap="round"/>
+  <!-- egg body -->
+  <path d="M120 62 C132 50 137 39 136 31 C143 38 144 46 142 54 C150 49 156 44 158 39 C158 49 154 58 149 65 C176 74 190 106 189 136 C188 173 162 193 120 193 C78 193 52 173 51 136 C50 106 66 70 104 63 C110 62 115 62 120 62 Z" fill="#FFFFFF" stroke="#2B2623" stroke-width="5.5" stroke-linejoin="round"/>
+  <!-- happy ^ ^ eyes -->
+  <path d="M88 116 Q96 105 104 116" fill="none" stroke="#2B2623" stroke-width="5" stroke-linecap="round"/>
+  <path d="M136 116 Q144 105 152 116" fill="none" stroke="#2B2623" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="82" cy="128" rx="9" ry="5" fill="#FFC2C2"/>
+  <ellipse cx="158" cy="128" rx="9" ry="5" fill="#FFC2C2"/>
+  <!-- smiling open beak -->
+  <ellipse cx="120" cy="122" rx="13" ry="9" fill="#FFD23F" stroke="#2B2623" stroke-width="4"/>
+  <path d="M111 122 Q120 130 129 122" fill="#FF8FA3" stroke="#2B2623" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- big orange heart hugged -->
+  <path d="M90 154 C90 138 116 136 120 150 C124 136 150 138 150 154 C150 172 120 188 120 188 C120 188 90 172 90 154 Z" fill="#FF6B2B" stroke="#2B2623" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- stubby wings hugging heart -->
+  <path d="M74 146 Q86 164 102 158" fill="#FFFFFF" stroke="#2B2623" stroke-width="5" stroke-linecap="round"/>
+  <path d="M166 146 Q154 164 138 158" fill="#FFFFFF" stroke="#2B2623" stroke-width="5" stroke-linecap="round"/>
+</svg>

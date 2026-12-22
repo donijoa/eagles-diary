@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <rect width="240" height="240" rx="48" fill="#FFF8F0"/>
+  <!-- blue rain puddle -->
+  <ellipse cx="120" cy="204" rx="54" ry="10" fill="#B8E0F6" stroke="#2B2623" stroke-width="3"/>
+  <!-- tiny gloom lines -->
+  <path d="M62 56 L62 76 M76 50 L76 70 M90 48 L90 66" stroke="#7A8594" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- orange raincoat body -->
+  <path d="M56 142 C56 84 82 54 120 54 C158 54 184 84 184 142 L192 184 Q120 198 48 184 Z" fill="#FF6B2B" stroke="#2B2623" stroke-width="5.5" stroke-linejoin="round"/>
+  <!-- raincoat tuft -->
+  <path d="M132 56 L142 36 L146 52 L156 42 L152 60" fill="#FF6B2B" stroke="#2B2623" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- face opening -->
+  <ellipse cx="120" cy="126" rx="48" ry="44" fill="#FFFFFF" stroke="#2B2623" stroke-width="5"/>
+  <!-- sad brows & dot eyes -->
+  <path d="M90 109 L104 114" stroke="#2B2623" stroke-width="4" stroke-linecap="round"/>
+  <path d="M150 109 L136 114" stroke="#2B2623" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="98" cy="124" r="5.5" fill="#2B2623"/>
+  <circle cx="142" cy="124" r="5.5" fill="#2B2623"/>
+  <!-- teardrop -->
+  <path d="M148 134 C144 142 142 148 148 150 C154 148 152 142 148 134 Z" fill="#7CC6FE" stroke="#2B2623" stroke-width="2.5"/>
+  <!-- tiny beak -->
+  <ellipse cx="120" cy="134" rx="11" ry="7" fill="#FFD23F" stroke="#2B2623" stroke-width="3.8"/>
+  <!-- buttons -->
+  <circle cx="120" cy="176" r="4" fill="#FFFFFF" stroke="#2B2623" stroke-width="2.5"/>
+</svg>

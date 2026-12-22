@@ -1,0 +1,965 @@
+{
+  "season": 2027,
+  "team": "한화 이글스",
+  "source": "KBO 2027 정규시즌 경기 일정 발표 (2026-12-18)",
+  "total_scheduled": 135,
+  "home_count": 69,
+  "away_count": 66,
+  "tbd_count": 9,
+  "all_star_date": "2027-07-03",
+  "all_star_break": "2027-07-02 ~ 2027-07-07",
+  "opening_day": "2027-03-20",
+  "home_opening_day": "2027-03-26",
+  "games": [
+    {
+      "date": "2027-03-20",
+      "dow": "토",
+      "home_away": "원정",
+      "opponent": "LG",
+      "stadium": "잠실(주경기장)",
+      "note": "개막전"
+    },
+    {
+      "date": "2027-03-21",
+      "dow": "일",
+      "home_away": "원정",
+      "opponent": "LG",
+      "stadium": "잠실(주경기장)",
+      "note": "개막 2연전"
+    },
+    {
+      "date": "2027-03-23",
+      "dow": "화",
+      "home_away": "원정",
+      "opponent": "KT",
+      "stadium": "수원 KT위즈파크"
+    },
+    {
+      "date": "2027-03-24",
+      "dow": "수",
+      "home_away": "원정",
+      "opponent": "KT",
+      "stadium": "수원 KT위즈파크"
+    },
+    {
+      "date": "2027-03-25",
+      "dow": "목",
+      "home_away": "원정",
+      "opponent": "KT",
+      "stadium": "수원 KT위즈파크"
+    },
+    {
+      "date": "2027-03-26",
+      "dow": "금",
+      "home_away": "홈",
+      "opponent": "SSG",
+      "stadium": "대전 한화생명 볼파크",
+      "note": "홈 개막전"
+    },
+    {
+      "date": "2027-03-27",
+      "dow": "토",
+      "home_away": "홈",
+      "opponent": "SSG",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-03-28",
+      "dow": "일",
+      "home_away": "홈",
+      "opponent": "SSG",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-03-30",
+      "dow": "화",
+      "home_away": "원정",
+      "opponent": "롯데",
+      "stadium": "사직야구장"
+    },
+    {
+      "date": "2027-03-31",
+      "dow": "수",
+      "home_away": "원정",
+      "opponent": "롯데",
+      "stadium": "사직야구장"
+    },
+    {
+      "date": "2027-04-01",
+      "dow": "목",
+      "home_away": "원정",
+      "opponent": "롯데",
+      "stadium": "사직야구장"
+    },
+    {
+      "date": "2027-04-02",
+      "dow": "금",
+      "home_away": "원정",
+      "opponent": "삼성",
+      "stadium": "대구 삼성라이온즈파크"
+    },
+    {
+      "date": "2027-04-03",
+      "dow": "토",
+      "home_away": "원정",
+      "opponent": "삼성",
+      "stadium": "대구 삼성라이온즈파크"
+    },
+    {
+      "date": "2027-04-04",
+      "dow": "일",
+      "home_away": "원정",
+      "opponent": "삼성",
+      "stadium": "대구 삼성라이온즈파크"
+    },
+    {
+      "date": "2027-04-06",
+      "dow": "화",
+      "home_away": "홈",
+      "opponent": "두산",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-04-07",
+      "dow": "수",
+      "home_away": "홈",
+      "opponent": "두산",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-04-08",
+      "dow": "목",
+      "home_away": "홈",
+      "opponent": "두산",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-04-09",
+      "dow": "금",
+      "home_away": "원정",
+      "opponent": "키움",
+      "stadium": "고척스카이돔"
+    },
+    {
+      "date": "2027-04-10",
+      "dow": "토",
+      "home_away": "원정",
+      "opponent": "키움",
+      "stadium": "고척스카이돔"
+    },
+    {
+      "date": "2027-04-11",
+      "dow": "일",
+      "home_away": "원정",
+      "opponent": "키움",
+      "stadium": "고척스카이돔"
+    },
+    {
+      "date": "2027-04-13",
+      "dow": "화",
+      "home_away": "홈",
+      "opponent": "NC",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-04-14",
+      "dow": "수",
+      "home_away": "홈",
+      "opponent": "NC",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-04-15",
+      "dow": "목",
+      "home_away": "홈",
+      "opponent": "NC",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-04-16",
+      "dow": "금",
+      "home_away": "원정",
+      "opponent": "KIA",
+      "stadium": "광주 기아 챔피언스필드"
+    },
+    {
+      "date": "2027-04-17",
+      "dow": "토",
+      "home_away": "원정",
+      "opponent": "KIA",
+      "stadium": "광주 기아 챔피언스필드"
+    },
+    {
+      "date": "2027-04-18",
+      "dow": "일",
+      "home_away": "원정",
+      "opponent": "KIA",
+      "stadium": "광주 기아 챔피언스필드"
+    },
+    {
+      "date": "2027-04-20",
+      "dow": "화",
+      "home_away": "홈",
+      "opponent": "키움",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-04-21",
+      "dow": "수",
+      "home_away": "홈",
+      "opponent": "키움",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-04-22",
+      "dow": "목",
+      "home_away": "홈",
+      "opponent": "키움",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-04-23",
+      "dow": "금",
+      "home_away": "홈",
+      "opponent": "삼성",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-04-24",
+      "dow": "토",
+      "home_away": "홈",
+      "opponent": "삼성",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-04-25",
+      "dow": "일",
+      "home_away": "홈",
+      "opponent": "삼성",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-04-27",
+      "dow": "화",
+      "home_away": "원정",
+      "opponent": "두산",
+      "stadium": "잠실(주경기장)"
+    },
+    {
+      "date": "2027-04-28",
+      "dow": "수",
+      "home_away": "원정",
+      "opponent": "두산",
+      "stadium": "잠실(주경기장)"
+    },
+    {
+      "date": "2027-04-29",
+      "dow": "목",
+      "home_away": "원정",
+      "opponent": "두산",
+      "stadium": "잠실(주경기장)"
+    },
+    {
+      "date": "2027-04-30",
+      "dow": "금",
+      "home_away": "홈",
+      "opponent": "KIA",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-05-01",
+      "dow": "토",
+      "home_away": "홈",
+      "opponent": "KIA",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-05-02",
+      "dow": "일",
+      "home_away": "홈",
+      "opponent": "KIA",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-05-04",
+      "dow": "화",
+      "home_away": "홈",
+      "opponent": "KT",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-05-05",
+      "dow": "수",
+      "home_away": "홈",
+      "opponent": "KT",
+      "stadium": "대전 한화생명 볼파크",
+      "note": "어린이날"
+    },
+    {
+      "date": "2027-05-06",
+      "dow": "목",
+      "home_away": "홈",
+      "opponent": "KT",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-05-07",
+      "dow": "금",
+      "home_away": "원정",
+      "opponent": "SSG",
+      "stadium": "인천 SSG 랜더스필드"
+    },
+    {
+      "date": "2027-05-08",
+      "dow": "토",
+      "home_away": "원정",
+      "opponent": "SSG",
+      "stadium": "인천 SSG 랜더스필드"
+    },
+    {
+      "date": "2027-05-09",
+      "dow": "일",
+      "home_away": "원정",
+      "opponent": "SSG",
+      "stadium": "인천 SSG 랜더스필드"
+    },
+    {
+      "date": "2027-05-11",
+      "dow": "화",
+      "home_away": "홈",
+      "opponent": "롯데",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-05-12",
+      "dow": "수",
+      "home_away": "홈",
+      "opponent": "롯데",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-05-13",
+      "dow": "목",
+      "home_away": "홈",
+      "opponent": "롯데",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-05-14",
+      "dow": "금",
+      "home_away": "홈",
+      "opponent": "LG",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-05-15",
+      "dow": "토",
+      "home_away": "홈",
+      "opponent": "LG",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-05-16",
+      "dow": "일",
+      "home_away": "홈",
+      "opponent": "LG",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-05-18",
+      "dow": "화",
+      "home_away": "원정",
+      "opponent": "NC",
+      "stadium": "창원 NC파크"
+    },
+    {
+      "date": "2027-05-19",
+      "dow": "수",
+      "home_away": "원정",
+      "opponent": "NC",
+      "stadium": "창원 NC파크"
+    },
+    {
+      "date": "2027-05-20",
+      "dow": "목",
+      "home_away": "원정",
+      "opponent": "NC",
+      "stadium": "창원 NC파크"
+    },
+    {
+      "date": "2027-05-21",
+      "dow": "금",
+      "home_away": "홈",
+      "opponent": "키움",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-05-22",
+      "dow": "토",
+      "home_away": "홈",
+      "opponent": "키움",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-05-23",
+      "dow": "일",
+      "home_away": "홈",
+      "opponent": "키움",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-05-25",
+      "dow": "화",
+      "home_away": "홈",
+      "opponent": "롯데",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-05-26",
+      "dow": "수",
+      "home_away": "홈",
+      "opponent": "롯데",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-05-27",
+      "dow": "목",
+      "home_away": "홈",
+      "opponent": "롯데",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-05-28",
+      "dow": "금",
+      "home_away": "원정",
+      "opponent": "두산",
+      "stadium": "잠실(주경기장)"
+    },
+    {
+      "date": "2027-05-29",
+      "dow": "토",
+      "home_away": "원정",
+      "opponent": "두산",
+      "stadium": "잠실(주경기장)"
+    },
+    {
+      "date": "2027-05-30",
+      "dow": "일",
+      "home_away": "원정",
+      "opponent": "두산",
+      "stadium": "잠실(주경기장)"
+    },
+    {
+      "date": "2027-06-01",
+      "dow": "화",
+      "home_away": "원정",
+      "opponent": "키움",
+      "stadium": "고척스카이돔"
+    },
+    {
+      "date": "2027-06-02",
+      "dow": "수",
+      "home_away": "원정",
+      "opponent": "키움",
+      "stadium": "고척스카이돔"
+    },
+    {
+      "date": "2027-06-03",
+      "dow": "목",
+      "home_away": "원정",
+      "opponent": "키움",
+      "stadium": "고척스카이돔"
+    },
+    {
+      "date": "2027-06-04",
+      "dow": "금",
+      "home_away": "홈",
+      "opponent": "KT",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-06-05",
+      "dow": "토",
+      "home_away": "홈",
+      "opponent": "KT",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-06-06",
+      "dow": "일",
+      "home_away": "홈",
+      "opponent": "KT",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-06-08",
+      "dow": "화",
+      "home_away": "원정",
+      "opponent": "KIA",
+      "stadium": "광주 기아 챔피언스필드"
+    },
+    {
+      "date": "2027-06-09",
+      "dow": "수",
+      "home_away": "원정",
+      "opponent": "KIA",
+      "stadium": "광주 기아 챔피언스필드"
+    },
+    {
+      "date": "2027-06-10",
+      "dow": "목",
+      "home_away": "원정",
+      "opponent": "KIA",
+      "stadium": "광주 기아 챔피언스필드"
+    },
+    {
+      "date": "2027-06-11",
+      "dow": "금",
+      "home_away": "홈",
+      "opponent": "삼성",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-06-12",
+      "dow": "토",
+      "home_away": "홈",
+      "opponent": "삼성",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-06-13",
+      "dow": "일",
+      "home_away": "홈",
+      "opponent": "삼성",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-06-15",
+      "dow": "화",
+      "home_away": "원정",
+      "opponent": "롯데",
+      "stadium": "사직야구장"
+    },
+    {
+      "date": "2027-06-16",
+      "dow": "수",
+      "home_away": "원정",
+      "opponent": "롯데",
+      "stadium": "사직야구장"
+    },
+    {
+      "date": "2027-06-17",
+      "dow": "목",
+      "home_away": "원정",
+      "opponent": "롯데",
+      "stadium": "사직야구장"
+    },
+    {
+      "date": "2027-06-18",
+      "dow": "금",
+      "home_away": "홈",
+      "opponent": "LG",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-06-19",
+      "dow": "토",
+      "home_away": "홈",
+      "opponent": "LG",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-06-20",
+      "dow": "일",
+      "home_away": "홈",
+      "opponent": "LG",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-06-22",
+      "dow": "화",
+      "home_away": "원정",
+      "opponent": "SSG",
+      "stadium": "인천 SSG 랜더스필드"
+    },
+    {
+      "date": "2027-06-23",
+      "dow": "수",
+      "home_away": "원정",
+      "opponent": "SSG",
+      "stadium": "인천 SSG 랜더스필드"
+    },
+    {
+      "date": "2027-06-24",
+      "dow": "목",
+      "home_away": "원정",
+      "opponent": "SSG",
+      "stadium": "인천 SSG 랜더스필드"
+    },
+    {
+      "date": "2027-06-25",
+      "dow": "금",
+      "home_away": "원정",
+      "opponent": "NC",
+      "stadium": "창원 NC파크"
+    },
+    {
+      "date": "2027-06-26",
+      "dow": "토",
+      "home_away": "원정",
+      "opponent": "NC",
+      "stadium": "창원 NC파크"
+    },
+    {
+      "date": "2027-06-27",
+      "dow": "일",
+      "home_away": "원정",
+      "opponent": "NC",
+      "stadium": "창원 NC파크"
+    },
+    {
+      "date": "2027-06-29",
+      "dow": "화",
+      "home_away": "홈",
+      "opponent": "KIA",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-06-30",
+      "dow": "수",
+      "home_away": "홈",
+      "opponent": "KIA",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-07-01",
+      "dow": "목",
+      "home_away": "홈",
+      "opponent": "KIA",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-07-08",
+      "dow": "목",
+      "home_away": "원정",
+      "opponent": "LG",
+      "stadium": "잠실(주경기장)",
+      "note": "후반기 첫 4연전"
+    },
+    {
+      "date": "2027-07-09",
+      "dow": "금",
+      "home_away": "원정",
+      "opponent": "LG",
+      "stadium": "잠실(주경기장)"
+    },
+    {
+      "date": "2027-07-10",
+      "dow": "토",
+      "home_away": "원정",
+      "opponent": "LG",
+      "stadium": "잠실(주경기장)"
+    },
+    {
+      "date": "2027-07-11",
+      "dow": "일",
+      "home_away": "원정",
+      "opponent": "LG",
+      "stadium": "잠실(주경기장)"
+    },
+    {
+      "date": "2027-07-13",
+      "dow": "화",
+      "home_away": "원정",
+      "opponent": "삼성",
+      "stadium": "대구 삼성라이온즈파크"
+    },
+    {
+      "date": "2027-07-14",
+      "dow": "수",
+      "home_away": "원정",
+      "opponent": "삼성",
+      "stadium": "대구 삼성라이온즈파크"
+    },
+    {
+      "date": "2027-07-15",
+      "dow": "목",
+      "home_away": "원정",
+      "opponent": "삼성",
+      "stadium": "대구 삼성라이온즈파크"
+    },
+    {
+      "date": "2027-07-16",
+      "dow": "금",
+      "home_away": "홈",
+      "opponent": "SSG",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-07-17",
+      "dow": "토",
+      "home_away": "홈",
+      "opponent": "SSG",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-07-18",
+      "dow": "일",
+      "home_away": "홈",
+      "opponent": "SSG",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-07-20",
+      "dow": "화",
+      "home_away": "홈",
+      "opponent": "NC",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-07-21",
+      "dow": "수",
+      "home_away": "홈",
+      "opponent": "NC",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-07-22",
+      "dow": "목",
+      "home_away": "홈",
+      "opponent": "NC",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-07-23",
+      "dow": "금",
+      "home_away": "원정",
+      "opponent": "KT",
+      "stadium": "수원 KT위즈파크"
+    },
+    {
+      "date": "2027-07-24",
+      "dow": "토",
+      "home_away": "원정",
+      "opponent": "KT",
+      "stadium": "수원 KT위즈파크"
+    },
+    {
+      "date": "2027-07-25",
+      "dow": "일",
+      "home_away": "원정",
+      "opponent": "KT",
+      "stadium": "수원 KT위즈파크"
+    },
+    {
+      "date": "2027-07-27",
+      "dow": "화",
+      "home_away": "홈",
+      "opponent": "두산",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-07-28",
+      "dow": "수",
+      "home_away": "홈",
+      "opponent": "두산",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-07-29",
+      "dow": "목",
+      "home_away": "홈",
+      "opponent": "두산",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-07-30",
+      "dow": "금",
+      "home_away": "원정",
+      "opponent": "키움",
+      "stadium": "고척스카이돔"
+    },
+    {
+      "date": "2027-07-31",
+      "dow": "토",
+      "home_away": "원정",
+      "opponent": "키움",
+      "stadium": "고척스카이돔"
+    },
+    {
+      "date": "2027-08-01",
+      "dow": "일",
+      "home_away": "원정",
+      "opponent": "키움",
+      "stadium": "고척스카이돔"
+    },
+    {
+      "date": "2027-08-03",
+      "dow": "화",
+      "home_away": "홈",
+      "opponent": "롯데",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-08-04",
+      "dow": "수",
+      "home_away": "홈",
+      "opponent": "롯데",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-08-05",
+      "dow": "목",
+      "home_away": "홈",
+      "opponent": "롯데",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-08-06",
+      "dow": "금",
+      "home_away": "원정",
+      "opponent": "LG",
+      "stadium": "잠실(주경기장)"
+    },
+    {
+      "date": "2027-08-07",
+      "dow": "토",
+      "home_away": "원정",
+      "opponent": "LG",
+      "stadium": "잠실(주경기장)"
+    },
+    {
+      "date": "2027-08-08",
+      "dow": "일",
+      "home_away": "원정",
+      "opponent": "LG",
+      "stadium": "잠실(주경기장)"
+    },
+    {
+      "date": "2027-08-10",
+      "dow": "화",
+      "home_away": "홈",
+      "opponent": "SSG",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-08-11",
+      "dow": "수",
+      "home_away": "홈",
+      "opponent": "SSG",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-08-12",
+      "dow": "목",
+      "home_away": "홈",
+      "opponent": "SSG",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-08-13",
+      "dow": "금",
+      "home_away": "홈",
+      "opponent": "삼성",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-08-14",
+      "dow": "토",
+      "home_away": "홈",
+      "opponent": "삼성",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-08-15",
+      "dow": "일",
+      "home_away": "홈",
+      "opponent": "삼성",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-08-17",
+      "dow": "화",
+      "home_away": "원정",
+      "opponent": "NC",
+      "stadium": "창원 NC파크"
+    },
+    {
+      "date": "2027-08-18",
+      "dow": "수",
+      "home_away": "원정",
+      "opponent": "NC",
+      "stadium": "창원 NC파크"
+    },
+    {
+      "date": "2027-08-19",
+      "dow": "목",
+      "home_away": "원정",
+      "opponent": "NC",
+      "stadium": "창원 NC파크"
+    },
+    {
+      "date": "2027-08-20",
+      "dow": "금",
+      "home_away": "원정",
+      "opponent": "KIA",
+      "stadium": "광주 기아 챔피언스필드"
+    },
+    {
+      "date": "2027-08-21",
+      "dow": "토",
+      "home_away": "원정",
+      "opponent": "KIA",
+      "stadium": "광주 기아 챔피언스필드"
+    },
+    {
+      "date": "2027-08-22",
+      "dow": "일",
+      "home_away": "원정",
+      "opponent": "KIA",
+      "stadium": "광주 기아 챔피언스필드"
+    },
+    {
+      "date": "2027-08-24",
+      "dow": "화",
+      "home_away": "홈",
+      "opponent": "두산",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-08-25",
+      "dow": "수",
+      "home_away": "홈",
+      "opponent": "두산",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-08-26",
+      "dow": "목",
+      "home_away": "홈",
+      "opponent": "두산",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-08-27",
+      "dow": "금",
+      "home_away": "홈",
+      "opponent": "KT",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-08-28",
+      "dow": "토",
+      "home_away": "홈",
+      "opponent": "KT",
+      "stadium": "대전 한화생명 볼파크"
+    },
+    {
+      "date": "2027-08-29",
+      "dow": "일",
+      "home_away": "홈",
+      "opponent": "KT",
+      "stadium": "대전 한화생명 볼파크"
+    }
+  ]
+}

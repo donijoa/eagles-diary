@@ -1,0 +1,63 @@
+{
+  "id": "./",
+  "name": "이글스 직관 다꾸",
+  "short_name": "이글스직관",
+  "description": "한화 이글스 직관 기록장 — 수리 스티커팩, 2027 시즌 일정, 직관 달력, 승률 통계, 먹거리와 사진을 모으는 다이어리. 모든 기록은 내 기기에만 저장돼요.",
+  "lang": "ko",
+  "dir": "ltr",
+  "display": "standalone",
+  "orientation": "portrait",
+  "start_url": "./",
+  "scope": "./",
+  "theme_color": "#FF6B2B",
+  "background_color": "#FFF8F0",
+  "categories": ["sports", "lifestyle", "personalization"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "직관 기록 추가",
+      "short_name": "직관 추가",
+      "description": "새 직관 기록을 바로 써요",
+      "url": "./?add=1",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "승률·통계",
+      "short_name": "승률·통계",
+      "description": "내 직관 승률과 통계 보기",
+      "url": "./?tab=stats",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

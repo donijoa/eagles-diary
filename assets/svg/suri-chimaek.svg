@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <rect width="240" height="240" rx="48" fill="#FFF8F0"/>
+  <!-- little heart -->
+  <path d="M52 72 C52 65 61 65 61 71 C61 65 70 65 70 72 C70 79 61 85 61 85 C61 85 52 79 52 72 Z" fill="#FF8FA3" stroke="#2B2623" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- feet -->
+  <path d="M98 192 L92 208 M98 192 L98 210 M98 192 L105 207" stroke="#2B2623" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M142 192 L135 207 M142 192 L142 210 M142 192 L148 208" stroke="#2B2623" stroke-width="5.5" stroke-linecap="round"/>
+  <!-- egg body -->
+  <path d="M120 62 C132 50 137 39 136 31 C143 38 144 46 142 54 C150 49 156 44 158 39 C158 49 154 58 149 65 C176 74 190 106 189 136 C188 173 162 193 120 193 C78 193 52 173 51 136 C50 106 66 70 104 63 C110 62 115 62 120 62 Z" fill="#FFFFFF" stroke="#2B2623" stroke-width="5.5" stroke-linejoin="round"/>
+  <!-- happy closed eyes -->
+  <path d="M88 118 Q96 108 104 118" fill="none" stroke="#2B2623" stroke-width="5" stroke-linecap="round"/>
+  <path d="M136 118 Q144 108 152 118" fill="none" stroke="#2B2623" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="80" cy="130" rx="8" ry="4.5" fill="#FFC2C2"/>
+  <ellipse cx="160" cy="130" rx="8" ry="4.5" fill="#FFC2C2"/>
+  <!-- chubby chewing beak -->
+  <ellipse cx="120" cy="126" rx="12" ry="8" fill="#FFD23F" stroke="#2B2623" stroke-width="4"/>
+  <!-- beer mug (left) -->
+  <g transform="rotate(-12 72 152)">
+    <rect x="52" y="138" width="32" height="38" rx="5" fill="#FFD166" stroke="#2B2623" stroke-width="4"/>
+    <path d="M52 145 Q60 132 68 142 Q76 132 84 145 Z" fill="#FFFFFF" stroke="#2B2623" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M52 150 H42 Q38 150 38 160 Q38 168 42 168 H52" fill="none" stroke="#2B2623" stroke-width="4"/>
+    <line x1="62" y1="150" x2="62" y2="168" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+    <line x1="73" y1="150" x2="73" y2="168" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+  </g>
+  <!-- fried chicken drumstick (right) -->
+  <g transform="rotate(20 162 152)">
+    <path d="M150 158 L170 176" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+    <path d="M150 158 L170 176" stroke="#2B2623" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <circle cx="174" cy="176" r="5" fill="#FFFFFF" stroke="#2B2623" stroke-width="3"/>
+    <circle cx="168" cy="181" r="5" fill="#FFFFFF" stroke="#2B2623" stroke-width="3"/>
+    <path d="M138 142 C132 132 144 122 156 128 C166 126 174 138 168 150 C162 162 146 164 138 154 Z" fill="#E08B3E" stroke="#2B2623" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+</svg>

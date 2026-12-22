@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <rect width="240" height="240" rx="48" fill="#FFF8F0"/>
+  <!-- feet -->
+  <path d="M98 192 L92 208 M98 192 L98 210 M98 192 L105 207" stroke="#2B2623" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M142 192 L135 207 M142 192 L142 210 M142 192 L148 208" stroke="#2B2623" stroke-width="5.5" stroke-linecap="round"/>
+  <!-- egg body -->
+  <path d="M120 64 C132 52 137 41 136 33 C143 40 144 48 142 56 C150 51 156 46 158 41 C158 51 154 60 149 67 C176 76 190 108 189 138 C188 175 162 195 120 195 C78 195 52 175 51 138 C50 108 66 72 104 65 Z" fill="#FFFFFF" stroke="#2B2623" stroke-width="5.5" stroke-linejoin="round"/>
+  <!-- cute big orange bow ribbon on right side -->
+  <g transform="rotate(18 144 74)">
+    <path d="M144 74 L120 58 C114 68 114 82 120 90 Z" fill="#FF6B2B" stroke="#2B2623" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M144 74 L168 58 C174 68 174 82 168 90 Z" fill="#FF6B2B" stroke="#2B2623" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="144" cy="74" r="7" fill="#FF8C42" stroke="#2B2623" stroke-width="3.5"/>
+  </g>
+  <!-- cute eyelashes + dot eyes -->
+  <path d="M89 115 L83 110 M151 115 L157 110" stroke="#2B2623" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="96" cy="120" r="6" fill="#2B2623"/>
+  <circle cx="144" cy="120" r="6" fill="#2B2623"/>
+  <ellipse cx="82" cy="132" rx="9" ry="5" fill="#FFC2C2"/>
+  <ellipse cx="158" cy="132" rx="9" ry="5" fill="#FFC2C2"/>
+  <ellipse cx="120" cy="128" rx="12" ry="8" fill="#FFD23F" stroke="#2B2623" stroke-width="3.8"/>
+</svg>

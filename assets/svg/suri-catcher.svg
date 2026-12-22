@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <rect width="240" height="240" rx="48" fill="#FFF8F0"/>
+  <!-- feet -->
+  <path d="M98 192 L92 208 M98 192 L98 210 M98 192 L105 207" stroke="#2B2623" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M142 192 L135 207 M142 192 L142 210 M142 192 L148 208" stroke="#2B2623" stroke-width="5.5" stroke-linecap="round"/>
+  <!-- egg body -->
+  <path d="M52 136 C52 80 82 54 120 54 C158 54 188 80 188 136 C188 174 162 194 120 194 C78 194 52 174 52 136 Z" fill="#FFFFFF" stroke="#2B2623" stroke-width="5.5" stroke-linejoin="round"/>
+  <!-- navy cap -->
+  <path d="M56 106 C62 56 178 56 184 106 Z" fill="#1E2942" stroke="#2B2623" stroke-width="5" stroke-linejoin="round"/>
+  <text x="120" y="92" text-anchor="middle" fill="#FF6B2B" font-family="Georgia, serif" font-style="italic" font-weight="bold" font-size="24">E</text>
+  <!-- dot eyes & beak -->
+  <circle cx="90" cy="118" r="6" fill="#2B2623"/>
+  <circle cx="150" cy="118" r="6" fill="#2B2623"/>
+  <ellipse cx="120" cy="126" rx="12" ry="8" fill="#FFD23F" stroke="#2B2623" stroke-width="3.8"/>
+  <!-- cute mustache -->
+  <path d="M120 120 C112 112 100 116 96 124 C106 124 114 126 120 122 C126 126 134 124 144 124 C140 116 128 112 120 120 Z" fill="#2B2623"/>
+  <!-- orange catcher chest guard 59 -->
+  <path d="M68 144 Q120 128 172 144 L160 186 Q120 198 80 186 Z" fill="#FF6B2B" stroke="#2B2623" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M74 162 Q120 176 166 162 M98 138 L94 188 M142 138 L146 188" fill="none" stroke="#2B2623" stroke-width="3.2"/>
+  <text x="120" y="170" text-anchor="middle" fill="#2B2623" font-family="sans-serif" font-weight="bold" font-size="24">59</text>
+</svg>
