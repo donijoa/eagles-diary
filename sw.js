@@ -6,13 +6,13 @@
    - 페이지 이동(navigation): network-first → 오프라인일 때 캐시된 index.html
    ===================================================================== */
 
-var VERSION = 'eagles-diary-v2.0.0';
+var VERSION = 'eagles-diary-v2.0.1';
 
 var SHELL = [
   './',
   './index.html',
-  './styles.css',
-  './app.js',
+  './styles.css?v=2.0.1',
+  './app.js?v=2.0.1',
   './manifest.json',
   './data/games.json',
   './data/schedule-2027.json',
@@ -132,6 +132,25 @@ function staleWhileRevalidate(event, request) {
   });
 }
 
+/* network-first with cache fallback for HTML/CSS/JS/JSON (prevents mixed-version UI bugs) */
+function networkFirst(request) {
+  return caches.open(VERSION).then(function (cache) {
+    return fetch(request, { cache: 'no-store' })
+      .then(function (res) {
+        if (res && res.ok) cache.put(request, res.clone());
+        return res;
+      })
+      .catch(function () {
+        return cache.match(request, { ignoreSearch: true }).then(function (cached) {
+          return cached || new Response('오프라인 상태예요.', {
+            status: 503,
+            headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+          });
+        });
+      });
+  });
+}
+
 self.addEventListener('fetch', function (event) {
   var request = event.request;
   if (request.method !== 'GET') return;
@@ -146,6 +165,10 @@ self.addEventListener('fetch', function (event) {
   }
   if (request.mode === 'navigate') {
     event.respondWith(handleNavigate(request));
+    return;
+  }
+  if (/\.(css|js|json|html)$/i.test(url.pathname)) {
+    event.respondWith(networkFirst(request));
     return;
   }
   event.respondWith(staleWhileRevalidate(event, request));
