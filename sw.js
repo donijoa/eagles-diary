@@ -6,13 +6,13 @@
    - 페이지 이동(navigation): network-first → 오프라인일 때 캐시된 index.html
    ===================================================================== */
 
-var VERSION = 'eagles-diary-v2.0.2';
+var VERSION = 'eagles-diary-v2.1.0';
 
 var SHELL = [
   './',
   './index.html',
-  './styles.css?v=2.0.2',
-  './app.js?v=2.0.2',
+  './styles.css?v=2.1.0',
+  './app.js?v=2.1.0',
   './manifest.json',
   './data/games.json',
   './data/schedule-2027.json',

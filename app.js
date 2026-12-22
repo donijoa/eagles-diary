@@ -10,7 +10,7 @@
      1. 상수 & 메타데이터
      ========================================================= */
 
-  var APP_VERSION = '2.0.0';
+  var APP_VERSION = '2.1.0';
   var LS_ENTRIES = 'eagles-diary.entries.v1';
   var LS_GAMES = 'eagles-diary.games-cache.v1';
   var LS_SCHEDULE = 'eagles-diary.schedule-2027-cache.v1';
@@ -172,7 +172,7 @@
     stadiums: null,             // 구장 가이드 (data/stadiums.json)
     stadiumsSource: 'loading',  // network | cache | loading
     stadiumSel: 'daejeon',
-    djFloor: 'all',             // 대전 층·존 필터
+    djFloor: 'featured',        // 구장 층·존 필터 (기본: ⭐ 대표먹거리)
     djZone: null,               // 지도에서 고른 존 (내 자리 핀)
     logMode: 'entries',         // 기록장: entries | goods
     prefs: { calView: 'calendar', lastBackupAt: null },
@@ -1099,8 +1099,10 @@
   }
 
   function storeCardHtml(store, floorLabel) {
-    var html = '<div class="store-card' + (store.place ? ' place' : '') + '">';
-    html += '<div class="store-top"><b class="store-name">' + esc(store.name) + '</b><span class="store-floor">' + esc(floorLabel) + '</span></div>';
+    var html = '<div class="store-card' + (store.place ? ' place' : '') + (store.featured ? ' featured' : '') + '">';
+    html += '<div class="store-top"><b class="store-name">' + (store.featured ? '<span class="store-star" aria-hidden="true">⭐</span>' : '') + esc(store.name) + '</b><span class="store-floor">' + esc(floorLabel) + '</span></div>';
+    if (store.featuredNote) html += '<div class="store-feat-note">' + esc(store.featuredNote) + '</div>';
+    if (store.loc && store.loc !== floorLabel) html += '<div class="store-note">📍 ' + esc(store.loc) + '</div>';
     if (store.note) html += '<div class="store-note">' + esc(store.note) + '</div>';
     if (store.menu && store.menu.length) {
       html += '<div class="store-menu">';
@@ -1108,6 +1110,10 @@
         html += '<div class="menu-row"><span>' + esc(m.name) + '</span><b>' + fmtWon(m.price) + '</b></div>';
       });
       html += '</div>';
+    }
+    if (store.moreMenus) html += '<div class="store-more">외 ' + store.moreMenus + '개 메뉴</div>';
+    if (store.orderUrl) {
+      html += '<a class="store-order" href="' + esc(store.orderUrl) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(store.name) + ' 모바일 주문 바로가기 (새 창)"><span aria-hidden="true">🌐</span> 주문 ↗</a>';
     }
     html += '</div>';
     return html;
@@ -1125,9 +1131,7 @@
       html += '<div class="sh-info-row"><span aria-hidden="true">🚇</span><span>' + esc(t) + '</span></div>';
     });
     html += '</div>';
-    var badges = [];
-    if (st.qrOrder) badges.push('<span class="chip chip-soft">📱 QR / 키오스크 주문 가능</span>');
-    if (badges.length) html += '<div class="sh-badges">' + badges.join('') + '</div>';
+    if (st.qrOrder) html += '<div class="sh-order">' + esc(st.qrOrder) + '</div>';
     if (st.note) html += '<div class="sh-note' + (st.id === 'jamsil' ? ' warn' : '') + '">' + (st.id === 'jamsil' ? '⚠️ ' : '💡 ') + esc(st.note) + '</div>';
     html += '</section>';
     return html;
@@ -1135,7 +1139,7 @@
 
   function stadiumLinksHtml(st) {
     if (!st.links || !st.links.length) return '';
-    var html = '<section class="card"><h2 class="section-title" style="margin-bottom:10px">🔗 시야·먹거리 더 알아보기</h2><div class="link-list">';
+    var html = '<section class="card"><h2 class="section-title" style="margin-bottom:10px">🔗 주문·시야·먹거리 더 알아보기</h2><div class="link-list">';
     st.links.forEach(function (l) {
       html += '<a class="ext-link" href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer"><span>' + esc(l.label) + '</span><span aria-hidden="true">↗</span></a>';
     });
@@ -1143,67 +1147,69 @@
     return html;
   }
 
-  function daejeonHtml(st) {
-    var floors = st.floors || [{ id: 'all', label: '전체' }];
-    var floorId = state.djFloor || 'all';
+  function stadiumFloorList(st) {
+    var floors = (st.floors && st.floors.length) ? st.floors.slice() : [{ id: 'all', label: '전체' }];
+    if (floors[0].id !== 'featured') floors.unshift({ id: 'featured', label: '⭐ 대표먹거리' });
+    return floors;
+  }
+
+  function stadiumStoresFor(st, floorId) {
+    var stores = st.stores || [];
+    if (floorId === 'featured') {
+      return stores.filter(function (s) { return s.featured; }).sort(function (a, b) {
+        return (a.featuredRank || 99) - (b.featuredRank || 99);
+      });
+    }
+    if (floorId === 'all') return stores;
+    return stores.filter(function (s) { return s.floor === floorId; });
+  }
+
+  function stadiumBodyHtml(st) {
+    var floors = stadiumFloorList(st);
     var floorLabels = {};
     floors.forEach(function (f) { floorLabels[f.id] = f.label; });
+    var floorId = state.djFloor;
+    if (!floorLabels[floorId]) floorId = 'featured';
+    state.djFloor = floorId;
     var zone = null;
     (st.zones || []).forEach(function (z) { if (z.id === state.djZone) zone = z; });
     var html = '';
 
     html += '<section class="card bp-card"><span class="card-tape" aria-hidden="true"></span>';
     html += '<h2 class="section-title">🗺️ 좌석·먹거리 존 지도</h2>';
-    html += '<p class="bp-hint">존을 누르면 <b>내 자리 📍</b> 핀과 가까운 매장이 자동으로 골라져요</p>';
+    html += '<p class="bp-hint">존을 누르면 <b>내 자리 📍</b> 핀과 가까운 층 매장이 바로 골라져요</p>';
     html += '<div class="bp-map">' + ballparkMapSvg(st, state.djZone) + '</div>';
-    html += '<div class="bp-pin-banner' + (zone ? ' has-pin' : '') + '" id="djPinBanner">' + (zone ? '📍 <b>내 자리: ' + esc(zone.label) + '</b> · ' + esc(zone.tip) : '지도에서 존을 눌러 <b>내 자리</b>를 찍어 보세요') + '</div>';
+    html += '<div class="bp-pin-banner' + (zone ? ' has-pin' : '') + '" id="bpPinBanner">' + (zone ? '📍 <b>내 자리: ' + esc(zone.label) + '</b> · ' + esc(zone.tip) : '지도에서 존을 눌러 <b>내 자리</b>를 찍어 보세요') + '</div>';
     html += '<div class="bp-floor-label">층·구역 필터</div>';
-    html += '<div class="chip-row bp-floors" id="djFloors" role="group" aria-label="층·구역 필터">';
+    html += '<div class="chip-row bp-floors" id="bpFloors" role="group" aria-label="층·구역 필터">';
     floors.forEach(function (f) {
       var on = f.id === floorId;
       html += '<button type="button" class="chip-btn' + (on ? ' selected' : '') + '" data-action="dj-floor" data-floor="' + esc(f.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(f.label) + '</button>';
     });
     html += '</div></section>';
 
-    var stores = (st.stores || []).filter(function (s) { return floorId === 'all' || s.floor === floorId; });
-    html += '<section class="card" id="djStores"><div class="stores-head"><h2 class="section-title">🍗 ' + (floorId === 'all' ? '전체 매장' : '내 자리 가까운 매장') + '</h2><span class="stat-pill">' + stores.length + '곳</span></div>';
-    if (floorId !== 'all') html += '<p class="stores-sub">📍 ' + esc(floorLabels[floorId] || floorId) + (zone ? ' · 내 자리: ' + esc(zone.label) : '') + ' 기준 · 2026 시즌 가격</p>';
-    else html += '<p class="stores-sub">층 필터를 누르면 그 층 매장만 볼 수 있어요 · 2026 시즌 가격</p>';
+    var stores = stadiumStoresFor(st, floorId);
+    var headTitle = '🍗 내 자리 가까운 매장';
+    var headSub = '📍 ' + esc(floorLabels[floorId] || floorId) + (zone ? ' · 내 자리: ' + esc(zone.label) : '') + ' 기준 · 2026 시즌 가격';
+    if (floorId === 'featured') {
+      headTitle = '⭐ 대표먹거리';
+      headSub = '구장별 필수 먹거리 — 위치·가격·주문까지 한눈에 · 2026 시즌 기준';
+    } else if (floorId === 'all') {
+      headTitle = '🍗 전체 매장';
+      headSub = '층 필터를 누르면 그 층 매장만 볼 수 있어요 · 2026 시즌 가격';
+    }
+    html += '<section class="card" id="bpStores"><div class="stores-head"><h2 class="section-title">' + headTitle + '</h2><span class="stat-pill">' + stores.length + '곳</span></div>';
+    html += '<p class="stores-sub">' + headSub + '</p>';
     if (!stores.length) html += '<div class="inline-empty"><span>이 층에 등록된 매장이 없어요.</span></div>';
-    html += '<div class="store-list">';
+    html += '<div class="store-list' + (floorId === 'featured' ? ' featured-list' : '') + '">';
     stores.forEach(function (s) { html += storeCardHtml(s, floorLabels[s.floor] || ''); });
     html += '</div>';
-    html += '<p class="note-text">존별 가장 가까운 매장은 참고용 안내예요. 매장·메뉴·가격은 2026 시즌 기준이고 바뀔 수 있어요.</p>';
+    html += '<p class="note-text">매장 위치·메뉴·가격은 2026 시즌 기준이고 바뀔 수 있어요.' + (st.priceAsOf ? ' (' + esc(st.priceAsOf) + ')' : '') + ' 주문 링크가 있는 매장은 🌐 주문 ↗ 버튼으로 바로 열 수 있어요.</p>';
     html += '</section>';
 
     html += '<section class="card"><h2 class="section-title" style="margin-bottom:10px">🎫 좌석 등급</h2><div class="chip-grid">';
     (st.seatTiers || []).forEach(function (t) { html += '<span class="chip chip-soft">' + esc(t) + '</span>'; });
     html += '</div></section>';
-    html += stadiumLinksHtml(st);
-    return html;
-  }
-
-  function otherStadiumHtml(st) {
-    var zone = null;
-    (st.zones || []).forEach(function (z) { if (z.id === state.djZone) zone = z; });
-    var html = '';
-    html += '<section class="card bp-card"><h2 class="section-title">🗺️ 좌석 존 지도</h2>';
-    html += '<p class="bp-hint">존을 누르면 <b>내 자리 📍</b> 팁을 보여줘요</p>';
-    html += '<div class="bp-map">' + ballparkMapSvg(st, state.djZone) + '</div>';
-    html += '<div class="bp-pin-banner' + (zone ? ' has-pin' : '') + '">' + (zone ? '📍 <b>내 자리: ' + esc(zone.label) + '</b> · ' + esc(zone.tip) : '지도에서 존을 눌러 <b>내 자리</b> 팁을 확인해 보세요') + '</div>';
-    if (st.seatTiers && st.seatTiers.length) {
-      html += '<div class="bp-floor-label">좌석 정보</div><div class="chip-grid">';
-      st.seatTiers.forEach(function (t) { html += '<span class="chip chip-soft">' + esc(t) + '</span>'; });
-      html += '</div>';
-    }
-    html += '</section>';
-    html += '<section class="card"><div class="stores-head"><h2 class="section-title">🍗 대표 먹거리</h2><span class="chip">2026 기준 · 변동 가능</span></div>';
-    html += '<div class="food-list">';
-    (st.foods || []).forEach(function (f) {
-      html += '<div class="food-item"><span class="food-emoji" aria-hidden="true">🍽️</span><div class="food-item-main"><div class="food-name">' + esc(f.name) + '</div>' + (f.note ? '<div class="food-note">' + esc(f.note) + '</div>' : '') + '</div></div>';
-    });
-    if (!(st.foods || []).length) html += '<div class="inline-empty"><span>등록된 대표 먹거리가 아직 없어요.</span></div>';
-    html += '</div><p class="note-text">매장·메뉴·가격은 2026 시즌 기준이고 2027 시즌에는 바뀔 수 있어요.</p></section>';
     html += stadiumLinksHtml(st);
     return html;
   }
@@ -1231,7 +1237,7 @@
     });
     html += '</div>';
     html += stadiumHeaderHtml(st);
-    html += st.id === 'daejeon' ? daejeonHtml(st) : otherStadiumHtml(st);
+    html += stadiumBodyHtml(st);
     el.innerHTML = html;
   }
 
@@ -3744,32 +3750,28 @@
       deleteGoodsById(target.getAttribute('data-id'));
     } else if (action === 'stadium-select') {
       state.stadiumSel = target.getAttribute('data-stadium') || 'daejeon';
-      state.djFloor = 'all';
+      state.djFloor = 'featured';
       state.djZone = null;
       renderStadium();
       window.scrollTo(0, 0);
-    } else if (action === 'dj-zone') {
-      var dzid = target.getAttribute('data-zone');
-      var dst = stadiumById('daejeon');
-      var dZone = null;
-      if (dst && dst.zones) {
-        for (var dzi = 0; dzi < dst.zones.length; dzi++) {
-          if (dst.zones[dzi].id === dzid) { dZone = dst.zones[dzi]; break; }
+    } else if (action === 'dj-zone' || action === 'st-zone') {
+      var zid = target.getAttribute('data-zone');
+      var curStadium = stadiumById(state.stadiumSel);
+      var zObj = null;
+      if (curStadium && curStadium.zones) {
+        for (var zi = 0; zi < curStadium.zones.length; zi++) {
+          if (curStadium.zones[zi].id === zid) { zObj = curStadium.zones[zi]; break; }
         }
       }
-      state.djZone = dzid;
-      state.djFloor = (dZone && dZone.floor) ? dZone.floor : 'all';
-      renderStadium();
-    } else if (action === 'st-zone') {
-      var szid = target.getAttribute('data-zone');
-      state.djZone = (state.djZone === szid) ? null : szid;
+      state.djZone = zObj ? zObj.id : zid;
+      state.djFloor = (zObj && zObj.floor) ? zObj.floor : 'featured';
       renderStadium();
     } else if (action === 'dj-floor') {
-      var fid = target.getAttribute('data-floor') || 'all';
-      state.djFloor = fid;
-      var fst = stadiumById('daejeon');
+      var fid = target.getAttribute('data-floor') || 'featured';
+      var fst = stadiumById(state.stadiumSel);
       var fZone = null;
-      if (fst && fst.zones && fid !== 'all') {
+      state.djFloor = fid;
+      if (fst && fst.zones && fid !== 'all' && fid !== 'featured') {
         for (var fzi = 0; fzi < fst.zones.length; fzi++) {
           if (fst.zones[fzi].floor === fid) { fZone = fst.zones[fzi]; break; }
         }

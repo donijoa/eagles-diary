@@ -1,9 +1,9 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "season": 2026,
   "badge": "2026 시즌 기준 · 2027 변경분 추후 업데이트",
   "updatedAt": "2026-12-23",
-  "source": "KBO·구단 공식 자료 및 2026 시즌 언론 보도 정리 (가격·매장은 변동될 수 있어요)",
+  "source": "KBO·구단 공식 자료, 2026 시즌 구장 먹거리 안내 및 자리어때(myseatcheck.com) 정리 (가격·매장은 변동될 수 있어요)",
   "stadiums": [
     {
       "id": "daejeon",
@@ -15,8 +15,8 @@
       "address": "대전광역시 중구 대종로 373 (부사동)",
       "opened": "2025년 3월 개장",
       "summary": "한화 이글스의 새 홈구장. 지하 2층~지상 4층, 약 2만 7천석 규모의 개방형 구장이에요.",
-      "note": "홈 경기장이라 9개 구장 중 가장 자세히 정리했어요. 존을 누르면 '내 자리' 핀과 가까운 매장이 자동으로 골라져요.",
-      "qrOrder": "현장 QR / 키오스크 주문 가능 · 한화이글스 공식앱(3D 좌석뷰·매장 안내)",
+      "note": "홈 경기장이에요. 존을 누르면 '내 자리' 핀과 가까운 층 매장이 자동으로 골라지고, 구장별 대표 메뉴는 ⭐ 대표먹거리에서 바로 볼 수 있어요.",
+      "qrOrder": "🌐 웹 모바일오더: 테이블페이(OKPOS) · 현장 매장 QR 주문 · 한화이글스 공식앱",
       "transit": [
         "대전역·복합터미널 → 급행4번",
         "중앙로역 → 604번"
@@ -30,6 +30,10 @@
         "외야지정·잔디석"
       ],
       "floors": [
+        {
+          "id": "featured",
+          "label": "⭐ 대표먹거리"
+        },
         {
           "id": "all",
           "label": "전체"
@@ -128,7 +132,11 @@
               "name": "순대",
               "price": 5000
             }
-          ]
+          ],
+          "orderUrl": "https://tablepay.okpos.co.kr/shop-group?qr=jGn8jAjSvWax18kw",
+          "featured": true,
+          "featuredRank": 1,
+          "featuredNote": "한화생명 볼파크 필수 원조 떡볶이 · 떡볶이 7,000원"
         },
         {
           "name": "이글스 브루어리·오수리",
@@ -142,7 +150,11 @@
               "name": "버터구이오징어 홈런",
               "price": 14000
             }
-          ]
+          ],
+          "orderUrl": "https://tablepay.okpos.co.kr/shop-group?qr=jGn8jAjSvWax18kw",
+          "featured": true,
+          "featuredRank": 2,
+          "featuredNote": "생맥주 500cc 4,200원 + 버터구이오징어 홈런 14,000원"
         },
         {
           "name": "선비꼬마김밥",
@@ -156,7 +168,8 @@
               "name": "김밥 5줄",
               "price": 7000
             }
-          ]
+          ],
+          "orderUrl": "https://tablepay.okpos.co.kr/shop-group?qr=jGn8jAjSvWax18kw"
         },
         {
           "name": "북촌손만두",
@@ -170,7 +183,8 @@
               "name": "육회컵물회",
               "price": 16000
             }
-          ]
+          ],
+          "orderUrl": "https://tablepay.okpos.co.kr/shop-group?qr=jGn8jAjSvWax18kw"
         },
         {
           "name": "명랑핫도그",
@@ -184,7 +198,8 @@
               "name": "통모짜",
               "price": 4700
             }
-          ]
+          ],
+          "orderUrl": "https://tablepay.okpos.co.kr/shop-group?qr=jGn8jAjSvWax18kw"
         },
         {
           "name": "BBQ치킨",
@@ -240,7 +255,8 @@
               "name": "황금올리브 순살",
               "price": 27000
             }
-          ]
+          ],
+          "orderUrl": "https://tablepay.okpos.co.kr/shop-group?qr=jGn8jAjSvWax18kw"
         },
         {
           "name": "자담치킨",
@@ -250,7 +266,8 @@
               "name": "불패치킨",
               "price": 26000
             }
-          ]
+          ],
+          "orderUrl": "https://tablepay.okpos.co.kr/shop-group?qr=jGn8jAjSvWax18kw"
         },
         {
           "name": "반올림피자",
@@ -260,7 +277,8 @@
               "name": "더블페퍼로니",
               "price": 19900
             }
-          ]
+          ],
+          "orderUrl": "https://tablepay.okpos.co.kr/shop-group?qr=jGn8jAjSvWax18kw"
         },
         {
           "name": "완미족발",
@@ -270,7 +288,8 @@
               "name": "족발콤보",
               "price": 22000
             }
-          ]
+          ],
+          "orderUrl": "https://tablepay.okpos.co.kr/shop-group?qr=jGn8jAjSvWax18kw"
         },
         {
           "name": "공차",
@@ -280,7 +299,8 @@
               "name": "패션프룻 히비스커스",
               "price": 5900
             }
-          ]
+          ],
+          "orderUrl": "https://tablepay.okpos.co.kr/shop-group?qr=jGn8jAjSvWax18kw"
         },
         {
           "name": "은구비커피",
@@ -290,7 +310,8 @@
               "name": "아메리카노",
               "price": 4500
             }
-          ]
+          ],
+          "orderUrl": "https://tablepay.okpos.co.kr/shop-group?qr=jGn8jAjSvWax18kw"
         },
         {
           "name": "GS25",
@@ -306,7 +327,11 @@
               "name": "국물떡볶이",
               "price": 7500
             }
-          ]
+          ],
+          "orderUrl": "https://tablepay.okpos.co.kr/shop-group?qr=jGn8jAjSvWax18kw",
+          "featured": true,
+          "featuredRank": 3,
+          "featuredNote": "3루 국물떡볶이 · 추억의 밀떡 7,500원"
         },
         {
           "name": "구르닭",
@@ -320,7 +345,11 @@
               "name": "닭유린기",
               "price": 9900
             }
-          ]
+          ],
+          "orderUrl": "https://tablepay.okpos.co.kr/shop-group?qr=jGn8jAjSvWax18kw",
+          "featured": true,
+          "featuredRank": 4,
+          "featuredNote": "3루 닭목살구이 13,000원 · 닭유린기 9,900원"
         },
         {
           "name": "농심가락",
@@ -334,7 +363,8 @@
               "name": "어묵우동",
               "price": 7000
             }
-          ]
+          ],
+          "orderUrl": "https://tablepay.okpos.co.kr/shop-group?qr=jGn8jAjSvWax18kw"
         },
         {
           "name": "브뤼셀프라이",
@@ -344,7 +374,11 @@
               "name": "홈런",
               "price": 12600
             }
-          ]
+          ],
+          "orderUrl": "https://tablepay.okpos.co.kr/shop-group?qr=jGn8jAjSvWax18kw",
+          "featured": true,
+          "featuredRank": 8,
+          "featuredNote": "홈런 세트 12,600원 — 3루 감자튀김"
         },
         {
           "name": "요아정",
@@ -354,7 +388,11 @@
               "name": "홈런의 정석",
               "price": 18000
             }
-          ]
+          ],
+          "orderUrl": "https://tablepay.okpos.co.kr/shop-group?qr=jGn8jAjSvWax18kw",
+          "featured": true,
+          "featuredRank": 7,
+          "featuredNote": "홈런의 정석 18,000원 — 3루 요거트 아이스크림"
         },
         {
           "name": "자담치킨",
@@ -375,7 +413,9 @@
               "name": "치킨새우강정",
               "price": 18000
             }
-          ]
+          ],
+          "orderUrl": "https://tablepay.okpos.co.kr/shop-group?qr=jGn8jAjSvWax18kw",
+          "loc": "1층 3루 · 3루 게이트 옆"
         },
         {
           "name": "GS25",
@@ -396,7 +436,9 @@
               "name": "KC 비프버거",
               "price": 17000
             }
-          ]
+          ],
+          "orderUrl": "https://tablepay.okpos.co.kr/shop-group?qr=jGn8jAjSvWax18kw",
+          "loc": "2층 1루 · 아라마크"
         },
         {
           "name": "EXPRESS",
@@ -432,7 +474,8 @@
               "name": "황금올리브 순살",
               "price": 27000
             }
-          ]
+          ],
+          "orderUrl": "https://tablepay.okpos.co.kr/shop-group?qr=jGn8jAjSvWax18kw"
         },
         {
           "name": "역전우동",
@@ -442,7 +485,9 @@
               "name": "모둠어묵우동",
               "price": 8000
             }
-          ]
+          ],
+          "orderUrl": "https://tablepay.okpos.co.kr/shop-group?qr=jGn8jAjSvWax18kw",
+          "loc": "2층 3루 끝 · 더본테이스티"
         },
         {
           "name": "연돈볼카츠",
@@ -452,7 +497,12 @@
               "name": "볼카츠팝+생맥주",
               "price": 15000
             }
-          ]
+          ],
+          "orderUrl": "https://tablepay.okpos.co.kr/shop-group?qr=jGn8jAjSvWax18kw",
+          "loc": "2층 3루 끝 · 더본테이스티",
+          "featured": true,
+          "featuredRank": 6,
+          "featuredNote": "더본테이스티 인기 · 볼카츠팝+생맥주 15,000원"
         },
         {
           "name": "백스비어",
@@ -462,7 +512,9 @@
               "name": "홈플레이트 세트",
               "price": 22900
             }
-          ]
+          ],
+          "orderUrl": "https://tablepay.okpos.co.kr/shop-group?qr=jGn8jAjSvWax18kw",
+          "loc": "2층 3루 끝 · 더본테이스티"
         },
         {
           "name": "새마을식당",
@@ -476,7 +528,9 @@
               "name": "삼겹살 도시락",
               "price": 19000
             }
-          ]
+          ],
+          "orderUrl": "https://tablepay.okpos.co.kr/shop-group?qr=jGn8jAjSvWax18kw",
+          "loc": "2층 3루 끝 · 더본테이스티"
         },
         {
           "name": "빽보이피자",
@@ -486,7 +540,9 @@
               "name": "열탄불고기 피자",
               "price": 20900
             }
-          ]
+          ],
+          "orderUrl": "https://tablepay.okpos.co.kr/shop-group?qr=jGn8jAjSvWax18kw",
+          "loc": "2층 3루 끝 · 더본테이스티"
         },
         {
           "name": "고투웍",
@@ -496,7 +552,12 @@
               "name": "레몬크림새우",
               "price": 18000
             }
-          ]
+          ],
+          "orderUrl": "https://tablepay.okpos.co.kr/shop-group?qr=jGn8jAjSvWax18kw",
+          "loc": "2층 3루 끝 · 더본테이스티",
+          "featured": true,
+          "featuredRank": 5,
+          "featuredNote": "더본테이스티 시그니처 레몬크림새우 18,000원"
         },
         {
           "name": "한신포차",
@@ -506,7 +567,9 @@
               "name": "무뼈닭발 세트",
               "price": 24000
             }
-          ]
+          ],
+          "orderUrl": "https://tablepay.okpos.co.kr/shop-group?qr=jGn8jAjSvWax18kw",
+          "loc": "2층 3루 끝 · 더본테이스티"
         },
         {
           "name": "리춘시장",
@@ -516,14 +579,18 @@
               "name": "마라어옥",
               "price": 9900
             }
-          ]
+          ],
+          "orderUrl": "https://tablepay.okpos.co.kr/shop-group?qr=jGn8jAjSvWax18kw",
+          "loc": "2층 3루 끝 · 더본테이스티"
         },
         {
           "name": "스플래쉬",
           "floor": "4f-3b",
           "place": true,
           "note": "4층 3루 인피니티 풀 · 스페셜존 (음식 매장은 아래 층을 이용해요)",
-          "menu": []
+          "menu": [],
+          "orderUrl": "https://tablepay.okpos.co.kr/shop-group?qr=jGn8jAjSvWax18kw",
+          "loc": "4층 3루 · 스플래쉬존(인피니티 풀)"
         },
         {
           "name": "빽다방 빵연구소",
@@ -548,22 +615,31 @@
       ],
       "links": [
         {
-          "label": "자리어때 야구장 시야",
-          "url": "https://myseatcheck.com/baseball/"
+          "label": "🪑 자리어때 대전 좌석 시야",
+          "url": "https://myseatcheck.com/%eb%8c%80%ec%a0%84%ed%95%9c%ed%99%94%ec%83%9d%eb%aa%85%eb%b3%bc%ed%8c%8c%ed%81%ac/"
         },
         {
-          "label": "자리어때 대전 먹거리",
+          "label": "🍽️ 자리어때 대전 먹거리",
           "url": "https://myseatcheck.com/%eb%8c%80%ec%a0%84%ed%95%9c%ed%99%94%ec%83%9d%eb%aa%85%eb%b3%bc%ed%8c%8c%ed%81%ac-%eb%a8%b9%ea%b1%b0%eb%a6%ac/"
         },
         {
-          "label": "📱 한화이글스 공식앱 (Android)",
+          "label": "🌐 모바일 주문 바로가기 · 테이블페이(OKPOS)",
+          "url": "https://tablepay.okpos.co.kr/shop-group?qr=jGn8jAjSvWax18kw"
+        },
+        {
+          "label": "📱 앱 설치 · 한화이글스 공식앱 (Android)",
           "url": "https://play.google.com/store/apps/details?id=com.handstudio.android.hanwhaeagles"
         },
         {
-          "label": "📱 한화이글스 공식앱 (iOS)",
+          "label": "📱 앱 설치 · 한화이글스 공식앱 (iOS)",
           "url": "https://apps.apple.com/kr/app/%ED%95%9C%ED%99%94%EC%9D%B4%EA%B8%80%EC%8A%A4-%EA%B3%B5%EC%8B%9D%EC%95%B1/id1402525780"
         }
-      ]
+      ],
+      "seatViewUrl": "https://myseatcheck.com/%eb%8c%80%ec%a0%84%ed%95%9c%ed%99%94%ec%83%9d%eb%aa%85%eb%b3%bc%ed%8c%8c%ed%81%ac/",
+      "foodUrl": "https://myseatcheck.com/%eb%8c%80%ec%a0%84%ed%95%9c%ed%99%94%ec%83%9d%eb%aa%85%eb%b3%bc%ed%8c%8c%ed%81%ac-%eb%a8%b9%ea%b1%b0%eb%a6%ac/",
+      "orderUrl": "https://tablepay.okpos.co.kr/shop-group?qr=jGn8jAjSvWax18kw",
+      "orderName": "테이블페이(OKPOS)",
+      "priceAsOf": "2026 시즌 메뉴판 기준 (2026-03 확인)"
     },
     {
       "id": "jamsil",
@@ -588,65 +664,1323 @@
         {
           "id": "1b",
           "label": "1루 홈",
-          "tip": "1루 내야 지정석 — 그라운드와 가까운 정면 시야"
+          "tip": "1루 내야 지정석 — 1루 2층에 버거리·통빱·초장집·명인만두, 1루 3층에 BBQ·스테프핫도그",
+          "floor": "1b-2f"
         },
         {
           "id": "c",
           "label": "중앙",
-          "tip": "포수 후면·중앙 테이블석 — 경기를 정면으로 편하게"
+          "tip": "포수 후면·중앙 테이블석 — 2.5층 브뤼셀프라이·짝태패밀리 토시래",
+          "floor": "2.5f"
         },
         {
           "id": "3b",
           "label": "3루 원정",
-          "tip": "3루 내야 지정석 — 한화 원정석은 3루 쪽 (2026 잠실 기준)"
+          "tip": "3루 내야 지정석 — 한화 원정석은 3루 쪽 · 3루 2층에 잠실원샷·보영만두·요아정",
+          "floor": "3b-2f"
         },
         {
           "id": "of",
           "label": "외야",
-          "tip": "외야 지정석 — 가성비 좋은 외야 뷰"
-        }
-      ],
-      "foods": [
-        {
-          "name": "초장집 육회물회컵",
-          "note": "2026 시즌 대표 메뉴"
-        },
-        {
-          "name": "원샷 커리치킨",
-          "note": "맥주컵 일체형 패키지 · 2025 기준 12,500원"
-        },
-        {
-          "name": "보영만두 쫄면·군만두",
-          "note": "2층 3루 · 각 8,500원 (2026 신규)"
-        },
-        {
-          "name": "통밥 삼겹살 정식 + 김치말이국수",
-          "note": "삼겹살과 살얼음 김치말이국수 조합"
-        },
-        {
-          "name": "백미당 · 명인만두",
-          "note": "디저트·만두"
+          "tip": "외야 지정석 — 외야~3루·외야~1루 매장과 4층 네이비석 상단 매장",
+          "floor": "of-3b"
         }
       ],
       "links": [
         {
-          "label": "자리어때 야구장 시야",
-          "url": "https://myseatcheck.com/baseball/"
-        },
-        {
-          "label": "자리어때 잠실 시야",
+          "label": "🪑 자리어때 잠실 좌석 시야",
           "url": "https://myseatcheck.com/%ec%84%9c%ec%9a%b8-%ec%9e%a0%ec%8b%a4%ec%95%bc%ea%b5%ac%ec%9e%a5/"
         },
         {
-          "label": "🍗 배달 타자 주문 앱 (Android)",
+          "label": "🍽️ 자리어때 잠실 먹거리",
+          "url": "https://myseatcheck.com/%ec%84%9c%ec%9a%b8-%ec%9e%a0%ec%8b%a4%ec%95%bc%ea%b5%ac%ec%9e%a5-%eb%a8%b9%ea%b1%b0%eb%a6%ac/"
+        },
+        {
+          "label": "📱 앱 설치 · 배달 타자 주문 앱 (Android)",
           "url": "https://play.google.com/store/apps/details?hl=ko&id=kr.co.wylie.amoje"
         },
         {
-          "label": "🍗 배달 타자 주문 앱 (iOS)",
+          "label": "📱 앱 설치 · 배달 타자 주문 앱 (iOS)",
           "url": "https://apps.apple.com/kr/app/%EB%B0%B0%EB%8B%AC-%ED%83%80%EC%9E%90/id6742392776"
         }
       ],
-      "qrOrder": "배달 타자 앱 모바일오더·좌석 배달/픽업 (2026 잠실 기준)"
+      "qrOrder": "📱 배달 타자 앱 모바일오더·좌석 배달/픽업 (전용 앱)",
+      "floors": [
+        {
+          "id": "featured",
+          "label": "⭐ 대표먹거리"
+        },
+        {
+          "id": "all",
+          "label": "전체"
+        },
+        {
+          "id": "1b-2f",
+          "label": "1루 2층"
+        },
+        {
+          "id": "1b-3f",
+          "label": "1루 3층"
+        },
+        {
+          "id": "2.5f",
+          "label": "2.5층"
+        },
+        {
+          "id": "3b-2f",
+          "label": "3루 2층"
+        },
+        {
+          "id": "3b-3f",
+          "label": "3루 3층"
+        },
+        {
+          "id": "4f",
+          "label": "4층 네이비석"
+        },
+        {
+          "id": "ext-1b",
+          "label": "1루 외부 광장"
+        },
+        {
+          "id": "of-3b",
+          "label": "외야~3루"
+        },
+        {
+          "id": "of-1b",
+          "label": "외야~1루"
+        }
+      ],
+      "stores": [
+        {
+          "name": "BP PLUS",
+          "floor": "1b-2f",
+          "loc": "1루 2층",
+          "menu": [
+            {
+              "name": "슬러시",
+              "price": 6000
+            },
+            {
+              "name": "스무디·요거트",
+              "price": 7000
+            },
+            {
+              "name": "아이스티·에이드",
+              "price": 6000
+            }
+          ]
+        },
+        {
+          "name": "버거리",
+          "floor": "1b-2f",
+          "loc": "1루 2층",
+          "menu": [
+            {
+              "name": "버거리팩",
+              "price": 23200
+            },
+            {
+              "name": "더블콤보팩",
+              "price": 20600
+            },
+            {
+              "name": "버거리버거 세트",
+              "price": 12000
+            }
+          ],
+          "moreMenus": 5
+        },
+        {
+          "name": "GS25",
+          "floor": "1b-2f",
+          "loc": "1루 2층",
+          "note": "편의점"
+        },
+        {
+          "name": "OBC 수제맥주",
+          "floor": "1b-2f",
+          "loc": "1루 2층",
+          "menu": [
+            {
+              "name": "프리미엄 수제맥주 한 잔",
+              "price": 10000
+            }
+          ]
+        },
+        {
+          "name": "꼬꼬닭 CAFE",
+          "floor": "1b-2f",
+          "loc": "1루 2층",
+          "menu": [
+            {
+              "name": "닭강정(순살) 소",
+              "price": 14000
+            },
+            {
+              "name": "닭강정(순살) 대",
+              "price": 25000
+            },
+            {
+              "name": "불닭마요강정",
+              "price": 14000
+            }
+          ],
+          "moreMenus": 2
+        },
+        {
+          "name": "명인만두",
+          "floor": "1b-2f",
+          "loc": "1루 2층",
+          "menu": [
+            {
+              "name": "모듬만두 1세트",
+              "price": 26000
+            },
+            {
+              "name": "모듬만두 2·3세트",
+              "price": 22000
+            },
+            {
+              "name": "만떡 1세트",
+              "price": 15000
+            }
+          ],
+          "moreMenus": 3,
+          "featured": true,
+          "featuredRank": 7,
+          "featuredNote": "모듬만두 1세트 26,000원 — 1루 2층"
+        },
+        {
+          "name": "辛철판(신철판)",
+          "floor": "1b-2f",
+          "loc": "1루 2층",
+          "menu": [
+            {
+              "name": "야채곱창",
+              "price": 12900
+            },
+            {
+              "name": "순대곱창",
+              "price": 14900
+            },
+            {
+              "name": "직화무뼈닭발",
+              "price": 17900
+            }
+          ],
+          "moreMenus": 3
+        },
+        {
+          "name": "앤티앤스프레즐",
+          "floor": "1b-2f",
+          "loc": "1루 2층",
+          "menu": [
+            {
+              "name": "1루세트(오리지널+음료)",
+              "price": 11000
+            },
+            {
+              "name": "2루세트(아몬드 크림치즈+음료)",
+              "price": 12000
+            },
+            {
+              "name": "3루세트",
+              "price": 18000
+            }
+          ],
+          "moreMenus": 1
+        },
+        {
+          "name": "이가네떡볶이",
+          "floor": "1b-2f",
+          "loc": "1루 2층",
+          "menu": [
+            {
+              "name": "이가네 떡볶이",
+              "price": 7500
+            },
+            {
+              "name": "꼬치어묵(2개)",
+              "price": 6500
+            },
+            {
+              "name": "구운계란(3개)",
+              "price": 4000
+            }
+          ],
+          "moreMenus": 3
+        },
+        {
+          "name": "통빱",
+          "floor": "1b-2f",
+          "loc": "1루 2층",
+          "menu": [
+            {
+              "name": "캠핑세트",
+              "price": 31000
+            },
+            {
+              "name": "삼겹살 세트 C(삼겹살 정식+면류 1개)",
+              "price": 28000
+            },
+            {
+              "name": "삼겹살 정식",
+              "price": 22000
+            }
+          ],
+          "moreMenus": 3,
+          "featured": true,
+          "featuredRank": 3,
+          "featuredNote": "삼겹살 정식 22,000원 + 김치말이국수 · 캠핑세트 31,000원"
+        },
+        {
+          "name": "BHC치킨",
+          "floor": "1b-2f",
+          "loc": "1루 2층",
+          "menu": [
+            {
+              "name": "순살 뿌링클",
+              "price": 25000
+            },
+            {
+              "name": "순살 뿌링클 세트",
+              "price": 27000
+            },
+            {
+              "name": "순살 바삭클",
+              "price": 24000
+            }
+          ],
+          "moreMenus": 4
+        },
+        {
+          "name": "프라이돈·갑또리닭강정",
+          "floor": "1b-2f",
+          "loc": "1루 2층",
+          "menu": [
+            {
+              "name": "프라이돈",
+              "price": 21000
+            },
+            {
+              "name": "달콤 강정",
+              "price": 24000
+            },
+            {
+              "name": "매콤 강정",
+              "price": 24000
+            }
+          ],
+          "moreMenus": 1
+        },
+        {
+          "name": "타코잇",
+          "floor": "1b-2f",
+          "loc": "1루 2층",
+          "menu": [
+            {
+              "name": "잠실밤",
+              "price": 12000
+            },
+            {
+              "name": "1루팩",
+              "price": 15000
+            },
+            {
+              "name": "2루팩",
+              "price": 15500
+            }
+          ],
+          "moreMenus": 1,
+          "featured": true,
+          "featuredRank": 6,
+          "featuredNote": "잠실 한정 잠실밤 12,000원 — 1루 2층"
+        },
+        {
+          "name": "초장집",
+          "floor": "1b-2f",
+          "loc": "1루 2층",
+          "menu": [
+            {
+              "name": "홈런물회컵",
+              "price": 17000
+            },
+            {
+              "name": "육회물회컵",
+              "price": 17000
+            },
+            {
+              "name": "컵어묵",
+              "price": 6500
+            }
+          ],
+          "moreMenus": 1,
+          "featured": true,
+          "featuredRank": 1,
+          "featuredNote": "잠실 명물 육회물회컵 17,000원 · 홈런물회컵 17,000원"
+        },
+        {
+          "name": "달콤커피",
+          "floor": "1b-2f",
+          "loc": "1루 2층",
+          "menu": [
+            {
+              "name": "아메리카노(R)",
+              "price": 4700
+            },
+            {
+              "name": "바닐라라떼(R)",
+              "price": 5700
+            },
+            {
+              "name": "복숭아 아이스티",
+              "price": 5500
+            }
+          ],
+          "moreMenus": 3
+        },
+        {
+          "name": "BBQ치킨",
+          "floor": "1b-3f",
+          "loc": "1루 3층",
+          "menu": [
+            {
+              "name": "황금올리브 비비윙스",
+              "price": 25000
+            },
+            {
+              "name": "크런치 순살크래커",
+              "price": 23000
+            },
+            {
+              "name": "크런치 순살크래커 양념",
+              "price": 25000
+            }
+          ],
+          "moreMenus": 2
+        },
+        {
+          "name": "GS25",
+          "floor": "1b-3f",
+          "loc": "1루 3층",
+          "note": "편의점"
+        },
+        {
+          "name": "스테프핫도그",
+          "floor": "1b-3f",
+          "loc": "1루 3층",
+          "menu": [
+            {
+              "name": "칠리독",
+              "price": 6000
+            },
+            {
+              "name": "불고기 핫도그",
+              "price": 7000
+            },
+            {
+              "name": "치즈 칠리독",
+              "price": 6500
+            }
+          ],
+          "moreMenus": 4
+        },
+        {
+          "name": "샤오마라",
+          "floor": "1b-3f",
+          "loc": "1루 3층",
+          "menu": [
+            {
+              "name": "샤오팩",
+              "price": 14500
+            },
+            {
+              "name": "더블샤오팩",
+              "price": 22500
+            },
+            {
+              "name": "바오컵",
+              "price": 10500
+            }
+          ],
+          "moreMenus": 3
+        },
+        {
+          "name": "브뤼셀프라이",
+          "floor": "2.5f",
+          "loc": "2.5층",
+          "menu": [
+            {
+              "name": "홈런 세트",
+              "price": 12600
+            },
+            {
+              "name": "안타 세트",
+              "price": 11600
+            },
+            {
+              "name": "2루타 세트",
+              "price": 11600
+            }
+          ],
+          "moreMenus": 3,
+          "featured": true,
+          "featuredRank": 5,
+          "featuredNote": "2.5층 감자튀김 · 홈런 세트 12,600원"
+        },
+        {
+          "name": "짝태패밀리·토시래",
+          "floor": "2.5f",
+          "loc": "2.5층",
+          "menu": [
+            {
+              "name": "피데기 오징어",
+              "price": 12500
+            },
+            {
+              "name": "버터 피데기",
+              "price": 13000
+            },
+            {
+              "name": "매운 피데기",
+              "price": 15000
+            }
+          ],
+          "moreMenus": 3,
+          "featured": true,
+          "featuredRank": 8,
+          "featuredNote": "버터 피데기 13,000원 — 2.5층 오징어 안주"
+        },
+        {
+          "name": "미스터피자",
+          "floor": "3b-2f",
+          "loc": "3루 2층",
+          "menu": [
+            {
+              "name": "조각피자",
+              "price": 6000
+            },
+            {
+              "name": "포테이토 골드 M",
+              "price": 31500
+            },
+            {
+              "name": "쉬림프 골드 M",
+              "price": 31500
+            }
+          ]
+        },
+        {
+          "name": "GS25",
+          "floor": "3b-2f",
+          "loc": "3루 2층",
+          "note": "편의점"
+        },
+        {
+          "name": "타코잇",
+          "floor": "3b-2f",
+          "loc": "3루 2층",
+          "menu": [
+            {
+              "name": "잠실밤",
+              "price": 12000
+            },
+            {
+              "name": "1루팩",
+              "price": 15000
+            },
+            {
+              "name": "2루팩",
+              "price": 15500
+            }
+          ],
+          "moreMenus": 1
+        },
+        {
+          "name": "XOXO핫도그",
+          "floor": "3b-2f",
+          "loc": "3루 2층",
+          "menu": [
+            {
+              "name": "불고기 핫도그",
+              "price": 7100
+            },
+            {
+              "name": "칠리치즈 핫도그",
+              "price": 7100
+            },
+            {
+              "name": "치폴레 새우 핫도그",
+              "price": 7900
+            }
+          ],
+          "moreMenus": 4
+        },
+        {
+          "name": "보영만두",
+          "floor": "3b-2f",
+          "loc": "3루 2층",
+          "menu": [
+            {
+              "name": "군만두",
+              "price": 8500
+            },
+            {
+              "name": "쫄면",
+              "price": 8500
+            },
+            {
+              "name": "쫄면2+군만두1 세트",
+              "price": 25500
+            }
+          ],
+          "moreMenus": 1,
+          "featured": true,
+          "featuredRank": 4,
+          "featuredNote": "군만두 8,500원 · 쫄면 8,500원 — 3루 2층"
+        },
+        {
+          "name": "달콤커피",
+          "floor": "3b-2f",
+          "loc": "3루 2층",
+          "menu": [
+            {
+              "name": "아메리카노(R)",
+              "price": 4700
+            },
+            {
+              "name": "바닐라라떼(R)",
+              "price": 5700
+            },
+            {
+              "name": "복숭아 아이스티",
+              "price": 5500
+            }
+          ],
+          "moreMenus": 3
+        },
+        {
+          "name": "BBQ치킨",
+          "floor": "3b-2f",
+          "loc": "3루 2층",
+          "menu": [
+            {
+              "name": "황금올리브 비비윙스",
+              "price": 25000
+            },
+            {
+              "name": "크런치 순살크래커",
+              "price": 23000
+            },
+            {
+              "name": "크런치 순살크래커 양념",
+              "price": 25000
+            }
+          ],
+          "moreMenus": 2
+        },
+        {
+          "name": "요아정",
+          "floor": "3b-2f",
+          "loc": "3루 2층",
+          "menu": [
+            {
+              "name": "샤인 캐치의 정석",
+              "price": 17500
+            },
+            {
+              "name": "홈런의 정석",
+              "price": 18000
+            },
+            {
+              "name": "멜론 히트의 정석",
+              "price": 18000
+            }
+          ],
+          "moreMenus": 3
+        },
+        {
+          "name": "수내닭꼬치",
+          "floor": "3b-2f",
+          "loc": "3루 2층",
+          "menu": [
+            {
+              "name": "떡닭꼬치",
+              "price": 6000
+            },
+            {
+              "name": "파닭꼬치",
+              "price": 6000
+            }
+          ]
+        },
+        {
+          "name": "팝콘",
+          "floor": "3b-2f",
+          "loc": "3루 2층",
+          "menu": [
+            {
+              "name": "카라멜 팝콘 홈런POP",
+              "price": 15000
+            },
+            {
+              "name": "리필",
+              "price": 5000
+            }
+          ]
+        },
+        {
+          "name": "이가네떡볶이",
+          "floor": "3b-2f",
+          "loc": "3루 2층",
+          "menu": [
+            {
+              "name": "이가네 떡볶이",
+              "price": 7500
+            },
+            {
+              "name": "꼬치어묵(2개)",
+              "price": 6500
+            },
+            {
+              "name": "구운계란(3개)",
+              "price": 4000
+            }
+          ],
+          "moreMenus": 3
+        },
+        {
+          "name": "잠실원샷",
+          "floor": "3b-2f",
+          "loc": "3루 2층",
+          "menu": [
+            {
+              "name": "원샷 핫 치즈스틱(음료 포함)",
+              "price": 14800
+            },
+            {
+              "name": "원샷 커리(음료 포함)",
+              "price": 12500
+            },
+            {
+              "name": "원샷 크림새우(음료 포함)",
+              "price": 14800
+            }
+          ],
+          "moreMenus": 3,
+          "featured": true,
+          "featuredRank": 2,
+          "featuredNote": "원샷 크림새우(음료 포함) 14,800원 — 잠실 대표 크림새우"
+        },
+        {
+          "name": "죠스떡볶이",
+          "floor": "3b-2f",
+          "loc": "3루 2층",
+          "menu": [
+            {
+              "name": "죠스떡볶이",
+              "price": 7000
+            },
+            {
+              "name": "로제떡볶이",
+              "price": 8000
+            },
+            {
+              "name": "죠스찰순대",
+              "price": 7500
+            }
+          ],
+          "moreMenus": 3
+        },
+        {
+          "name": "카페그라운드",
+          "floor": "3b-2f",
+          "loc": "3루 2층",
+          "menu": [
+            {
+              "name": "아메리카노",
+              "price": 5000
+            },
+            {
+              "name": "카페라떼",
+              "price": 5500
+            },
+            {
+              "name": "바닐라라떼",
+              "price": 6000
+            }
+          ],
+          "moreMenus": 3
+        },
+        {
+          "name": "통빱",
+          "floor": "3b-2f",
+          "loc": "3루 2층",
+          "menu": [
+            {
+              "name": "캠핑세트",
+              "price": 31000
+            },
+            {
+              "name": "삼겹살 세트 C(삼겹살 정식+면류 1개)",
+              "price": 28000
+            },
+            {
+              "name": "삼겹살 정식",
+              "price": 22000
+            }
+          ],
+          "moreMenus": 3
+        },
+        {
+          "name": "피자헛",
+          "floor": "3b-2f",
+          "loc": "3루 2층",
+          "menu": [
+            {
+              "name": "수퍼슈프림 M",
+              "price": 26500
+            },
+            {
+              "name": "베이컨포테이토 M",
+              "price": 26500
+            },
+            {
+              "name": "윙팩(8조각)",
+              "price": 9900
+            }
+          ]
+        },
+        {
+          "name": "BHC치킨",
+          "floor": "3b-2f",
+          "loc": "3루 2층",
+          "menu": [
+            {
+              "name": "순살 뿌링클",
+              "price": 25000
+            },
+            {
+              "name": "순살 뿌링클 세트",
+              "price": 27000
+            },
+            {
+              "name": "순살 바삭클",
+              "price": 24000
+            }
+          ],
+          "moreMenus": 4
+        },
+        {
+          "name": "우이락",
+          "floor": "3b-3f",
+          "loc": "3루 3층",
+          "menu": [
+            {
+              "name": "오리지널 고추튀김(3pcs)",
+              "price": 13000
+            },
+            {
+              "name": "콘소메 고추튀김",
+              "price": 14000
+            },
+            {
+              "name": "통모짜치즈 고추튀김",
+              "price": 14000
+            }
+          ],
+          "moreMenus": 3
+        },
+        {
+          "name": "픽베이크",
+          "floor": "3b-3f",
+          "loc": "3루 3층",
+          "menu": [
+            {
+              "name": "탑 클래식 세트",
+              "price": 12000
+            },
+            {
+              "name": "초코공방 반반 세트",
+              "price": 14000
+            },
+            {
+              "name": "토핑 반반 세트",
+              "price": 16000
+            }
+          ],
+          "moreMenus": 1
+        },
+        {
+          "name": "스테프핫도그",
+          "floor": "3b-3f",
+          "loc": "3루 3층",
+          "menu": [
+            {
+              "name": "칠리독",
+              "price": 6000
+            },
+            {
+              "name": "불고기 핫도그",
+              "price": 7000
+            },
+            {
+              "name": "치즈 칠리독",
+              "price": 6500
+            }
+          ],
+          "moreMenus": 4
+        },
+        {
+          "name": "GS25",
+          "floor": "3b-3f",
+          "loc": "3루 3층",
+          "note": "편의점"
+        },
+        {
+          "name": "샤오마라",
+          "floor": "4f",
+          "loc": "4층 304블록",
+          "menu": [
+            {
+              "name": "샤오팩",
+              "price": 14500
+            },
+            {
+              "name": "더블샤오팩",
+              "price": 22500
+            },
+            {
+              "name": "바오컵",
+              "price": 10500
+            }
+          ],
+          "moreMenus": 3
+        },
+        {
+          "name": "올떡",
+          "floor": "4f",
+          "loc": "4층 318블록",
+          "menu": [
+            {
+              "name": "올떡볶이",
+              "price": 7000
+            },
+            {
+              "name": "순대",
+              "price": 7500
+            },
+            {
+              "name": "순살닭강정 중",
+              "price": 14000
+            }
+          ],
+          "moreMenus": 3
+        },
+        {
+          "name": "잠실원샷",
+          "floor": "4f",
+          "loc": "4층 331블록",
+          "menu": [
+            {
+              "name": "원샷 핫 치즈스틱(음료 포함)",
+              "price": 14800
+            },
+            {
+              "name": "원샷 커리(음료 포함)",
+              "price": 12500
+            },
+            {
+              "name": "원샷 크림새우(음료 포함)",
+              "price": 14800
+            }
+          ],
+          "moreMenus": 3
+        },
+        {
+          "name": "야구에 꼬치다",
+          "floor": "4f",
+          "loc": "4층 네이비석 상단",
+          "menu": [
+            {
+              "name": "야키토리",
+              "price": 5500
+            },
+            {
+              "name": "후라이드·양념 닭꼬치",
+              "price": 5500
+            },
+            {
+              "name": "소떡소떡",
+              "price": 5000
+            }
+          ],
+          "moreMenus": 4
+        },
+        {
+          "name": "KFC치킨",
+          "floor": "ext-1b",
+          "loc": "1루 외부 광장",
+          "menu": [
+            {
+              "name": "텐더순살팩",
+              "price": 18000
+            },
+            {
+              "name": "캡봉팩",
+              "price": 18000
+            },
+            {
+              "name": "통다리순살팩",
+              "price": 27000
+            }
+          ],
+          "moreMenus": 3
+        },
+        {
+          "name": "광장식당",
+          "floor": "ext-1b",
+          "loc": "1루 외부 광장",
+          "menu": [
+            {
+              "name": "즉석김밥",
+              "price": 4000
+            },
+            {
+              "name": "라면",
+              "price": 5000
+            },
+            {
+              "name": "라면+공기밥",
+              "price": 6000
+            }
+          ],
+          "moreMenus": 18
+        },
+        {
+          "name": "꼬꼬닭 닭강정",
+          "floor": "ext-1b",
+          "loc": "1루 외부 광장",
+          "menu": [
+            {
+              "name": "후라이드(순살) 소",
+              "price": 13000
+            },
+            {
+              "name": "닭강정(순살) 소",
+              "price": 14000
+            },
+            {
+              "name": "닭강정(순살) 대",
+              "price": 25000
+            }
+          ],
+          "moreMenus": 4
+        },
+        {
+          "name": "도미노피자",
+          "floor": "ext-1b",
+          "loc": "1루 외부 광장",
+          "menu": [
+            {
+              "name": "블랙타이거 슈림프 L",
+              "price": 34900
+            },
+            {
+              "name": "LA 치즈롤링 갈비 스테이크 L",
+              "price": 33900
+            },
+            {
+              "name": "포테이토 L",
+              "price": 27900
+            }
+          ],
+          "moreMenus": 2
+        },
+        {
+          "name": "홈런마트",
+          "floor": "ext-1b",
+          "loc": "1루 외부 광장",
+          "note": "편의점"
+        },
+        {
+          "name": "BBQ치킨",
+          "floor": "of-3b",
+          "loc": "외야~3루",
+          "menu": [
+            {
+              "name": "황금올리브 비비윙스",
+              "price": 25000
+            },
+            {
+              "name": "크런치 순살크래커",
+              "price": 23000
+            },
+            {
+              "name": "크런치 순살크래커 양념",
+              "price": 25000
+            }
+          ],
+          "moreMenus": 2
+        },
+        {
+          "name": "BHC치킨",
+          "floor": "of-3b",
+          "loc": "외야~3루",
+          "menu": [
+            {
+              "name": "순살 뿌링클",
+              "price": 25000
+            },
+            {
+              "name": "순살 뿌링클 세트",
+              "price": 27000
+            },
+            {
+              "name": "순살 바삭클",
+              "price": 24000
+            }
+          ],
+          "moreMenus": 4
+        },
+        {
+          "name": "GS25",
+          "floor": "of-3b",
+          "loc": "외야~3루",
+          "note": "편의점"
+        },
+        {
+          "name": "잠실원샷·미스터피자",
+          "floor": "of-3b",
+          "loc": "외야~3루",
+          "menu": [
+            {
+              "name": "원샷 핫 치즈스틱(음료 포함)",
+              "price": 14800
+            },
+            {
+              "name": "원샷 커리(음료 포함)",
+              "price": 12500
+            },
+            {
+              "name": "원샷 크림새우(음료 포함)",
+              "price": 14800
+            }
+          ],
+          "moreMenus": 4
+        },
+        {
+          "name": "카페바른생활",
+          "floor": "of-3b",
+          "loc": "외야~3루",
+          "menu": [
+            {
+              "name": "아메리카노",
+              "price": 4500
+            },
+            {
+              "name": "카페라떼",
+              "price": 4500
+            },
+            {
+              "name": "바닐라라떼",
+              "price": 5700
+            }
+          ],
+          "moreMenus": 5
+        },
+        {
+          "name": "자문밖",
+          "floor": "of-3b",
+          "loc": "외야~3루",
+          "menu": [
+            {
+              "name": "살얼음 김치 바람 국수",
+              "price": 8000
+            },
+            {
+              "name": "살얼음 김치 바람 비빔국수",
+              "price": 8000
+            },
+            {
+              "name": "소금김밥",
+              "price": 8000
+            }
+          ],
+          "moreMenus": 3
+        },
+        {
+          "name": "명인만두",
+          "floor": "of-3b",
+          "loc": "외야~3루",
+          "menu": [
+            {
+              "name": "모듬만두 1세트",
+              "price": 26000
+            },
+            {
+              "name": "모듬만두 2·3세트",
+              "price": 22000
+            },
+            {
+              "name": "만떡 1세트",
+              "price": 15000
+            }
+          ],
+          "moreMenus": 3
+        },
+        {
+          "name": "버거리",
+          "floor": "of-3b",
+          "loc": "외야~3루",
+          "menu": [
+            {
+              "name": "버거리팩",
+              "price": 23200
+            },
+            {
+              "name": "더블콤보팩",
+              "price": 20600
+            },
+            {
+              "name": "버거리버거 세트",
+              "price": 12000
+            }
+          ],
+          "moreMenus": 5
+        },
+        {
+          "name": "초장집",
+          "floor": "of-3b",
+          "loc": "외야~3루",
+          "menu": [
+            {
+              "name": "홈런물회컵",
+              "price": 17000
+            },
+            {
+              "name": "육회물회컵",
+              "price": 17000
+            },
+            {
+              "name": "컵어묵",
+              "price": 6500
+            }
+          ],
+          "moreMenus": 1
+        },
+        {
+          "name": "BBQ·닭꼬치",
+          "floor": "of-1b",
+          "loc": "외야~1루",
+          "menu": [
+            {
+              "name": "황금올리브 비비윙스",
+              "price": 25000
+            },
+            {
+              "name": "크런치 순살크래커",
+              "price": 23000
+            },
+            {
+              "name": "크런치 순살크래커 양념",
+              "price": 25000
+            }
+          ],
+          "moreMenus": 4
+        },
+        {
+          "name": "이쁜여우핫도그",
+          "floor": "of-1b",
+          "loc": "외야~1루",
+          "menu": [
+            {
+              "name": "베이컨콘마요",
+              "price": 10900
+            },
+            {
+              "name": "칠리치즈",
+              "price": 8900
+            },
+            {
+              "name": "핫바비큐",
+              "price": 8900
+            }
+          ],
+          "moreMenus": 4
+        },
+        {
+          "name": "버거리",
+          "floor": "of-1b",
+          "loc": "외야~1루",
+          "menu": [
+            {
+              "name": "버거리팩",
+              "price": 23200
+            },
+            {
+              "name": "더블콤보팩",
+              "price": 20600
+            },
+            {
+              "name": "버거리버거 세트",
+              "price": 12000
+            }
+          ],
+          "moreMenus": 5
+        },
+        {
+          "name": "스테이션",
+          "floor": "of-1b",
+          "loc": "외야~1루",
+          "menu": [
+            {
+              "name": "곤삼이(곤약삼겹 물냉면)",
+              "price": 20000
+            },
+            {
+              "name": "스테이션나쵸",
+              "price": 15000
+            }
+          ]
+        },
+        {
+          "name": "빙동댕",
+          "floor": "of-1b",
+          "loc": "외야~1루",
+          "menu": [
+            {
+              "name": "눈꽃팥빙수",
+              "price": 12500
+            },
+            {
+              "name": "초코오레오빙수",
+              "price": 15500
+            },
+            {
+              "name": "딸기빙수",
+              "price": 15500
+            }
+          ],
+          "moreMenus": 2
+        },
+        {
+          "name": "GS25",
+          "floor": "of-1b",
+          "loc": "외야~1루",
+          "note": "편의점"
+        },
+        {
+          "name": "GS25 분식",
+          "floor": "of-1b",
+          "loc": "외야~1루",
+          "note": "편의점 분식 코너"
+        }
+      ],
+      "seatViewUrl": "https://myseatcheck.com/%ec%84%9c%ec%9a%b8-%ec%9e%a0%ec%8b%a4%ec%95%bc%ea%b5%ac%ec%9e%a5/",
+      "foodUrl": "https://myseatcheck.com/%ec%84%9c%ec%9a%b8-%ec%9e%a0%ec%8b%a4%ec%95%bc%ea%b5%ac%ec%9e%a5-%eb%a8%b9%ea%b1%b0%eb%a6%ac/",
+      "priceAsOf": "2026 시즌 메뉴판 기준 (2026-04-16 확인)"
     },
     {
       "id": "gocheok",
@@ -671,53 +2005,887 @@
         {
           "id": "1b",
           "label": "1루 홈",
-          "tip": "1루 내야 지정석 — 키움 홈 응원석 쪽"
+          "tip": "1루 내야 지정석 — 1루~중앙 2층(2~5번 통로)에 쉬림프쉐프·편밀밀·땅땅치킨·꼬치닭",
+          "floor": "1b-2f"
         },
         {
           "id": "c",
           "label": "중앙",
-          "tip": "중앙 테이블석 — 돔 안에서 쾌적하게"
+          "tip": "중앙 테이블석 — 1루~중앙 2층(2~5번 통로)·3루~중앙 2층(8~11번 통로) 매장",
+          "floor": "1b-2f"
         },
         {
           "id": "3b",
           "label": "3루 원정",
-          "tip": "3루 내야 지정석 — 한화 원정석은 3루 쪽"
+          "tip": "3루 내야 지정석 — 3루~중앙 2층(8~11번 통로)에 초장집·마왕족발·자담치킨",
+          "floor": "3b-2f"
         },
         {
           "id": "of",
           "label": "외야",
-          "tip": "외야 지정석 — 내야와 다른 시야를 볼 수 있어요"
-        }
-      ],
-      "foods": [
-        {
-          "name": "쉬림프셰프 크림새우",
-          "note": "약 16,000원 · 조기 품절이 잦아요 (반반새우도 있어요)"
-        },
-        {
-          "name": "감탄계 소금구이치킨",
-          "note": ""
-        },
-        {
-          "name": "백남옥손만두 반반만두",
-          "note": ""
-        },
-        {
-          "name": "명랑핫도그 크런치 어니언 핫도그",
-          "note": "고척 한정 메뉴"
-        },
-        {
-          "name": "카츠마마 김볶돈",
-          "note": ""
+          "tip": "외야 지정석 — 외야 3층(1~4번 통로)에 땅땅치킨·BHC·펠리돔 · 내야 4층(21~29번 통로)도 가까워요",
+          "floor": "of-3f"
         }
       ],
       "links": [
         {
-          "label": "자리어때 야구장 시야",
-          "url": "https://myseatcheck.com/baseball/"
+          "label": "🪑 자리어때 고척 좌석 시야",
+          "url": "https://myseatcheck.com/%ea%b3%a0%ec%b2%99-%ec%8a%a4%ec%b9%b4%ec%9d%b4%eb%8f%94-2/"
+        },
+        {
+          "label": "🍽️ 자리어때 고척 먹거리",
+          "url": "https://myseatcheck.com/%ea%b3%a0%ec%b2%99%ec%8a%a4%ec%b9%b4%ec%9d%b4%eb%8f%94-%eb%a8%b9%ea%b1%b0%eb%a6%ac/"
         }
       ],
-      "qrOrder": "현장 키오스크·매장 주문 (별도 구단 전용 오더앱 미운영)"
+      "qrOrder": "현장 키오스크·매장 주문 (별도 모바일오더 앱 없음 · 2026 기준)",
+      "floors": [
+        {
+          "id": "featured",
+          "label": "⭐ 대표먹거리"
+        },
+        {
+          "id": "all",
+          "label": "전체"
+        },
+        {
+          "id": "1b-2f",
+          "label": "1루~중앙 2층"
+        },
+        {
+          "id": "3b-2f",
+          "label": "3루~중앙 2층"
+        },
+        {
+          "id": "4f",
+          "label": "내야 4층"
+        },
+        {
+          "id": "of-3f",
+          "label": "외야 3층"
+        }
+      ],
+      "stores": [
+        {
+          "name": "BHC치킨",
+          "floor": "1b-2f",
+          "loc": "1루~중앙 2층 · 3번 통로",
+          "menu": [
+            {
+              "name": "순살 바삭클",
+              "price": 25000
+            },
+            {
+              "name": "순살 뿌링클",
+              "price": 26000
+            },
+            {
+              "name": "골드킹",
+              "price": 26000
+            }
+          ],
+          "moreMenus": 4
+        },
+        {
+          "name": "땅땅치킨",
+          "floor": "1b-2f",
+          "loc": "1루~중앙 2층 · 3번 통로",
+          "menu": [
+            {
+              "name": "허브순살치킨",
+              "price": 24000
+            },
+            {
+              "name": "매콤찹스",
+              "price": 24000
+            },
+            {
+              "name": "땡초마요찹스",
+              "price": 24000
+            }
+          ],
+          "moreMenus": 4,
+          "featured": true,
+          "featuredRank": 4,
+          "featuredNote": "허브순살치킨 24,000원 — 1루~중앙 2층 3번 통로"
+        },
+        {
+          "name": "매머드커피",
+          "floor": "1b-2f",
+          "loc": "1루~중앙 2층 · 3번 통로",
+          "menu": [
+            {
+              "name": "아메리카노 M",
+              "price": 4000
+            },
+            {
+              "name": "꿀커피",
+              "price": 4500
+            },
+            {
+              "name": "아샷추",
+              "price": 4500
+            }
+          ],
+          "moreMenus": 4
+        },
+        {
+          "name": "쉬림프쉐프",
+          "floor": "1b-2f",
+          "loc": "1루~중앙 2층 · 3번 통로",
+          "menu": [
+            {
+              "name": "크림 새우",
+              "price": 17000
+            },
+            {
+              "name": "마라새우",
+              "price": 17000
+            },
+            {
+              "name": "반반 새우(크림+마라)",
+              "price": 18000
+            }
+          ],
+          "featured": true,
+          "featuredRank": 1,
+          "featuredNote": "고척 명물 크림 새우 17,000원 · 반반 새우 18,000원"
+        },
+        {
+          "name": "BK버거",
+          "floor": "1b-2f",
+          "loc": "1루~중앙 2층 · 4번 통로",
+          "menu": [
+            {
+              "name": "퍼펙트비어세트",
+              "price": 16500
+            },
+            {
+              "name": "BK's 한우버거세트",
+              "price": 14500
+            },
+            {
+              "name": "슬라이더 치킨버거세트",
+              "price": 13900
+            }
+          ],
+          "moreMenus": 5
+        },
+        {
+          "name": "올떡볶이",
+          "floor": "1b-2f",
+          "loc": "1루~중앙 2층 · 4번 통로",
+          "menu": [
+            {
+              "name": "떡볶이",
+              "price": 6000
+            },
+            {
+              "name": "순대",
+              "price": 5500
+            },
+            {
+              "name": "오뎅",
+              "price": 5000
+            }
+          ],
+          "moreMenus": 4
+        },
+        {
+          "name": "편밀밀",
+          "floor": "1b-2f",
+          "loc": "1루~중앙 2층 · 4번 통로",
+          "menu": [
+            {
+              "name": "편밀밀 만두라자냐",
+              "price": 15000
+            },
+            {
+              "name": "만두고로케(4ea)",
+              "price": 9000
+            },
+            {
+              "name": "편밀밀 멘보샤",
+              "price": 12000
+            }
+          ],
+          "moreMenus": 5,
+          "featured": true,
+          "featuredRank": 3,
+          "featuredNote": "편밀밀 만두라자냐 15,000원 · 멘보샤 12,000원"
+        },
+        {
+          "name": "꼬치닭",
+          "floor": "1b-2f",
+          "loc": "1루~중앙 2층 · 5번 통로",
+          "menu": [
+            {
+              "name": "오코노미야끼 닭꼬치",
+              "price": 5500
+            },
+            {
+              "name": "매운체다 닭꼬치",
+              "price": 5500
+            },
+            {
+              "name": "불닭꼬치",
+              "price": 5000
+            }
+          ],
+          "moreMenus": 5
+        },
+        {
+          "name": "명랑핫도그",
+          "floor": "1b-2f",
+          "loc": "1루~중앙 2층 · 5번 통로",
+          "menu": [
+            {
+              "name": "크런치 어니언 핫도그",
+              "price": 6000
+            },
+            {
+              "name": "케이준 감자 핫도그",
+              "price": 5700
+            },
+            {
+              "name": "통모짜 핫도그",
+              "price": 5200
+            }
+          ],
+          "moreMenus": 4
+        },
+        {
+          "name": "멕시카나닭강정·편의점",
+          "floor": "1b-2f",
+          "loc": "1루~중앙 2층 · 2번 통로",
+          "menu": [
+            {
+              "name": "멕시카나 양념닭강정",
+              "price": 24000
+            },
+            {
+              "name": "음료",
+              "price": 3000
+            },
+            {
+              "name": "생수",
+              "price": 1500
+            }
+          ]
+        },
+        {
+          "name": "피자",
+          "floor": "1b-2f",
+          "loc": "1루~중앙 2층 · 2번 통로",
+          "menu": [
+            {
+              "name": "페스트리 포테이토 피자",
+              "price": 19000
+            },
+            {
+              "name": "페스트리 고구마 피자",
+              "price": 19000
+            },
+            {
+              "name": "페퍼로니 피자",
+              "price": 17000
+            }
+          ],
+          "moreMenus": 4
+        },
+        {
+          "name": "땅땅치킨",
+          "floor": "3b-2f",
+          "loc": "3루~중앙 2층 · 10번 통로",
+          "menu": [
+            {
+              "name": "허브순살치킨",
+              "price": 24000
+            },
+            {
+              "name": "매콤찹스",
+              "price": 24000
+            },
+            {
+              "name": "땡초마요찹스",
+              "price": 24000
+            }
+          ],
+          "moreMenus": 4
+        },
+        {
+          "name": "매머드커피",
+          "floor": "3b-2f",
+          "loc": "3루~중앙 2층 · 10번 통로",
+          "menu": [
+            {
+              "name": "아메리카노 M",
+              "price": 4000
+            },
+            {
+              "name": "꿀커피",
+              "price": 4500
+            },
+            {
+              "name": "아샷추",
+              "price": 4500
+            }
+          ],
+          "moreMenus": 4
+        },
+        {
+          "name": "자담치킨",
+          "floor": "3b-2f",
+          "loc": "3루~중앙 2층 · 10번 통로",
+          "menu": [
+            {
+              "name": "맵슐랭 크런치순살",
+              "price": 27000
+            },
+            {
+              "name": "후라이드 크런치순살",
+              "price": 26000
+            },
+            {
+              "name": "양념 크런치순살",
+              "price": 27000
+            }
+          ],
+          "moreMenus": 3
+        },
+        {
+          "name": "초장집",
+          "floor": "3b-2f",
+          "loc": "3루~중앙 2층 · 10번 통로",
+          "menu": [
+            {
+              "name": "백투백막회",
+              "price": 18000
+            },
+            {
+              "name": "우승컵물회",
+              "price": 17000
+            },
+            {
+              "name": "육회크런치",
+              "price": 18000
+            }
+          ],
+          "moreMenus": 5,
+          "featured": true,
+          "featuredRank": 2,
+          "featuredNote": "우승컵물회 17,000원 · 백투백막회 18,000원 — 3루~중앙 2층"
+        },
+        {
+          "name": "멕시카나닭강정·편의점",
+          "floor": "3b-2f",
+          "loc": "3루~중앙 2층 · 11번 통로",
+          "menu": [
+            {
+              "name": "멕시카나 양념닭강정",
+              "price": 24000
+            },
+            {
+              "name": "음료",
+              "price": 3000
+            },
+            {
+              "name": "생수",
+              "price": 1500
+            }
+          ]
+        },
+        {
+          "name": "스테프핫도그",
+          "floor": "3b-2f",
+          "loc": "3루~중앙 2층 · 11번 통로",
+          "menu": [
+            {
+              "name": "칠리독",
+              "price": 6000
+            },
+            {
+              "name": "스테프 핫도그",
+              "price": 6500
+            },
+            {
+              "name": "체다 치즈 핫도그",
+              "price": 6500
+            }
+          ],
+          "moreMenus": 4
+        },
+        {
+          "name": "마왕족발",
+          "floor": "3b-2f",
+          "loc": "3루~중앙 2층 · 9번 통로",
+          "menu": [
+            {
+              "name": "마왕통구이 레드",
+              "price": 20000
+            },
+            {
+              "name": "마왕족발만두(5ea)",
+              "price": 6500
+            },
+            {
+              "name": "김치전",
+              "price": 5000
+            }
+          ],
+          "moreMenus": 4,
+          "featured": true,
+          "featuredRank": 5,
+          "featuredNote": "마왕통구이 레드 20,000원 — 3루~중앙 2층 9번 통로"
+        },
+        {
+          "name": "올떡볶이",
+          "floor": "3b-2f",
+          "loc": "3루~중앙 2층 · 9번 통로",
+          "menu": [
+            {
+              "name": "떡볶이",
+              "price": 6000
+            },
+            {
+              "name": "순대",
+              "price": 5500
+            },
+            {
+              "name": "오뎅",
+              "price": 5000
+            }
+          ],
+          "moreMenus": 4
+        },
+        {
+          "name": "스트릿츄러스",
+          "floor": "3b-2f",
+          "loc": "3루~중앙 2층 · 8번 통로",
+          "menu": [
+            {
+              "name": "츄러스",
+              "price": 6500
+            },
+            {
+              "name": "쫀득츄로볼",
+              "price": 5500
+            },
+            {
+              "name": "아츄(아이스크림+츄러스)",
+              "price": 6200
+            }
+          ],
+          "moreMenus": 2
+        },
+        {
+          "name": "쉬림프쉐프",
+          "floor": "4f",
+          "loc": "내야 4층 · 21번 통로",
+          "menu": [
+            {
+              "name": "크림 새우",
+              "price": 17000
+            },
+            {
+              "name": "마라새우",
+              "price": 17000
+            },
+            {
+              "name": "반반 새우(크림+마라)",
+              "price": 18000
+            }
+          ]
+        },
+        {
+          "name": "히어로떡볶이·편의점",
+          "floor": "4f",
+          "loc": "내야 4층 · 24번 통로",
+          "menu": [
+            {
+              "name": "히어로 떡볶이",
+              "price": 6000
+            },
+            {
+              "name": "로제 떡볶이",
+              "price": 6000
+            },
+            {
+              "name": "곱창 떡볶이",
+              "price": 6000
+            }
+          ],
+          "moreMenus": 4,
+          "featured": true,
+          "featuredRank": 6,
+          "featuredNote": "히어로 떡볶이 6,000원 — 내야 4층 24번 통로"
+        },
+        {
+          "name": "탐앤탐스",
+          "floor": "4f",
+          "loc": "내야 4층 · 24번 통로",
+          "menu": [
+            {
+              "name": "아메리카노",
+              "price": 4600
+            },
+            {
+              "name": "아메리카노 벤티",
+              "price": 5800
+            },
+            {
+              "name": "카페라떼",
+              "price": 5200
+            }
+          ],
+          "moreMenus": 3
+        },
+        {
+          "name": "BK버거",
+          "floor": "4f",
+          "loc": "내야 4층 · 25번 통로",
+          "menu": [
+            {
+              "name": "퍼펙트비어세트",
+              "price": 16500
+            },
+            {
+              "name": "BK's 한우버거세트",
+              "price": 14500
+            },
+            {
+              "name": "슬라이더 치킨버거세트",
+              "price": 13900
+            }
+          ],
+          "moreMenus": 6
+        },
+        {
+          "name": "멕시카나치킨",
+          "floor": "4f",
+          "loc": "내야 4층 · 25번 통로",
+          "menu": [
+            {
+              "name": "양념닭강정",
+              "price": 24000
+            }
+          ]
+        },
+        {
+          "name": "자담치킨",
+          "floor": "4f",
+          "loc": "내야 4층 · 25번 통로",
+          "menu": [
+            {
+              "name": "맵슐랭 크런치순살",
+              "price": 27000
+            },
+            {
+              "name": "후라이드 크런치순살",
+              "price": 26000
+            },
+            {
+              "name": "양념 크런치순살",
+              "price": 27000
+            }
+          ],
+          "moreMenus": 3
+        },
+        {
+          "name": "BBQ",
+          "floor": "4f",
+          "loc": "내야 4층 · 26번 통로",
+          "menu": [
+            {
+              "name": "크런치 순살크래커",
+              "price": 25000
+            },
+            {
+              "name": "바사칸윙",
+              "price": 26000
+            },
+            {
+              "name": "테라 생맥주 1L",
+              "price": 10000
+            }
+          ],
+          "moreMenus": 1
+        },
+        {
+          "name": "브뤼셀프라이",
+          "floor": "4f",
+          "loc": "내야 4층 · 26번 통로",
+          "menu": [
+            {
+              "name": "홈런 세트",
+              "price": 12600
+            },
+            {
+              "name": "안타 세트",
+              "price": 11600
+            },
+            {
+              "name": "2루타 세트",
+              "price": 11600
+            }
+          ],
+          "moreMenus": 3,
+          "featured": true,
+          "featuredRank": 7,
+          "featuredNote": "홈런 세트 12,600원 — 내야 4층 26번 통로"
+        },
+        {
+          "name": "자담치킨",
+          "floor": "4f",
+          "loc": "내야 4층 · 28번 통로",
+          "menu": [
+            {
+              "name": "맵슐랭 크런치순살",
+              "price": 27000
+            },
+            {
+              "name": "후라이드 크런치순살",
+              "price": 26000
+            },
+            {
+              "name": "양념 크런치순살",
+              "price": 27000
+            }
+          ],
+          "moreMenus": 3
+        },
+        {
+          "name": "카츄마마",
+          "floor": "4f",
+          "loc": "내야 4층 · 28번 통로",
+          "menu": [
+            {
+              "name": "김볶돈",
+              "price": 14900
+            },
+            {
+              "name": "투움바우돈",
+              "price": 15900
+            },
+            {
+              "name": "열무돈",
+              "price": 14900
+            }
+          ],
+          "moreMenus": 3,
+          "featured": true,
+          "featuredRank": 8,
+          "featuredNote": "투움바우돈 15,900원 — 내야 4층 28번 통로"
+        },
+        {
+          "name": "우이락·편의점",
+          "floor": "4f",
+          "loc": "내야 4층 · 29번 통로",
+          "menu": [
+            {
+              "name": "오리지널 고추튀김(3pcs)",
+              "price": 13000
+            },
+            {
+              "name": "콘소메 고추튀김",
+              "price": 14000
+            },
+            {
+              "name": "매운양념 고추튀김",
+              "price": 14000
+            }
+          ],
+          "moreMenus": 2
+        },
+        {
+          "name": "BBQ·명랑핫도그",
+          "floor": "of-3f",
+          "loc": "외야 3층 · 4번 통로",
+          "menu": [
+            {
+              "name": "크런치 순살크래커",
+              "price": 25000
+            },
+            {
+              "name": "바사칸윙",
+              "price": 26000
+            },
+            {
+              "name": "크런치 어니언 핫도그",
+              "price": 6000
+            }
+          ],
+          "moreMenus": 3
+        },
+        {
+          "name": "BHC치킨",
+          "floor": "of-3f",
+          "loc": "외야 3층 · 4번 통로",
+          "menu": [
+            {
+              "name": "순살 바삭클",
+              "price": 25000
+            },
+            {
+              "name": "순살 뿌링클",
+              "price": 26000
+            },
+            {
+              "name": "골드킹",
+              "price": 26000
+            }
+          ],
+          "moreMenus": 5
+        },
+        {
+          "name": "스트릿츄러스",
+          "floor": "of-3f",
+          "loc": "외야 3층 · 4번 통로",
+          "menu": [
+            {
+              "name": "츄러스",
+              "price": 6500
+            },
+            {
+              "name": "쫀득츄로볼",
+              "price": 5500
+            },
+            {
+              "name": "아츄(아이스크림+츄러스)",
+              "price": 6200
+            }
+          ],
+          "moreMenus": 2
+        },
+        {
+          "name": "편의점",
+          "floor": "of-3f",
+          "loc": "외야 3층 · 4번 통로",
+          "note": "편의점"
+        },
+        {
+          "name": "땅땅치킨",
+          "floor": "of-3f",
+          "loc": "외야 3층 · 2번 통로",
+          "menu": [
+            {
+              "name": "허브순살치킨",
+              "price": 24000
+            },
+            {
+              "name": "매콤찹스",
+              "price": 24000
+            },
+            {
+              "name": "땡초마요찹스",
+              "price": 24000
+            }
+          ],
+          "moreMenus": 4
+        },
+        {
+          "name": "매머드커피",
+          "floor": "of-3f",
+          "loc": "외야 3층 · 2번 통로",
+          "menu": [
+            {
+              "name": "아메리카노 M",
+              "price": 4000
+            },
+            {
+              "name": "꿀커피",
+              "price": 4500
+            },
+            {
+              "name": "아샷추",
+              "price": 4500
+            }
+          ],
+          "moreMenus": 4
+        },
+        {
+          "name": "올떡볶이",
+          "floor": "of-3f",
+          "loc": "외야 3층 · 2번 통로",
+          "menu": [
+            {
+              "name": "떡볶이",
+              "price": 6000
+            },
+            {
+              "name": "순대",
+              "price": 5500
+            },
+            {
+              "name": "오뎅",
+              "price": 5000
+            }
+          ],
+          "moreMenus": 4
+        },
+        {
+          "name": "브뤼셀프라이",
+          "floor": "of-3f",
+          "loc": "외야 3층 · 1번 통로",
+          "menu": [
+            {
+              "name": "홈런 세트",
+              "price": 12600
+            },
+            {
+              "name": "안타 세트",
+              "price": 11600
+            },
+            {
+              "name": "2루타 세트",
+              "price": 11600
+            }
+          ],
+          "moreMenus": 3
+        },
+        {
+          "name": "땡땡피자·스테프핫도그",
+          "floor": "of-3f",
+          "loc": "외야 3층 · 1번 통로",
+          "menu": [
+            {
+              "name": "페스츄리 포테이토 피자",
+              "price": 19000
+            },
+            {
+              "name": "페퍼로니 피자",
+              "price": 17000
+            },
+            {
+              "name": "불고기피자",
+              "price": 17000
+            }
+          ],
+          "moreMenus": 4
+        },
+        {
+          "name": "펠리돔",
+          "floor": "of-3f",
+          "loc": "외야 3층 · 3번 통로",
+          "menu": [
+            {
+              "name": "오코노미야끼 닭꼬치",
+              "price": 5500
+            },
+            {
+              "name": "매운체다 닭꼬치",
+              "price": 5500
+            },
+            {
+              "name": "불닭꼬치",
+              "price": 5000
+            }
+          ],
+          "moreMenus": 5
+        }
+      ],
+      "seatViewUrl": "https://myseatcheck.com/%ea%b3%a0%ec%b2%99-%ec%8a%a4%ec%b9%b4%ec%9d%b4%eb%8f%94-2/",
+      "foodUrl": "https://myseatcheck.com/%ea%b3%a0%ec%b2%99%ec%8a%a4%ec%b9%b4%ec%9d%b4%eb%8f%94-%eb%a8%b9%ea%b1%b0%eb%a6%ac/",
+      "priceAsOf": "2026 시즌 메뉴판 기준 (2026-04-20 확인)"
     },
     {
       "id": "incheon",
@@ -743,53 +2911,1017 @@
         {
           "id": "1b",
           "label": "1루 홈",
-          "tip": "1루 내야 지정석 — 2층 1루 쪽 크림새우 매장이 가까워요"
+          "tip": "1루 내야 지정석 — 1루 2층(201~203 통로)에 스테이션(크림새우)·문학철판삼겹·허갈닭강정",
+          "floor": "2f-1b"
         },
         {
           "id": "c",
           "label": "중앙",
-          "tip": "중앙 테이블석 — 그라운드 정면 시야"
+          "tip": "중앙 테이블석 — 1층 중앙~1루(102~105 통로)·중앙~3루(107~109 통로) 매장",
+          "floor": "1f-1b"
         },
         {
           "id": "3b",
           "label": "3루 원정",
-          "tip": "3루 내야 지정석 — 한화 원정석은 3루 쪽, 3루 외야 몰리스 그린존도 이어져요"
+          "tip": "3루 내야 지정석 — 3루 2층(204~206 통로)에 킹콩떡볶이·자담치킨 · 1층 중앙~3루 107~109 통로",
+          "floor": "2f-3b"
         },
         {
           "id": "of",
           "label": "외야",
-          "tip": "몰리스 그린존 잔디 자유석 · 외야 바비큐존"
-        }
-      ],
-      "foods": [
-        {
-          "name": "스테이션 크림새우",
-          "note": "2층 1루 2번 게이트 근처 · 약 16,000~18,000원"
-        },
-        {
-          "name": "서울장수 달빛유자 슬러시",
-          "note": "크림새우와 함께 인기 조합"
-        },
-        {
-          "name": "버거원더스 88스테이크버거 · 치즈푸틴",
-          "note": "1층 1루"
-        },
-        {
-          "name": "민영활어공장 컵물회",
-          "note": "1층 3루 · 원정석에서 가까움"
-        },
-        {
-          "name": "허갈닭강정 닭강정",
-          "note": ""
+          "tip": "외야 지정석 — 외야 2층(204블럭·로케트배터리존·바비큐존) 매장",
+          "floor": "of-2f"
         }
       ],
       "links": [
         {
-          "label": "자리어때 야구장 시야",
-          "url": "https://myseatcheck.com/baseball/"
+          "label": "🪑 자리어때 인천 좌석 시야",
+          "url": "https://myseatcheck.com/%ec%9d%b8%ec%b2%9c-ssg-%eb%9e%9c%eb%8d%94%ec%8a%a4%ed%95%84%eb%93%9c/"
+        },
+        {
+          "label": "🍽️ 자리어때 인천 먹거리",
+          "url": "https://myseatcheck.com/%ec%9d%b8%ec%b2%9c-%eb%9e%9c%eb%8d%94%ec%8a%a4%ed%95%84%eb%93%9c-%eb%a8%b9%ea%b1%b0%eb%a6%ac/"
         }
       ],
-      "qrOrder": "현장 주문 + 일부 매장 요기요 주문 가능"
+      "qrOrder": "현장 주문 · 파파존스 좌석 배달은 매장 문자 주문 (별도 모바일오더 앱 없음)",
+      "floors": [
+        {
+          "id": "featured",
+          "label": "⭐ 대표먹거리"
+        },
+        {
+          "id": "all",
+          "label": "전체"
+        },
+        {
+          "id": "1f-1b",
+          "label": "중앙~1루 1층"
+        },
+        {
+          "id": "1f-3b",
+          "label": "중앙~3루 1층"
+        },
+        {
+          "id": "b1-3b",
+          "label": "3루 지하"
+        },
+        {
+          "id": "2f-1b",
+          "label": "1루 2층"
+        },
+        {
+          "id": "2f-3b",
+          "label": "3루 2층"
+        },
+        {
+          "id": "4f-1b",
+          "label": "1루 4층"
+        },
+        {
+          "id": "4f-3b",
+          "label": "3루 4층"
+        },
+        {
+          "id": "of-2f",
+          "label": "외야 2층"
+        },
+        {
+          "id": "of-tbl",
+          "label": "외야 테이블석 뒤"
+        }
+      ],
+      "stores": [
+        {
+          "name": "이마트24",
+          "floor": "1f-1b",
+          "loc": "중앙~1루 1층 · 102 통로",
+          "note": "편의점"
+        },
+        {
+          "name": "BHC·드림마켓",
+          "floor": "1f-1b",
+          "loc": "중앙~1루 1층 · 103 통로",
+          "menu": [
+            {
+              "name": "콰삭킹 순살",
+              "price": 25000
+            },
+            {
+              "name": "순살 뿌링클",
+              "price": 25000
+            },
+            {
+              "name": "더블팝 순살",
+              "price": 26000
+            }
+          ],
+          "moreMenus": 4
+        },
+        {
+          "name": "스트릿츄러스",
+          "floor": "1f-1b",
+          "loc": "중앙~1루 1층 · 103 통로",
+          "menu": [
+            {
+              "name": "츄러스",
+              "price": 6500
+            },
+            {
+              "name": "츄러스딥",
+              "price": 7500
+            },
+            {
+              "name": "아츄(아이스크림+츄러스)",
+              "price": 6200
+            }
+          ],
+          "moreMenus": 3
+        },
+        {
+          "name": "픽미31",
+          "floor": "1f-1b",
+          "loc": "중앙~1루 1층 · 103 통로",
+          "menu": [
+            {
+              "name": "칠리 치즈 핫도그",
+              "price": 8900
+            },
+            {
+              "name": "나초 플래터",
+              "price": 12000
+            },
+            {
+              "name": "나초 소세지 플래터",
+              "price": 14000
+            }
+          ],
+          "moreMenus": 4
+        },
+        {
+          "name": "버거 원더스",
+          "floor": "1f-1b",
+          "loc": "중앙~1루 1층 · 103 통로",
+          "menu": [
+            {
+              "name": "88 스테이크 버거",
+              "price": 7000
+            },
+            {
+              "name": "뉴욕 더블 베이컨 버거",
+              "price": 7000
+            },
+            {
+              "name": "불고기 버거",
+              "price": 4500
+            }
+          ],
+          "moreMenus": 6
+        },
+        {
+          "name": "스타벅스",
+          "floor": "1f-1b",
+          "loc": "중앙~1루 1층 · 104 통로",
+          "note": "카페 (메뉴 가격 미등록)"
+        },
+        {
+          "name": "우리동네 미미네",
+          "floor": "1f-1b",
+          "loc": "중앙~1루 1층 · 104 통로",
+          "menu": [
+            {
+              "name": "순살강정(대)",
+              "price": 22000
+            },
+            {
+              "name": "순살치킨(대)",
+              "price": 20000
+            },
+            {
+              "name": "뿌링순살(대)",
+              "price": 22000
+            }
+          ],
+          "moreMenus": 4
+        },
+        {
+          "name": "T mart",
+          "floor": "1f-1b",
+          "loc": "중앙~1루 1층 · 105 통로",
+          "menu": [
+            {
+              "name": "캔맥주 500ml",
+              "price": 4000
+            },
+            {
+              "name": "맥주 페트 1L",
+              "price": 7000
+            },
+            {
+              "name": "컵라면",
+              "price": 2500
+            }
+          ],
+          "moreMenus": 4
+        },
+        {
+          "name": "국대떡볶이",
+          "floor": "1f-1b",
+          "loc": "중앙~1루 1층 · 105 통로",
+          "menu": [
+            {
+              "name": "떡볶이",
+              "price": 5000
+            },
+            {
+              "name": "치즈 떡볶이",
+              "price": 6000
+            },
+            {
+              "name": "튀김세트",
+              "price": 5000
+            }
+          ],
+          "moreMenus": 6,
+          "featured": true,
+          "featuredRank": 6,
+          "featuredNote": "떡볶이 5,000원 · 치즈 떡볶이 6,000원 — 1층 105 통로"
+        },
+        {
+          "name": "북촌손만두",
+          "floor": "1f-3b",
+          "loc": "중앙~3루 1층 · 107 통로",
+          "menu": [
+            {
+              "name": "북촌튀김만두(4개)",
+              "price": 12000
+            },
+            {
+              "name": "굴림만두(10개)",
+              "price": 11000
+            },
+            {
+              "name": "쫄면",
+              "price": 10000
+            }
+          ],
+          "moreMenus": 5
+        },
+        {
+          "name": "푸라닭치킨",
+          "floor": "1f-3b",
+          "loc": "중앙~3루 1층 · 108 통로",
+          "menu": [
+            {
+              "name": "더 후라이드",
+              "price": 24900
+            },
+            {
+              "name": "고추마요",
+              "price": 26900
+            },
+            {
+              "name": "블랙알리오",
+              "price": 26900
+            }
+          ],
+          "moreMenus": 4
+        },
+        {
+          "name": "오사카야끼·그루터기",
+          "floor": "1f-3b",
+          "loc": "중앙~3루 1층 · 108 통로",
+          "menu": [
+            {
+              "name": "오사카야끼(새우·베이컨·문어)",
+              "price": 6000
+            },
+            {
+              "name": "오사카야끼 한세트",
+              "price": 17000
+            },
+            {
+              "name": "순살 닭강정",
+              "price": 15000
+            }
+          ],
+          "moreMenus": 5
+        },
+        {
+          "name": "오레오츄러스",
+          "floor": "1f-3b",
+          "loc": "중앙~3루 1층 · 109 통로",
+          "menu": [
+            {
+              "name": "오레오츄러스",
+              "price": 4000
+            },
+            {
+              "name": "아+츄",
+              "price": 5500
+            },
+            {
+              "name": "초코빅+아츄",
+              "price": 7000
+            }
+          ],
+          "moreMenus": 4
+        },
+        {
+          "name": "민영활어공장",
+          "floor": "1f-3b",
+          "loc": "중앙~3루 1층",
+          "menu": [
+            {
+              "name": "컵물회",
+              "price": 16000
+            },
+            {
+              "name": "한우육회물회",
+              "price": 16000
+            },
+            {
+              "name": "깻잎막회",
+              "price": 16000
+            }
+          ],
+          "moreMenus": 11,
+          "featured": true,
+          "featuredRank": 2,
+          "featuredNote": "컵물회 16,000원 · 한우육회물회 16,000원 — 중앙~3루 1층"
+        },
+        {
+          "name": "알로하카페앤바",
+          "floor": "b1-3b",
+          "loc": "3루 지하 · 3루 덕아웃 옆 통로",
+          "menu": [
+            {
+              "name": "아메리카노",
+              "price": 4500
+            },
+            {
+              "name": "레트로 다방커피",
+              "price": 4500
+            },
+            {
+              "name": "꿀아메리카노",
+              "price": 5000
+            }
+          ],
+          "moreMenus": 71
+        },
+        {
+          "name": "노랑통닭",
+          "floor": "2f-1b",
+          "loc": "1루 2층 · 201 통로",
+          "menu": [
+            {
+              "name": "후라이드치킨",
+              "price": 21000
+            },
+            {
+              "name": "후/양 반반치킨",
+              "price": 22000
+            },
+            {
+              "name": "양념치킨",
+              "price": 23000
+            }
+          ],
+          "moreMenus": 7
+        },
+        {
+          "name": "스타벅스",
+          "floor": "2f-1b",
+          "loc": "1루 2층 · 201 통로",
+          "note": "카페 (메뉴 가격 미등록)"
+        },
+        {
+          "name": "노브랜드버거",
+          "floor": "2f-1b",
+          "loc": "1루 2층 · 201블럭 (1루 매표소 쪽)",
+          "menu": [
+            {
+              "name": "랜더스 PACK",
+              "price": 17800
+            },
+            {
+              "name": "SSG PACK",
+              "price": 23000
+            },
+            {
+              "name": "크림새우 홈런 PACK",
+              "price": 12800
+            }
+          ],
+          "moreMenus": 7,
+          "featured": true,
+          "featuredRank": 4,
+          "featuredNote": "크림새우 홈런 PACK 12,800원 — 1루 매표소 쪽"
+        },
+        {
+          "name": "스테이션(크림새우)",
+          "floor": "2f-1b",
+          "loc": "1루 2층 · 202 통로",
+          "menu": [
+            {
+              "name": "크림새우 or 칠리새우",
+              "price": 18000
+            },
+            {
+              "name": "생맥주 500ml",
+              "price": 5000
+            },
+            {
+              "name": "생맥주 700ml",
+              "price": 7000
+            }
+          ],
+          "moreMenus": 4,
+          "featured": true,
+          "featuredRank": 1,
+          "featuredNote": "인천 명물 크림새우 18,000원 + 생맥주 500ml 5,000원"
+        },
+        {
+          "name": "몬칩팩토리",
+          "floor": "2f-1b",
+          "loc": "1루 2층 · 202 통로",
+          "menu": [
+            {
+              "name": "닭강정 큰컵",
+              "price": 20000
+            },
+            {
+              "name": "닭강정 작은컵",
+              "price": 11000
+            },
+            {
+              "name": "오징어채튀김",
+              "price": 8000
+            }
+          ],
+          "moreMenus": 4
+        },
+        {
+          "name": "문학철판삼겹",
+          "floor": "2f-1b",
+          "loc": "1루 2층 · 202 통로",
+          "menu": [
+            {
+              "name": "철판삼겹살정식(300g)",
+              "price": 18000
+            },
+            {
+              "name": "철판고추장삼겹살정식(300g)",
+              "price": 18000
+            },
+            {
+              "name": "삼겹도시락(160g)",
+              "price": 12000
+            }
+          ],
+          "moreMenus": 5,
+          "featured": true,
+          "featuredRank": 3,
+          "featuredNote": "철판삼겹살정식 18,000원 — 1루 2층 202 통로"
+        },
+        {
+          "name": "씬난다 스테이크&마라새우",
+          "floor": "2f-1b",
+          "loc": "1루 2층 · 202 통로",
+          "menu": [
+            {
+              "name": "큐브스테이크",
+              "price": 21900
+            },
+            {
+              "name": "크림새우",
+              "price": 18000
+            },
+            {
+              "name": "마라새우",
+              "price": 18000
+            }
+          ],
+          "moreMenus": 4
+        },
+        {
+          "name": "커빙",
+          "floor": "2f-1b",
+          "loc": "1루 2층 · 202 통로",
+          "menu": [
+            {
+              "name": "컵빙수",
+              "price": 7500
+            },
+            {
+              "name": "딸기컵빙수",
+              "price": 8500
+            },
+            {
+              "name": "눈꽃팥빙수",
+              "price": 14000
+            }
+          ],
+          "moreMenus": 6
+        },
+        {
+          "name": "허갈닭강정",
+          "floor": "2f-1b",
+          "loc": "1루 2층 · 202 통로",
+          "menu": [
+            {
+              "name": "닭강정 박스 600g",
+              "price": 20000
+            },
+            {
+              "name": "닭강정 왕컵 300g",
+              "price": 11000
+            },
+            {
+              "name": "무뼈닭발",
+              "price": 16000
+            }
+          ],
+          "moreMenus": 3,
+          "featured": true,
+          "featuredRank": 5,
+          "featuredNote": "닭강정 박스 600g 20,000원 — 1루 2층 202 통로"
+        },
+        {
+          "name": "BHC치킨",
+          "floor": "2f-1b",
+          "loc": "1루 2층 · 203 통로",
+          "menu": [
+            {
+              "name": "콰삭킹 순살",
+              "price": 25000
+            },
+            {
+              "name": "순살 뿌링클",
+              "price": 25000
+            },
+            {
+              "name": "뿌링소스 추가",
+              "price": 1000
+            }
+          ],
+          "moreMenus": 7
+        },
+        {
+          "name": "패밀리푸드존",
+          "floor": "2f-1b",
+          "loc": "1루 2층 · 203 통로",
+          "menu": [
+            {
+              "name": "뿌링새우",
+              "price": 18000
+            },
+            {
+              "name": "떡볶이",
+              "price": 5000
+            },
+            {
+              "name": "오뎅",
+              "price": 5000
+            }
+          ],
+          "moreMenus": 7
+        },
+        {
+          "name": "크리스피크림 도넛",
+          "floor": "2f-1b",
+          "loc": "1루 2층 · 203 통로",
+          "menu": [
+            {
+              "name": "오리지널 3개입",
+              "price": 5400
+            },
+            {
+              "name": "오리지널 하프더즌(6개)",
+              "price": 10800
+            },
+            {
+              "name": "어쏘티드 3개입",
+              "price": 6100
+            }
+          ],
+          "moreMenus": 1
+        },
+        {
+          "name": "먹거리 분식",
+          "floor": "2f-3b",
+          "loc": "3루 2층 · 204 통로",
+          "menu": [
+            {
+              "name": "떡볶이",
+              "price": 4500
+            },
+            {
+              "name": "어묵",
+              "price": 4500
+            },
+            {
+              "name": "만두",
+              "price": 4500
+            }
+          ],
+          "moreMenus": 21
+        },
+        {
+          "name": "킹콩떡볶이",
+          "floor": "2f-3b",
+          "loc": "3루 2층 · 205 통로",
+          "menu": [
+            {
+              "name": "떡볶이",
+              "price": 5000
+            },
+            {
+              "name": "순대",
+              "price": 5000
+            },
+            {
+              "name": "오뎅(4꼬치)",
+              "price": 5000
+            }
+          ],
+          "moreMenus": 6
+        },
+        {
+          "name": "KOPI BALI",
+          "floor": "2f-3b",
+          "loc": "3루 2층 · 205 통로",
+          "menu": [
+            {
+              "name": "아메리카노",
+              "price": 4200
+            },
+            {
+              "name": "카페라떼",
+              "price": 4700
+            },
+            {
+              "name": "딸기라떼",
+              "price": 5800
+            }
+          ],
+          "moreMenus": 4
+        },
+        {
+          "name": "자담치킨",
+          "floor": "2f-3b",
+          "loc": "3루 2층 · 205 통로",
+          "menu": [
+            {
+              "name": "홈런컵 크런치 순살(음료)",
+              "price": 13900
+            },
+            {
+              "name": "홈런컵 크런치 순살(맥주)",
+              "price": 15900
+            },
+            {
+              "name": "크런치 순살치킨",
+              "price": 25000
+            }
+          ],
+          "moreMenus": 4
+        },
+        {
+          "name": "쌈빠치킨 떡볶이",
+          "floor": "2f-3b",
+          "loc": "3루 2층 · 206 통로",
+          "menu": [
+            {
+              "name": "순살치킨(대)",
+              "price": 20000
+            },
+            {
+              "name": "순살치킨(중)",
+              "price": 13000
+            },
+            {
+              "name": "새우멘보샤(10개)",
+              "price": 12000
+            }
+          ],
+          "moreMenus": 5
+        },
+        {
+          "name": "이마트24",
+          "floor": "2f-3b",
+          "loc": "3루 2층 · 206 통로",
+          "note": "편의점"
+        },
+        {
+          "name": "우리동네 미미네",
+          "floor": "4f-1b",
+          "loc": "1루 4층",
+          "menu": [
+            {
+              "name": "순살강정(대)",
+              "price": 22000
+            },
+            {
+              "name": "순살강정(중)",
+              "price": 11000
+            },
+            {
+              "name": "순살치킨(대)",
+              "price": 20000
+            }
+          ],
+          "moreMenus": 6
+        },
+        {
+          "name": "파파존스",
+          "floor": "4f-1b",
+          "loc": "1루 4층",
+          "menu": [
+            {
+              "name": "수퍼파파스 피자",
+              "price": 31000
+            },
+            {
+              "name": "프리미엄 직화불고기 피자",
+              "price": 31000
+            },
+            {
+              "name": "존스페이버릿 피자",
+              "price": 31000
+            }
+          ],
+          "moreMenus": 5
+        },
+        {
+          "name": "반올림피자",
+          "floor": "4f-3b",
+          "loc": "3루 4층 · 313 통로",
+          "menu": [
+            {
+              "name": "더블페퍼로니",
+              "price": 22000
+            },
+            {
+              "name": "고구마올림",
+              "price": 23000
+            },
+            {
+              "name": "파크불벅",
+              "price": 24000
+            }
+          ],
+          "moreMenus": 4
+        },
+        {
+          "name": "우리동네 미미네",
+          "floor": "4f-3b",
+          "loc": "3루 4층",
+          "menu": [
+            {
+              "name": "떡볶이",
+              "price": 5000
+            },
+            {
+              "name": "순대",
+              "price": 4500
+            },
+            {
+              "name": "김말이",
+              "price": 4500
+            }
+          ],
+          "moreMenus": 4
+        },
+        {
+          "name": "노랑통닭",
+          "floor": "of-tbl",
+          "loc": "외야 테이블석 18블럭 뒤",
+          "menu": [
+            {
+              "name": "후라이드치킨",
+              "price": 21000
+            },
+            {
+              "name": "후/양 반반치킨",
+              "price": 22000
+            },
+            {
+              "name": "양념치킨",
+              "price": 22000
+            }
+          ],
+          "moreMenus": 3
+        },
+        {
+          "name": "BHC치킨",
+          "floor": "of-2f",
+          "loc": "외야 2층 · 204블럭 · 야구사랑 옆",
+          "menu": [
+            {
+              "name": "오징어 튀김(1마리)",
+              "price": 18000
+            },
+            {
+              "name": "크림새우",
+              "price": 18000
+            },
+            {
+              "name": "반반새우",
+              "price": 18000
+            }
+          ],
+          "moreMenus": 2
+        },
+        {
+          "name": "블루시드커피",
+          "floor": "of-2f",
+          "loc": "외야 2층 · 204블럭",
+          "menu": [
+            {
+              "name": "아메리카노",
+              "price": 3500
+            },
+            {
+              "name": "카페라떼",
+              "price": 4500
+            },
+            {
+              "name": "에이드",
+              "price": 4500
+            }
+          ],
+          "moreMenus": 3
+        },
+        {
+          "name": "야구사랑",
+          "floor": "of-2f",
+          "loc": "외야 2층 · 204블럭 · BHC치킨 옆",
+          "menu": [
+            {
+              "name": "크림·깐풍·뿌링새우",
+              "price": 16000
+            },
+            {
+              "name": "떡볶이",
+              "price": 5000
+            },
+            {
+              "name": "어묵",
+              "price": 3000
+            }
+          ],
+          "moreMenus": 4,
+          "featured": true,
+          "featuredRank": 7,
+          "featuredNote": "크림·깐풍·뿌링새우 16,000원 — 외야 2층 204블럭"
+        },
+        {
+          "name": "자담치킨",
+          "floor": "of-2f",
+          "loc": "외야 2층 · 204블럭",
+          "menu": [
+            {
+              "name": "홈런컵 크런치 순살(음료)",
+              "price": 13900
+            },
+            {
+              "name": "크런치 순살치킨",
+              "price": 25000
+            },
+            {
+              "name": "크런치 양념치킨",
+              "price": 26000
+            }
+          ],
+          "moreMenus": 2
+        },
+        {
+          "name": "크리스피크림 도넛",
+          "floor": "of-2f",
+          "loc": "외야 2층 · 로케트배터리존",
+          "menu": [
+            {
+              "name": "오리지널 3개입",
+              "price": 5400
+            },
+            {
+              "name": "오리지널 하프더즌(6개)",
+              "price": 10800
+            },
+            {
+              "name": "어쏘티드 3개입",
+              "price": 6100
+            }
+          ]
+        },
+        {
+          "name": "명인만두",
+          "floor": "of-2f",
+          "loc": "외야 2층 · 로케트배터리존",
+          "menu": [
+            {
+              "name": "고기·김치·반반만두(10개)",
+              "price": 10000
+            },
+            {
+              "name": "갈비만두(12개)",
+              "price": 10000
+            },
+            {
+              "name": "떡볶이(2인분)",
+              "price": 10000
+            }
+          ],
+          "moreMenus": 5
+        },
+        {
+          "name": "스트릿츄러스",
+          "floor": "of-2f",
+          "loc": "외야 2층 · 바비큐존",
+          "menu": [
+            {
+              "name": "츄러스",
+              "price": 6500
+            },
+            {
+              "name": "폰독츄로롤",
+              "price": 5800
+            },
+            {
+              "name": "아츄",
+              "price": 6200
+            }
+          ],
+          "moreMenus": 2
+        },
+        {
+          "name": "우이락 고추튀김",
+          "floor": "of-2f",
+          "loc": "외야 2층 · 바비큐존",
+          "menu": [
+            {
+              "name": "오리지널 고추튀김",
+              "price": 13000
+            },
+            {
+              "name": "양념·매운 고추튀김",
+              "price": 14000
+            },
+            {
+              "name": "치즈감자채전",
+              "price": 18000
+            }
+          ],
+          "moreMenus": 4,
+          "featured": true,
+          "featuredRank": 8,
+          "featuredNote": "오리지널 고추튀김 13,000원 — 외야 2층 바비큐존"
+        },
+        {
+          "name": "순살싸다리·스테이션",
+          "floor": "of-2f",
+          "loc": "외야 2층 · 바비큐존",
+          "menu": [
+            {
+              "name": "크림새우 or 칠리새우",
+              "price": 18000
+            },
+            {
+              "name": "디진다새우",
+              "price": 18000
+            },
+            {
+              "name": "크림연어 or 살사연어",
+              "price": 18000
+            }
+          ],
+          "moreMenus": 2
+        },
+        {
+          "name": "김치말이국수",
+          "floor": "of-2f",
+          "loc": "외야 2층 · 바비큐존",
+          "menu": [
+            {
+              "name": "김치말이국수",
+              "price": 7000
+            },
+            {
+              "name": "잔치국수",
+              "price": 7000
+            },
+            {
+              "name": "불닭비빔면",
+              "price": 7000
+            }
+          ],
+          "moreMenus": 2
+        }
+      ],
+      "seatViewUrl": "https://myseatcheck.com/%ec%9d%b8%ec%b2%9c-ssg-%eb%9e%9c%eb%8d%94%ec%8a%a4%ed%95%84%eb%93%9c/",
+      "foodUrl": "https://myseatcheck.com/%ec%9d%b8%ec%b2%9c-%eb%9e%9c%eb%8d%94%ec%8a%a4%ed%95%84%eb%93%9c-%eb%a8%b9%ea%b1%b0%eb%a6%ac/",
+      "priceAsOf": "2026 시즌 메뉴판 기준 (2026-04-08 확인)"
     },
     {
       "id": "suwon",
@@ -801,7 +3933,7 @@
       "address": "경기도 수원시 장안구 경수대로 893",
       "opened": "1989년 개장 · 2015년 리모델링",
       "summary": "약 1만 8,700석. 수원 3대 통닭과 보영만두가 유명해요.",
-      "note": "진미통닭·보영만두 옆 키오스크에서 QR로 주문하면 자리까지 배달해 줘요(2026 기준).",
+      "note": "진미통닭·보영만두·본수원갈비 등 상당수 매장이 KT 엔오더(norder) 웹 모바일오더로 좌석 배달·픽업 주문을 받아요(2026 시즌 기준).",
       "transit": [
         "수원역에서 버스·택시"
       ],
@@ -814,57 +3946,996 @@
         {
           "id": "1b",
           "label": "1루 홈",
-          "tip": "1루 내야 지정석 — KT 홈 응원석 쪽"
+          "tip": "1루 내야 지정석 — 1루 2층에 이대로 통삼겹·파파존스·롯데리아·끼부리또",
+          "floor": "2f-1b"
         },
         {
           "id": "c",
           "label": "중앙",
-          "tip": "중앙 테이블석 — 경기를 정면으로"
+          "tip": "중앙 테이블석 — 중앙~1루 2층에 마성떡볶이·BHC·오늘의초밥, 중앙~3루 2층에 진미통닭·본수원갈비",
+          "floor": "2f-c1"
         },
         {
           "id": "3b",
           "label": "3루 원정",
-          "tip": "3루 내야 지정석 — 한화 원정석은 3루 쪽"
+          "tip": "3루 내야 지정석 — 3루 2층에 쉬림프쉐프·샐러리아·작은동경 · 중앙~3루 2층에 진미통닭",
+          "floor": "2f-3b"
         },
         {
           "id": "of",
           "label": "외야",
-          "tip": "외야 지정석 — 홈런 타구를 기다리기 좋아요"
-        }
-      ],
-      "foods": [
-        {
-          "name": "진미통닭 수원 통닭",
-          "note": "수원 3대 통닭"
-        },
-        {
-          "name": "보영만두 만두·쫄면",
-          "note": "각 8,500원"
-        },
-        {
-          "name": "샤오마라 마라꼬치",
-          "note": "2층 3루 쪽"
-        },
-        {
-          "name": "명랑핫도그",
-          "note": ""
+          "tip": "외야 지정석 — 외야 1루 정지영커피 · 5층 스카이존(또리펍·빅카페)도 이용해요",
+          "floor": "of-1b"
         }
       ],
       "links": [
         {
-          "label": "자리어때 야구장 시야",
-          "url": "https://myseatcheck.com/baseball/"
+          "label": "🪑 자리어때 수원 좌석 시야",
+          "url": "https://myseatcheck.com/%ec%88%98%ec%9b%90-kt%ec%9c%84%ec%a6%88%ed%8c%8c%ed%81%ac-2/"
         },
         {
-          "label": "🍗 위잽(wizzap) 스마트오더 (Android)",
+          "label": "🍽️ 자리어때 수원 먹거리",
+          "url": "https://myseatcheck.com/%ec%88%98%ec%9b%90-kt%ec%9c%84%ec%a6%88%ed%8c%8c%ed%81%ac-%eb%a8%b9%ea%b1%b0%eb%a6%ac/"
+        },
+        {
+          "label": "🌐 모바일 주문 바로가기 · KT 엔오더(norder)",
+          "url": "https://user.norder.kr/venues/kt-wiz-park/fnb"
+        },
+        {
+          "label": "📱 앱 설치 · 위잽(wizzap) 스마트오더 (Android)",
           "url": "https://play.google.com/store/apps/details?hl=en_US&id=kr.co.ktwiz.wizzap"
         },
         {
-          "label": "🍗 위잽(wizzap) 스마트오더 (iOS)",
+          "label": "📱 앱 설치 · 위잽(wizzap) 스마트오더 (iOS)",
           "url": "https://apps.apple.com/kr/app/wizzap/id975125575"
         }
       ],
-      "qrOrder": "위잽(wizzap) 앱 스마트오더·좌석 배달 + 진미통닭·보영만두 옆 키오스크 QR"
+      "qrOrder": "🌐 웹 모바일오더: KT 엔오더(norder) · 위잽(wizzap) 앱 스마트오더",
+      "floors": [
+        {
+          "id": "featured",
+          "label": "⭐ 대표먹거리"
+        },
+        {
+          "id": "all",
+          "label": "전체"
+        },
+        {
+          "id": "2f-1b",
+          "label": "1루 2층"
+        },
+        {
+          "id": "2f-c1",
+          "label": "중앙~1루 2층"
+        },
+        {
+          "id": "2f-c3",
+          "label": "중앙~3루 2층"
+        },
+        {
+          "id": "2f-3b",
+          "label": "3루 2층"
+        },
+        {
+          "id": "5f-sky",
+          "label": "5층 스카이존"
+        },
+        {
+          "id": "5f-camp",
+          "label": "5층 캠핑존 쪽"
+        },
+        {
+          "id": "of-1b",
+          "label": "외야 1루"
+        },
+        {
+          "id": "ext-1f",
+          "label": "외부 1층"
+        }
+      ],
+      "stores": [
+        {
+          "name": "끼부리또",
+          "floor": "2f-1b",
+          "loc": "1루 2층",
+          "menu": [
+            {
+              "name": "부리또",
+              "price": 9800
+            },
+            {
+              "name": "타코",
+              "price": 10500
+            },
+            {
+              "name": "퀘사디아",
+              "price": 12500
+            }
+          ],
+          "moreMenus": 6,
+          "orderUrl": "https://user.norder.kr/venues/kt-wiz-park/fnb"
+        },
+        {
+          "name": "뉴욕양꼬치·쏘쏘사라다",
+          "floor": "2f-1b",
+          "loc": "1루 2층",
+          "menu": [
+            {
+              "name": "뉴욕양꼬치",
+              "price": 20000
+            },
+            {
+              "name": "마라양꼬치",
+              "price": 21000
+            },
+            {
+              "name": "더블세트",
+              "price": 36000
+            }
+          ],
+          "moreMenus": 11,
+          "orderUrl": "https://user.norder.kr/venues/kt-wiz-park/fnb"
+        },
+        {
+          "name": "또리펍(맥주)",
+          "floor": "2f-1b",
+          "loc": "1루 2층",
+          "menu": [
+            {
+              "name": "맥주",
+              "price": 6000
+            },
+            {
+              "name": "맥주 리필",
+              "price": 5500
+            },
+            {
+              "name": "논알콜 맥주",
+              "price": 5000
+            }
+          ],
+          "moreMenus": 2,
+          "orderUrl": "https://user.norder.kr/venues/kt-wiz-park/fnb"
+        },
+        {
+          "name": "롯데리아",
+          "floor": "2f-1b",
+          "loc": "1루 2층",
+          "menu": [
+            {
+              "name": "한우불고기버거 싱글세트",
+              "price": 17100
+            },
+            {
+              "name": "불고기버거 싱글세트",
+              "price": 13000
+            },
+            {
+              "name": "새우버거 싱글세트",
+              "price": 13000
+            }
+          ],
+          "moreMenus": 11,
+          "orderUrl": "https://user.norder.kr/venues/kt-wiz-park/fnb"
+        },
+        {
+          "name": "빅카페",
+          "floor": "2f-1b",
+          "loc": "1루 2층",
+          "menu": [
+            {
+              "name": "슬러시 (딸기)",
+              "price": 4200
+            },
+            {
+              "name": "슬러시(청포도)",
+              "price": 4200
+            },
+            {
+              "name": "아이스 아메리카노",
+              "price": 4100
+            }
+          ],
+          "moreMenus": 6,
+          "orderUrl": "https://user.norder.kr/venues/kt-wiz-park/fnb"
+        },
+        {
+          "name": "세븐일레븐",
+          "floor": "2f-1b",
+          "loc": "1루 2층",
+          "note": "편의점"
+        },
+        {
+          "name": "이대로 통삼겹",
+          "floor": "2f-1b",
+          "loc": "1루 2층",
+          "menu": [
+            {
+              "name": "삼겹살",
+              "price": 24000
+            },
+            {
+              "name": "비빔국수",
+              "price": 7500
+            },
+            {
+              "name": "열무국수",
+              "price": 7500
+            }
+          ],
+          "moreMenus": 4,
+          "orderUrl": "https://user.norder.kr/venues/kt-wiz-park/fnb",
+          "featured": true,
+          "featuredRank": 3,
+          "featuredNote": "삼겹살 24,000원 + 비빔국수 7,500원 — 1루 2층"
+        },
+        {
+          "name": "파파존스",
+          "floor": "2f-1b",
+          "loc": "1루 2층",
+          "menu": [
+            {
+              "name": "수퍼파파스",
+              "price": 29000
+            },
+            {
+              "name": "페페로니",
+              "price": 27500
+            },
+            {
+              "name": "치즈피자",
+              "price": 26000
+            }
+          ],
+          "moreMenus": 4,
+          "orderUrl": "https://user.norder.kr/venues/kt-wiz-park/fnb"
+        },
+        {
+          "name": "BHC치킨",
+          "floor": "2f-c1",
+          "loc": "중앙~1루 2층",
+          "menu": [
+            {
+              "name": "순살커링클 SET",
+              "price": 28500
+            },
+            {
+              "name": "순살바삭클 SET",
+              "price": 25000
+            },
+            {
+              "name": "순살뿌링클 SET",
+              "price": 26000
+            }
+          ],
+          "moreMenus": 9,
+          "orderUrl": "https://user.norder.kr/venues/kt-wiz-park/fnb"
+        },
+        {
+          "name": "마성떡볶이",
+          "floor": "2f-c1",
+          "loc": "중앙~1루 2층",
+          "menu": [
+            {
+              "name": "만루홈런세트(전용 트레이포함)",
+              "price": 32900
+            },
+            {
+              "name": "홈런세트 (전용 트레이포함)",
+              "price": 27900
+            },
+            {
+              "name": "3루타세트(전용 트레이포함)",
+              "price": 25900
+            }
+          ],
+          "moreMenus": 12,
+          "orderUrl": "https://user.norder.kr/venues/kt-wiz-park/fnb",
+          "featured": true,
+          "featuredRank": 4,
+          "featuredNote": "홈런세트 27,900원 · 마성떡볶이 7,000원 — 중앙~1루 2층"
+        },
+        {
+          "name": "브뤼셀프라이",
+          "floor": "2f-c1",
+          "loc": "중앙~1루 2층",
+          "menu": [
+            {
+              "name": "홈런 세트",
+              "price": 12600
+            },
+            {
+              "name": "안타 세트",
+              "price": 11600
+            },
+            {
+              "name": "3루타 세트",
+              "price": 11600
+            }
+          ],
+          "moreMenus": 2,
+          "orderUrl": "https://user.norder.kr/venues/kt-wiz-park/fnb"
+        },
+        {
+          "name": "스트릿츄러스",
+          "floor": "2f-c1",
+          "loc": "중앙~1루 2층",
+          "menu": [
+            {
+              "name": "투런홈런세트",
+              "price": 17500
+            },
+            {
+              "name": "솔로홈런세트",
+              "price": 12500
+            },
+            {
+              "name": "만루홈런세트",
+              "price": 25000
+            }
+          ],
+          "moreMenus": 13,
+          "orderUrl": "https://user.norder.kr/venues/kt-wiz-park/fnb"
+        },
+        {
+          "name": "아사히·기린",
+          "floor": "2f-c1",
+          "loc": "중앙~1루 2층",
+          "menu": [
+            {
+              "name": "아사히 생맥주",
+              "price": 7000
+            },
+            {
+              "name": "기린 생맥주",
+              "price": 7000
+            }
+          ]
+        },
+        {
+          "name": "오늘의초밥",
+          "floor": "2f-c1",
+          "loc": "중앙~1루 2층",
+          "menu": [
+            {
+              "name": "오늘의 초밥(10pcs)",
+              "price": 18000
+            },
+            {
+              "name": "광어초밥(10pcs)",
+              "price": 24000
+            },
+            {
+              "name": "연어초밥(10pcs)",
+              "price": 24000
+            }
+          ],
+          "moreMenus": 12,
+          "orderUrl": "https://user.norder.kr/venues/kt-wiz-park/fnb",
+          "featured": true,
+          "featuredRank": 6,
+          "featuredNote": "오늘의 초밥 10pcs 18,000원 · 컵물회 15,000원"
+        },
+        {
+          "name": "완미족발",
+          "floor": "2f-c1",
+          "loc": "중앙~1루 2층",
+          "menu": [
+            {
+              "name": "족발 콤보 (갈비족발/온족발)",
+              "price": 21900
+            },
+            {
+              "name": "족발 콤보 (불족발/온족발)",
+              "price": 21900
+            },
+            {
+              "name": "완미 도시락",
+              "price": 17900
+            }
+          ],
+          "moreMenus": 8,
+          "orderUrl": "https://user.norder.kr/venues/kt-wiz-park/fnb"
+        },
+        {
+          "name": "웍스터",
+          "floor": "2f-c1",
+          "loc": "중앙~1루 2층",
+          "menu": [
+            {
+              "name": "차오미엔 치킨 콤보",
+              "price": 25000
+            },
+            {
+              "name": "포크 차오미엔 (볶음면)",
+              "price": 11000
+            },
+            {
+              "name": "오렌지 치킨",
+              "price": 18000
+            }
+          ],
+          "moreMenus": 4,
+          "orderUrl": "https://user.norder.kr/venues/kt-wiz-park/fnb"
+        },
+        {
+          "name": "토리메로",
+          "floor": "2f-c1",
+          "loc": "중앙~1루 2층",
+          "menu": [
+            {
+              "name": "모듬꼬치 6P",
+              "price": 16900
+            },
+            {
+              "name": "야키토리 3P",
+              "price": 9900
+            },
+            {
+              "name": "츠쿠네 3P",
+              "price": 8900
+            }
+          ],
+          "moreMenus": 2,
+          "orderUrl": "https://user.norder.kr/venues/kt-wiz-park/fnb"
+        },
+        {
+          "name": "땅땅강정",
+          "floor": "2f-3b",
+          "loc": "3루 2층",
+          "menu": [
+            {
+              "name": "매콤양념맛 강정",
+              "price": 16000
+            },
+            {
+              "name": "허브간장맛 강정",
+              "price": 16000
+            }
+          ],
+          "orderUrl": "https://user.norder.kr/venues/kt-wiz-park/fnb"
+        },
+        {
+          "name": "또리펍(맥주)",
+          "floor": "2f-3b",
+          "loc": "3루 2층",
+          "menu": [
+            {
+              "name": "맥주",
+              "price": 6000
+            },
+            {
+              "name": "맥주 리필",
+              "price": 5500
+            },
+            {
+              "name": "논알콜 맥주",
+              "price": 5000
+            }
+          ],
+          "moreMenus": 3,
+          "orderUrl": "https://user.norder.kr/venues/kt-wiz-park/fnb"
+        },
+        {
+          "name": "명랑핫도그",
+          "floor": "2f-3b",
+          "loc": "3루 2층",
+          "menu": [
+            {
+              "name": "케이준 감자 통모짜 핫도그",
+              "price": 5700
+            },
+            {
+              "name": "케이준 감자 핫도그",
+              "price": 5500
+            },
+            {
+              "name": "통모짜 핫도그",
+              "price": 5000
+            }
+          ],
+          "moreMenus": 6,
+          "orderUrl": "https://user.norder.kr/venues/kt-wiz-park/fnb"
+        },
+        {
+          "name": "빅카페",
+          "floor": "2f-3b",
+          "loc": "3루 2층",
+          "menu": [
+            {
+              "name": "슬러시(오렌지)",
+              "price": 4200
+            },
+            {
+              "name": "슬러시(파인애플)",
+              "price": 4200
+            },
+            {
+              "name": "아이스 아메리카노",
+              "price": 4100
+            }
+          ],
+          "moreMenus": 6,
+          "orderUrl": "https://user.norder.kr/venues/kt-wiz-park/fnb"
+        },
+        {
+          "name": "샐러리아",
+          "floor": "2f-3b",
+          "loc": "3루 2층",
+          "menu": [
+            {
+              "name": "김치 볶음밥",
+              "price": 8900
+            },
+            {
+              "name": "치킨마요 덮밥",
+              "price": 8900
+            },
+            {
+              "name": "커리덮밥",
+              "price": 10900
+            }
+          ],
+          "moreMenus": 22,
+          "orderUrl": "https://user.norder.kr/venues/kt-wiz-park/fnb"
+        },
+        {
+          "name": "샤오마라",
+          "floor": "2f-3b",
+          "loc": "3루 2층",
+          "menu": [
+            {
+              "name": "판다세트",
+              "price": 14900
+            },
+            {
+              "name": "안타세트",
+              "price": 16500
+            },
+            {
+              "name": "홈런 세트",
+              "price": 17900
+            }
+          ],
+          "moreMenus": 4,
+          "orderUrl": "https://user.norder.kr/venues/kt-wiz-park/fnb"
+        },
+        {
+          "name": "세븐일레븐",
+          "floor": "2f-3b",
+          "loc": "3루 2층",
+          "note": "편의점"
+        },
+        {
+          "name": "쉬림프쉐프",
+          "floor": "2f-3b",
+          "loc": "3루 2층",
+          "menu": [
+            {
+              "name": "크림새우",
+              "price": 17000
+            },
+            {
+              "name": "마라새우",
+              "price": 17000
+            },
+            {
+              "name": "반반새우",
+              "price": 18000
+            }
+          ],
+          "moreMenus": 2,
+          "orderUrl": "https://user.norder.kr/venues/kt-wiz-park/fnb",
+          "featured": true,
+          "featuredRank": 8,
+          "featuredNote": "크림새우 17,000원 — 3루 2층"
+        },
+        {
+          "name": "작은동경",
+          "floor": "2f-3b",
+          "loc": "3루 2층",
+          "menu": [
+            {
+              "name": "정통 야끼소바",
+              "price": 14000
+            },
+            {
+              "name": "해물 오꼬노미야끼",
+              "price": 14000
+            },
+            {
+              "name": "소금야끼소바",
+              "price": 14000
+            }
+          ],
+          "moreMenus": 4,
+          "orderUrl": "https://user.norder.kr/venues/kt-wiz-park/fnb"
+        },
+        {
+          "name": "메가닭꼬치&닭갈비",
+          "floor": "2f-c3",
+          "loc": "중앙~3루 2층",
+          "menu": [
+            {
+              "name": "치즈 닭갈비",
+              "price": 16000
+            },
+            {
+              "name": "메가닭갈비",
+              "price": 15000
+            },
+            {
+              "name": "로제닭갈비",
+              "price": 16000
+            }
+          ],
+          "moreMenus": 9,
+          "orderUrl": "https://user.norder.kr/venues/kt-wiz-park/fnb"
+        },
+        {
+          "name": "보영만두",
+          "floor": "2f-c3",
+          "loc": "중앙~3루 2층",
+          "menu": [
+            {
+              "name": "군만두/쫄면 SET A",
+              "price": 25500
+            },
+            {
+              "name": "군만두/쫄면 SET B",
+              "price": 34000
+            },
+            {
+              "name": "군만두",
+              "price": 8500
+            }
+          ],
+          "moreMenus": 2,
+          "orderUrl": "https://user.norder.kr/venues/kt-wiz-park/fnb",
+          "featured": true,
+          "featuredRank": 5,
+          "featuredNote": "군만두 8,500원 · 쫄면 8,500원 — 중앙~3루 2층"
+        },
+        {
+          "name": "본수원갈비",
+          "floor": "2f-c3",
+          "loc": "중앙~3루 2층",
+          "menu": [
+            {
+              "name": "갈비꼬치",
+              "price": 16000
+            },
+            {
+              "name": "얼큰컵냉면",
+              "price": 9800
+            },
+            {
+              "name": "수제 갈비볼",
+              "price": 15000
+            }
+          ],
+          "moreMenus": 2,
+          "orderUrl": "https://user.norder.kr/venues/kt-wiz-park/fnb",
+          "featured": true,
+          "featuredRank": 2,
+          "featuredNote": "수원 갈비를 야구장에서 · 갈비꼬치 16,000원 · 투볼 원냉면 16,900원"
+        },
+        {
+          "name": "카츄마마",
+          "floor": "2f-c3",
+          "loc": "중앙~3루 2층",
+          "menu": [
+            {
+              "name": "투움바우돈(투움바우동&돈카츄)",
+              "price": 15900
+            },
+            {
+              "name": "불볶돈(불닭볶음밥&돈카츄)",
+              "price": 15900
+            },
+            {
+              "name": "비빔돈(비빔국수&돈카츄)",
+              "price": 13900
+            }
+          ],
+          "moreMenus": 4,
+          "orderUrl": "https://user.norder.kr/venues/kt-wiz-park/fnb"
+        },
+        {
+          "name": "요아정",
+          "floor": "2f-c3",
+          "loc": "중앙~3루 2층",
+          "menu": [
+            {
+              "name": "홈런의 정석",
+              "price": 18000
+            },
+            {
+              "name": "샤인 캐치의 정석",
+              "price": 17500
+            },
+            {
+              "name": "자몽 스윙의 정석",
+              "price": 21000
+            }
+          ],
+          "moreMenus": 6,
+          "orderUrl": "https://user.norder.kr/venues/kt-wiz-park/fnb",
+          "featured": true,
+          "featuredRank": 7,
+          "featuredNote": "홈런의 정석 18,000원 — 중앙~3루 2층"
+        },
+        {
+          "name": "팝스마일 팝콘",
+          "floor": "2f-c3",
+          "loc": "중앙~3루 2층",
+          "menu": [
+            {
+              "name": "팝콘 M",
+              "price": 7000
+            },
+            {
+              "name": "반반 팝콘 L",
+              "price": 12000
+            },
+            {
+              "name": "라면팝콘",
+              "price": 8000
+            }
+          ],
+          "moreMenus": 5,
+          "orderUrl": "https://user.norder.kr/venues/kt-wiz-park/fnb"
+        },
+        {
+          "name": "정지영커피",
+          "floor": "2f-c3",
+          "loc": "중앙~3루 2층",
+          "menu": [
+            {
+              "name": "아메리카노",
+              "price": 5500
+            },
+            {
+              "name": "라떼",
+              "price": 6500
+            },
+            {
+              "name": "바닐라라떼",
+              "price": 7000
+            }
+          ],
+          "moreMenus": 10,
+          "orderUrl": "https://user.norder.kr/venues/kt-wiz-park/fnb"
+        },
+        {
+          "name": "진미통닭",
+          "floor": "2f-c3",
+          "loc": "중앙~3루 2층",
+          "menu": [
+            {
+              "name": "후라이드",
+              "price": 23000
+            },
+            {
+              "name": "진짬뽕 통닭",
+              "price": 26000
+            },
+            {
+              "name": "카레 통닭",
+              "price": 26000
+            }
+          ],
+          "moreMenus": 2,
+          "orderUrl": "https://user.norder.kr/venues/kt-wiz-park/fnb",
+          "featured": true,
+          "featuredRank": 1,
+          "featuredNote": "수원 명물 진미통닭 · 후라이드 23,000원 · 진짬뽕 통닭 26,000원"
+        },
+        {
+          "name": "세븐일레븐",
+          "floor": "5f-camp",
+          "loc": "5층 1루 캠핑존 쪽",
+          "note": "편의점"
+        },
+        {
+          "name": "뉴욕양꼬치",
+          "floor": "5f-camp",
+          "loc": "5층 1루 캠핑존 쪽",
+          "menu": [
+            {
+              "name": "뉴욕양꼬치",
+              "price": 20000
+            },
+            {
+              "name": "마라양꼬치",
+              "price": 21000
+            },
+            {
+              "name": "더블세트",
+              "price": 36000
+            }
+          ],
+          "moreMenus": 2,
+          "orderUrl": "https://user.norder.kr/venues/kt-wiz-park/fnb"
+        },
+        {
+          "name": "쏘쏘사라다",
+          "floor": "5f-camp",
+          "loc": "5층 1루 캠핑존 쪽",
+          "menu": [
+            {
+              "name": "쏘쏘 콘베이컨 계란사라다",
+              "price": 3900
+            },
+            {
+              "name": "쏘쏘 햄버거",
+              "price": 3900
+            },
+            {
+              "name": "쏘쏘 불고기",
+              "price": 3500
+            }
+          ],
+          "moreMenus": 6,
+          "orderUrl": "https://user.norder.kr/venues/kt-wiz-park/fnb"
+        },
+        {
+          "name": "빅카페 1루",
+          "floor": "5f-sky",
+          "loc": "5층 스카이존",
+          "menu": [
+            {
+              "name": "아이스 아메리카노",
+              "price": 3900
+            },
+            {
+              "name": "핫 아메리카노",
+              "price": 3900
+            },
+            {
+              "name": "복숭아 아이스티",
+              "price": 4500
+            }
+          ],
+          "moreMenus": 4,
+          "orderUrl": "https://user.norder.kr/venues/kt-wiz-park/fnb"
+        },
+        {
+          "name": "빅카페 3루",
+          "floor": "5f-sky",
+          "loc": "5층 스카이존",
+          "menu": [
+            {
+              "name": "아이스 아메리카노",
+              "price": 3900
+            },
+            {
+              "name": "핫 아메리카노",
+              "price": 3900
+            },
+            {
+              "name": "복숭아 아이스티",
+              "price": 4500
+            }
+          ],
+          "moreMenus": 7,
+          "orderUrl": "https://user.norder.kr/venues/kt-wiz-park/fnb"
+        },
+        {
+          "name": "또리펍 1루",
+          "floor": "5f-sky",
+          "loc": "5층 스카이존",
+          "menu": [
+            {
+              "name": "맥주",
+              "price": 6000
+            },
+            {
+              "name": "맥주 리필",
+              "price": 5500
+            },
+            {
+              "name": "논알콜 맥주",
+              "price": 5000
+            }
+          ],
+          "moreMenus": 4,
+          "orderUrl": "https://user.norder.kr/venues/kt-wiz-park/fnb"
+        },
+        {
+          "name": "또리펍 3루",
+          "floor": "5f-sky",
+          "loc": "5층 스카이존",
+          "menu": [
+            {
+              "name": "맥주",
+              "price": 6000
+            },
+            {
+              "name": "맥주 리필",
+              "price": 5500
+            },
+            {
+              "name": "논알콜 맥주",
+              "price": 5000
+            }
+          ],
+          "moreMenus": 4,
+          "orderUrl": "https://user.norder.kr/venues/kt-wiz-park/fnb"
+        },
+        {
+          "name": "브뤼셀프라이",
+          "floor": "5f-sky",
+          "loc": "5층 스카이존",
+          "menu": [
+            {
+              "name": "홈런 세트",
+              "price": 12600
+            },
+            {
+              "name": "안타 세트",
+              "price": 11600
+            },
+            {
+              "name": "3루타 세트",
+              "price": 11600
+            }
+          ],
+          "moreMenus": 5,
+          "orderUrl": "https://user.norder.kr/venues/kt-wiz-park/fnb"
+        },
+        {
+          "name": "정지영커피",
+          "floor": "of-1b",
+          "loc": "외야 1루",
+          "menu": [
+            {
+              "name": "아메리카노",
+              "price": 5500
+            },
+            {
+              "name": "라떼",
+              "price": 6500
+            },
+            {
+              "name": "바닐라라떼",
+              "price": 7000
+            }
+          ],
+          "moreMenus": 10
+        },
+        {
+          "name": "빅또리카페",
+          "floor": "ext-1f",
+          "loc": "외부 1층",
+          "menu": [
+            {
+              "name": "아메리카노",
+              "price": 3900
+            },
+            {
+              "name": "카페라떼",
+              "price": 4600
+            },
+            {
+              "name": "바닐라라떼",
+              "price": 5200
+            }
+          ],
+          "moreMenus": 9
+        },
+        {
+          "name": "세븐일레븐",
+          "floor": "ext-1f",
+          "loc": "외부 1층",
+          "note": "편의점"
+        }
+      ],
+      "seatViewUrl": "https://myseatcheck.com/%ec%88%98%ec%9b%90-kt%ec%9c%84%ec%a6%88%ed%8c%8c%ed%81%ac-2/",
+      "foodUrl": "https://myseatcheck.com/%ec%88%98%ec%9b%90-kt%ec%9c%84%ec%a6%88%ed%8c%8c%ed%81%ac-%eb%a8%b9%ea%b1%b0%eb%a6%ac/",
+      "orderUrl": "https://user.norder.kr/venues/kt-wiz-park/fnb",
+      "orderName": "KT 엔오더(norder)",
+      "priceAsOf": "KT 엔오더 2026-10-15 기준"
     },
     {
       "id": "daegu",
@@ -886,53 +4957,935 @@
         {
           "id": "1b",
           "label": "1루 원정",
-          "tip": "1루 내야 지정석 — 한화 원정석은 1루 쪽"
+          "tip": "1루 원정석 — 3층 1루에 호남원조식당·소프텔리에·노랑통닭",
+          "floor": "3f-1b"
         },
         {
           "id": "c",
           "label": "중앙",
-          "tip": "중앙 테이블석 — 그라운드 정면"
+          "tip": "중앙 테이블석 — 5층 중앙에 보배반점·설빙, 5층 1루·3루에도 매장이 있어요",
+          "floor": "5f-c"
         },
         {
           "id": "3b",
           "label": "3루 홈",
-          "tip": "3루 내야 지정석 — 삼성 홈 응원석 쪽"
+          "tip": "3루 홈(삼성 응원석) — 3층 3루에 서문빙수·대신땅콩빵·알통떡강정·이쁜여우핫도그",
+          "floor": "3f-3b"
         },
         {
           "id": "of",
           "label": "외야",
-          "tip": "외야 잔디석 — 돗자리를 펴고 여유롭게"
-        }
-      ],
-      "foods": [
-        {
-          "name": "만재네 삼겹살 도시락",
-          "note": "2층 · 윤정빈만재세트 24,000원"
-        },
-        {
-          "name": "연막창 막창",
-          "note": ""
-        },
-        {
-          "name": "호남원조무침회 무침회",
-          "note": ""
-        },
-        {
-          "name": "해피 치즈 스마일 떡볶이",
-          "note": "떡볶이"
-        },
-        {
-          "name": "서문빙수 빙수",
-          "note": "3층"
+          "tip": "외야 잔디석 — 2층 외야 RF9·LF9·LF5(비어배트·해피크레페·연막창)와 2층 푸드스트릿",
+          "floor": "2f-of"
         }
       ],
       "links": [
         {
-          "label": "자리어때 야구장 시야",
-          "url": "https://myseatcheck.com/baseball/"
+          "label": "🪑 자리어때 대구 좌석 시야",
+          "url": "https://myseatcheck.com/%eb%8c%80%ea%b5%ac-%ec%82%bc%ec%84%b1-%eb%9d%bc%ec%9d%b4%ec%98%a8%ec%a6%88%ed%8c%8c%ed%81%ac/"
+        },
+        {
+          "label": "🍽️ 자리어때 대구 먹거리",
+          "url": "https://myseatcheck.com/%eb%8c%80%ea%b5%ac-%eb%9d%bc%ec%9d%b4%ec%98%a8%ec%a6%88%ed%8c%8c%ed%81%ac-%eb%a8%b9%ea%b1%b0%eb%a6%ac/"
         }
       ],
-      "qrOrder": "현장 키오스크·매장 주문 (2026 기준)"
+      "qrOrder": "현장 키오스크·매장 주문 (별도 모바일오더 앱 없음 · 2026 기준)",
+      "floors": [
+        {
+          "id": "featured",
+          "label": "⭐ 대표먹거리"
+        },
+        {
+          "id": "all",
+          "label": "전체"
+        },
+        {
+          "id": "3f-1b",
+          "label": "3층 1루"
+        },
+        {
+          "id": "3f-3b",
+          "label": "3층 3루"
+        },
+        {
+          "id": "5f-1b",
+          "label": "5층 1루"
+        },
+        {
+          "id": "5f-c",
+          "label": "5층 중앙"
+        },
+        {
+          "id": "5f-3b",
+          "label": "5층 3루"
+        },
+        {
+          "id": "5f",
+          "label": "5층"
+        },
+        {
+          "id": "2f-of",
+          "label": "2층 외야"
+        },
+        {
+          "id": "2f-fs",
+          "label": "2층 푸드스트릿"
+        },
+        {
+          "id": "1f-3b",
+          "label": "1층 3루 외야쪽"
+        },
+        {
+          "id": "ext-2f",
+          "label": "2층 외부"
+        }
+      ],
+      "stores": [
+        {
+          "name": "소프텔리에",
+          "floor": "3f-1b",
+          "loc": "3층 1루",
+          "menu": [
+            {
+              "name": "망고팝소프트",
+              "price": 6500
+            },
+            {
+              "name": "카다이프 크런치 소프트",
+              "price": 8500
+            },
+            {
+              "name": "수박샤베트",
+              "price": 7500
+            }
+          ],
+          "moreMenus": 3
+        },
+        {
+          "name": "호남원조식당",
+          "floor": "3f-1b",
+          "loc": "3층 1루",
+          "menu": [
+            {
+              "name": "승요 세트(무침회+납작만두+쌈밥)",
+              "price": 25500
+            },
+            {
+              "name": "납작만두 세트",
+              "price": 17000
+            },
+            {
+              "name": "쌈밥 세트",
+              "price": 21500
+            }
+          ],
+          "moreMenus": 3,
+          "featured": true,
+          "featuredRank": 1,
+          "featuredNote": "승요 세트 25,500원 — 무침회+납작만두+쌈밥"
+        },
+        {
+          "name": "CU 편의점",
+          "floor": "3f-1b",
+          "loc": "3층 1루",
+          "note": "편의점"
+        },
+        {
+          "name": "노랑통닭",
+          "floor": "3f-1b",
+          "loc": "3층 1루",
+          "menu": [
+            {
+              "name": "후라이드 치킨(+오징어튀김·웨지감자)",
+              "price": 25500
+            },
+            {
+              "name": "간장 치킨",
+              "price": 27000
+            },
+            {
+              "name": "반반 치킨",
+              "price": 27000
+            }
+          ],
+          "moreMenus": 3
+        },
+        {
+          "name": "노랑통닭",
+          "floor": "3f-3b",
+          "loc": "3층 3루",
+          "menu": [
+            {
+              "name": "후라이드 치킨(+오징어튀김·웨지감자)",
+              "price": 25500
+            },
+            {
+              "name": "간장 치킨",
+              "price": 27000
+            },
+            {
+              "name": "반반 치킨",
+              "price": 27000
+            }
+          ],
+          "moreMenus": 3
+        },
+        {
+          "name": "대신땅콩빵",
+          "floor": "3f-3b",
+          "loc": "3층 3루",
+          "menu": [
+            {
+              "name": "대신땅콩빵 30개",
+              "price": 5000
+            },
+            {
+              "name": "대신땅콩빵 60개(박스)",
+              "price": 10000
+            },
+            {
+              "name": "수제땅콩버터 150g",
+              "price": 8000
+            }
+          ],
+          "moreMenus": 2,
+          "featured": true,
+          "featuredRank": 3,
+          "featuredNote": "대신땅콩빵 30개 5,000원 — 3층 3루"
+        },
+        {
+          "name": "라온스위트파크",
+          "floor": "3f-3b",
+          "loc": "3층 3루",
+          "menu": [
+            {
+              "name": "초코퐁당 요거꿀떡 6P",
+              "price": 22000
+            },
+            {
+              "name": "초코퐁당 요거꿀떡 1P",
+              "price": 4000
+            },
+            {
+              "name": "팝콘",
+              "price": 12000
+            }
+          ],
+          "moreMenus": 1
+        },
+        {
+          "name": "버터우드커피",
+          "floor": "3f-3b",
+          "loc": "3층 3루",
+          "menu": [
+            {
+              "name": "스카치크림 라떼",
+              "price": 7000
+            },
+            {
+              "name": "라이온즈 블루소다",
+              "price": 7000
+            },
+            {
+              "name": "아메리카노",
+              "price": 6000
+            }
+          ],
+          "moreMenus": 4
+        },
+        {
+          "name": "북촌손만두",
+          "floor": "3f-3b",
+          "loc": "3층 3루",
+          "menu": [
+            {
+              "name": "북촌튀김만두(4개)",
+              "price": 11000
+            },
+            {
+              "name": "새끼튀김만두(12개)",
+              "price": 11000
+            },
+            {
+              "name": "튀김굴림볼(6개)+딥소스",
+              "price": 10000
+            }
+          ],
+          "moreMenus": 3
+        },
+        {
+          "name": "서문빙수·장여사",
+          "floor": "3f-3b",
+          "loc": "3층 3루",
+          "menu": [
+            {
+              "name": "단무지 빙수",
+              "price": 16000
+            },
+            {
+              "name": "서문 빙수",
+              "price": 11000
+            },
+            {
+              "name": "장여사 A세트(만두+매콤 오뎅)",
+              "price": 14000
+            }
+          ],
+          "moreMenus": 3,
+          "featured": true,
+          "featuredRank": 2,
+          "featuredNote": "단무지 빙수 16,000원 · 서문 빙수 11,000원 — 대구 명물 빙수"
+        },
+        {
+          "name": "알통떡강정",
+          "floor": "3f-3b",
+          "loc": "3층 3루",
+          "menu": [
+            {
+              "name": "두가지맛(+펩시)",
+              "price": 25000
+            },
+            {
+              "name": "세가지맛(+펩시)",
+              "price": 36000
+            }
+          ],
+          "featured": true,
+          "featuredRank": 8,
+          "featuredNote": "알통떡강정 두가지맛 25,000원 — 3층 3루"
+        },
+        {
+          "name": "역전우동",
+          "floor": "3f-3b",
+          "loc": "3층 3루",
+          "menu": [
+            {
+              "name": "어묵우동",
+              "price": 8000
+            },
+            {
+              "name": "김치어묵우동",
+              "price": 7500
+            },
+            {
+              "name": "컵어묵꼬치",
+              "price": 4000
+            }
+          ],
+          "moreMenus": 1
+        },
+        {
+          "name": "이쁜여우핫도그",
+          "floor": "3f-3b",
+          "loc": "3층 3루",
+          "menu": [
+            {
+              "name": "피자핫도그",
+              "price": 11900
+            },
+            {
+              "name": "폭탄치즈",
+              "price": 10900
+            },
+            {
+              "name": "베이컨화이트갈릭",
+              "price": 9900
+            }
+          ],
+          "moreMenus": 3,
+          "featured": true,
+          "featuredRank": 4,
+          "featuredNote": "피자핫도그 11,900원 — 3층 3루"
+        },
+        {
+          "name": "전설꼬치",
+          "floor": "3f-3b",
+          "loc": "3층 3루",
+          "menu": [
+            {
+              "name": "닭살꼬치",
+              "price": 7500
+            },
+            {
+              "name": "코코넛새우꼬치",
+              "price": 8500
+            }
+          ]
+        },
+        {
+          "name": "해피치즈스마일",
+          "floor": "3f-3b",
+          "loc": "3층 3루",
+          "menu": [
+            {
+              "name": "홈런볼아이스크림",
+              "price": 9500
+            },
+            {
+              "name": "아이스크림(소프트)",
+              "price": 6000
+            },
+            {
+              "name": "스마일튀복이 세트",
+              "price": 20000
+            }
+          ],
+          "moreMenus": 4
+        },
+        {
+          "name": "서문 몬나니떡볶이",
+          "floor": "5f-1b",
+          "loc": "5층 1루",
+          "menu": [
+            {
+              "name": "A세트(떡볶이+만두+순대)",
+              "price": 20000
+            },
+            {
+              "name": "C세트(떡볶이+튀순대+비빔만두)",
+              "price": 23000
+            },
+            {
+              "name": "떡볶이",
+              "price": 9000
+            }
+          ],
+          "moreMenus": 3
+        },
+        {
+          "name": "생맥주",
+          "floor": "5f-1b",
+          "loc": "5층 1루",
+          "menu": [
+            {
+              "name": "비어배트",
+              "price": 18000
+            },
+            {
+              "name": "받침대",
+              "price": 10000
+            },
+            {
+              "name": "비어배트 리필",
+              "price": 6000
+            }
+          ],
+          "moreMenus": 4
+        },
+        {
+          "name": "요아정",
+          "floor": "5f-1b",
+          "loc": "5층 1루",
+          "menu": [
+            {
+              "name": "샤인 캐치의 정석",
+              "price": 17500
+            },
+            {
+              "name": "홈런의 정석",
+              "price": 18000
+            },
+            {
+              "name": "멜론 히트의 정석",
+              "price": 18000
+            }
+          ],
+          "moreMenus": 3
+        },
+        {
+          "name": "스테이션",
+          "floor": "5f",
+          "loc": "5층",
+          "menu": [
+            {
+              "name": "크림새우",
+              "price": 18000
+            },
+            {
+              "name": "칠리새우",
+              "price": 18000
+            },
+            {
+              "name": "음료",
+              "price": 2500
+            }
+          ]
+        },
+        {
+          "name": "보배반점",
+          "floor": "5f-c",
+          "loc": "5층 중앙",
+          "menu": [
+            {
+              "name": "짜장면",
+              "price": 8500
+            },
+            {
+              "name": "크림짬뽕",
+              "price": 15000
+            },
+            {
+              "name": "짜장면+탕수육 세트",
+              "price": 15000
+            }
+          ],
+          "moreMenus": 3
+        },
+        {
+          "name": "설빙",
+          "floor": "5f-c",
+          "loc": "5층 중앙",
+          "menu": [
+            {
+              "name": "인절미설빙",
+              "price": 10900
+            },
+            {
+              "name": "팥인절미설빙",
+              "price": 11900
+            },
+            {
+              "name": "애플망고치즈설빙",
+              "price": 15500
+            }
+          ],
+          "moreMenus": 1
+        },
+        {
+          "name": "CU 편의점",
+          "floor": "5f-3b",
+          "loc": "5층 3루",
+          "note": "편의점"
+        },
+        {
+          "name": "생맥주",
+          "floor": "5f-3b",
+          "loc": "5층 3루",
+          "menu": [
+            {
+              "name": "비어배트",
+              "price": 18000
+            },
+            {
+              "name": "받침대",
+              "price": 10000
+            },
+            {
+              "name": "비어배트 리필",
+              "price": 6000
+            }
+          ],
+          "moreMenus": 4
+        },
+        {
+          "name": "잭슨치킨",
+          "floor": "5f-3b",
+          "loc": "5층 3루",
+          "menu": [
+            {
+              "name": "JFC 콤보",
+              "price": 19000
+            },
+            {
+              "name": "핫치킨 콤보",
+              "price": 19000
+            },
+            {
+              "name": "라이스 콤보",
+              "price": 19000
+            }
+          ],
+          "moreMenus": 1
+        },
+        {
+          "name": "CU 편의점",
+          "floor": "2f-fs",
+          "loc": "2층 3루 외야 쪽 · 푸드스트릿",
+          "note": "편의점"
+        },
+        {
+          "name": "북촌손만두",
+          "floor": "2f-fs",
+          "loc": "2층 3루 외야 쪽 · 푸드스트릿",
+          "menu": [
+            {
+              "name": "북촌튀김만두(4개)",
+              "price": 11000
+            },
+            {
+              "name": "새끼튀김만두(12개)",
+              "price": 11000
+            },
+            {
+              "name": "튀김굴림볼(6개)+딥소스",
+              "price": 10000
+            }
+          ],
+          "moreMenus": 3
+        },
+        {
+          "name": "역전우동",
+          "floor": "2f-fs",
+          "loc": "2층 3루 외야 쪽 · 푸드스트릿",
+          "menu": [
+            {
+              "name": "어묵우동",
+              "price": 8000
+            },
+            {
+              "name": "김치어묵우동",
+              "price": 7500
+            },
+            {
+              "name": "컵어묵꼬치",
+              "price": 4000
+            }
+          ],
+          "moreMenus": 1
+        },
+        {
+          "name": "파파존스",
+          "floor": "2f-fs",
+          "loc": "2층 3루 외야 쪽 · 푸드스트릿",
+          "menu": [
+            {
+              "name": "수퍼 파파스 L",
+              "price": 29500
+            },
+            {
+              "name": "존스 페이버릿 L",
+              "price": 30500
+            },
+            {
+              "name": "페퍼로니 L",
+              "price": 26500
+            }
+          ],
+          "moreMenus": 4
+        },
+        {
+          "name": "해피치즈스마일",
+          "floor": "2f-fs",
+          "loc": "2층 3루 외야 쪽 · 푸드스트릿",
+          "menu": [
+            {
+              "name": "홈런볼아이스크림",
+              "price": 9500
+            },
+            {
+              "name": "아이스크림(소프트)",
+              "price": 6000
+            },
+            {
+              "name": "스마일튀복이 세트",
+              "price": 20000
+            }
+          ],
+          "moreMenus": 4
+        },
+        {
+          "name": "하우스오브라이온즈",
+          "floor": "1f-3b",
+          "loc": "1층 3루 외야 쪽",
+          "menu": [
+            {
+              "name": "왕조재건 V9 플래터",
+              "price": 79000
+            },
+            {
+              "name": "라이온즈 핫 블루치즈버거",
+              "price": 14900
+            },
+            {
+              "name": "강민호 \"Nice Catch\" 미트 샌드위치",
+              "price": 16900
+            }
+          ],
+          "moreMenus": 11,
+          "featured": true,
+          "featuredRank": 6,
+          "featuredNote": "라이온즈 핫 블루치즈버거 14,900원 — 1층 3루 외야 쪽"
+        },
+        {
+          "name": "HABANERO",
+          "floor": "2f-of",
+          "loc": "2층 외야 RF9",
+          "menu": [
+            {
+              "name": "비어배트 830cc",
+              "price": 18000
+            },
+            {
+              "name": "비어배트 리필",
+              "price": 6000
+            },
+            {
+              "name": "생맥주 1L",
+              "price": 9500
+            }
+          ],
+          "moreMenus": 8,
+          "featured": true,
+          "featuredRank": 5,
+          "featuredNote": "비어배트 830cc 18,000원 — 2층 외야 RF9"
+        },
+        {
+          "name": "몽블랑 드 파리",
+          "floor": "2f-of",
+          "loc": "2층 외야 LF9",
+          "menu": [
+            {
+              "name": "몽블랑 콘(밤·딸기)",
+              "price": 9500
+            },
+            {
+              "name": "몽블랑 쫀득 아이스크림",
+              "price": 7500
+            }
+          ]
+        },
+        {
+          "name": "생맥주",
+          "floor": "2f-of",
+          "loc": "2층 외야 LF9",
+          "menu": [
+            {
+              "name": "비어배트(리필 1회 포함)",
+              "price": 30000
+            },
+            {
+              "name": "1리터 맥주",
+              "price": 8500
+            },
+            {
+              "name": "생맥주 500cc",
+              "price": 4500
+            }
+          ],
+          "moreMenus": 2
+        },
+        {
+          "name": "해피크레페",
+          "floor": "2f-of",
+          "loc": "2층 외야 LF5",
+          "menu": [
+            {
+              "name": "초코와플",
+              "price": 9000
+            },
+            {
+              "name": "망고와플",
+              "price": 9000
+            },
+            {
+              "name": "방망이슬러쉬",
+              "price": 6000
+            }
+          ],
+          "moreMenus": 3
+        },
+        {
+          "name": "생맥주",
+          "floor": "2f-of",
+          "loc": "2층 외야 LF5",
+          "menu": [
+            {
+              "name": "비어배트(리필 1회 포함)",
+              "price": 30000
+            },
+            {
+              "name": "1리터 맥주",
+              "price": 8500
+            },
+            {
+              "name": "생맥주 500cc",
+              "price": 4500
+            }
+          ],
+          "moreMenus": 2
+        },
+        {
+          "name": "연막창",
+          "floor": "2f-of",
+          "loc": "2층 외야 LF5",
+          "menu": [
+            {
+              "name": "연막창(연막창+특막창)",
+              "price": 24000
+            },
+            {
+              "name": "짜장밥",
+              "price": 6000
+            },
+            {
+              "name": "생수",
+              "price": 1200
+            }
+          ],
+          "moreMenus": 1,
+          "featured": true,
+          "featuredRank": 7,
+          "featuredNote": "연막창(연막창+특막창) 24,000원 — 2층 외야 LF5"
+        },
+        {
+          "name": "만재네",
+          "floor": "2f-of",
+          "loc": "2층 외야 LF5",
+          "menu": [
+            {
+              "name": "만재삼겹세트(구운 고기 300g + 김치말이국수)",
+              "price": 27000
+            },
+            {
+              "name": "김치말이국수",
+              "price": 7000
+            },
+            {
+              "name": "쏘떡쏘떡",
+              "price": 4500
+            }
+          ],
+          "moreMenus": 3
+        },
+        {
+          "name": "맘스터치",
+          "floor": "ext-2f",
+          "loc": "2층 외부",
+          "menu": [
+            {
+              "name": "라팍 만루세트",
+              "price": 29500
+            },
+            {
+              "name": "라팍 홈런세트",
+              "price": 21500
+            },
+            {
+              "name": "싸이버거 세트",
+              "price": 14000
+            }
+          ],
+          "moreMenus": 3
+        },
+        {
+          "name": "버터우드커피",
+          "floor": "ext-2f",
+          "loc": "2층 외부",
+          "menu": [
+            {
+              "name": "스카치크림 라떼",
+              "price": 7000
+            },
+            {
+              "name": "라이온즈 블루소다",
+              "price": 7000
+            },
+            {
+              "name": "아메리카노",
+              "price": 6000
+            }
+          ],
+          "moreMenus": 4
+        },
+        {
+          "name": "WOKSTER",
+          "floor": "ext-2f",
+          "loc": "2층 외부",
+          "menu": [
+            {
+              "name": "웍스터세트",
+              "price": 22000
+            },
+            {
+              "name": "오렌지새우",
+              "price": 18000
+            },
+            {
+              "name": "사천마라새우",
+              "price": 18000
+            }
+          ],
+          "moreMenus": 3
+        },
+        {
+          "name": "브뤼셀프라이",
+          "floor": "ext-2f",
+          "loc": "2층 외부",
+          "menu": [
+            {
+              "name": "홈런 세트",
+              "price": 12600
+            },
+            {
+              "name": "안타 세트",
+              "price": 11600
+            },
+            {
+              "name": "2루타 세트",
+              "price": 11600
+            }
+          ],
+          "moreMenus": 1
+        },
+        {
+          "name": "스트릿츄러스",
+          "floor": "ext-2f",
+          "loc": "2층 외부",
+          "menu": [
+            {
+              "name": "츄러스+아이스크림 콤보",
+              "price": 13700
+            },
+            {
+              "name": "츄러스딥",
+              "price": 7500
+            },
+            {
+              "name": "아츄",
+              "price": 6200
+            }
+          ],
+          "moreMenus": 1
+        },
+        {
+          "name": "알통떡강정",
+          "floor": "ext-2f",
+          "loc": "2층 외부",
+          "menu": [
+            {
+              "name": "두가지맛(+펩시)",
+              "price": 25000
+            },
+            {
+              "name": "세가지맛(+펩시)",
+              "price": 36000
+            }
+          ]
+        },
+        {
+          "name": "샤오마라",
+          "floor": "ext-2f",
+          "loc": "2층 외부",
+          "menu": [
+            {
+              "name": "판다세트(물떡·옥수수알·꿀빵·닭안심 2P·항정살·푸주·치즈스틱·옥수수소시지)",
+              "price": 15000
+            },
+            {
+              "name": "삼성세트(물떡·옥수수알·꿀빵 + 닭안심·항정살·푸주·치즈스틱·옥수수소시지 각 2P)",
+              "price": 22500
+            },
+            {
+              "name": "키즈세트(옥수수알·꿀빵·닭안심·항정살·푸주·치즈스틱·옥수수소시지+탄산음료)",
+              "price": 16500
+            }
+          ],
+          "moreMenus": 2
+        }
+      ],
+      "seatViewUrl": "https://myseatcheck.com/%eb%8c%80%ea%b5%ac-%ec%82%bc%ec%84%b1-%eb%9d%bc%ec%9d%b4%ec%98%a8%ec%a6%88%ed%8c%8c%ed%81%ac/",
+      "foodUrl": "https://myseatcheck.com/%eb%8c%80%ea%b5%ac-%eb%9d%bc%ec%9d%b4%ec%98%a8%ec%a6%88%ed%8c%8c%ed%81%ac-%eb%a8%b9%ea%b1%b0%eb%a6%ac/",
+      "priceAsOf": "2026 시즌 메뉴판 기준 (2026-04-27 확인)"
     },
     {
       "id": "gwangju",
@@ -954,61 +5907,588 @@
         {
           "id": "1b",
           "label": "1루 원정",
-          "tip": "1루 내야 지정석 — 한화 원정석은 1루 쪽"
+          "tip": "1루 원정석 — 3층 1루에 STATION(새우)·감탄떡볶이·타코잇·프랭크버거",
+          "floor": "3f-1b"
         },
         {
           "id": "c",
           "label": "중앙",
-          "tip": "중앙 테이블석 — 그라운드 정면"
+          "tip": "중앙 테이블석 — 내야 매장은 3층 3루(광주원샷·보영만두·요아정)와 3층 1루에 모여 있어요",
+          "floor": "3f-3b"
         },
         {
           "id": "3b",
           "label": "3루 홈",
-          "tip": "3루 내야 지정석 — KIA 홈 응원석 쪽"
+          "tip": "3루 홈(KIA 응원석) — 3층 3루에 광주원샷·보영만두·대신땅콩빵·요아정",
+          "floor": "3f-3b"
         },
         {
           "id": "of",
           "label": "외야",
-          "tip": "외야 지정석 — 시원한 외야 뷰"
-        }
-      ],
-      "foods": [
-        {
-          "name": "스테이션 크림새우",
-          "note": "3층 1루 · 원정석 쪽"
-        },
-        {
-          "name": "인크커피 야구공빵",
-          "note": "4,200원"
-        },
-        {
-          "name": "광주원샷치킨",
-          "note": ""
-        },
-        {
-          "name": "마성떡볶이 · 짝태패밀리 떡볶이",
-          "note": ""
-        },
-        {
-          "name": "구장 밖 양동통닭 · 수일통닭",
-          "note": "포장 또는 배달존 이용"
+          "tip": "외야 지정석 — 외야 쪽 등록 매장은 없고 내야 3층(1루·3루)에 매장이 모여 있어요",
+          "floor": "3f-1b"
         }
       ],
       "links": [
         {
-          "label": "자리어때 야구장 시야",
-          "url": "https://myseatcheck.com/baseball/"
+          "label": "🪑 자리어때 광주 좌석 시야",
+          "url": "https://myseatcheck.com/%ea%b4%91%ec%a3%bc-kia-%ec%b1%94%ed%94%bc%ec%96%b8%ec%8a%a4%ed%95%84%eb%93%9c/"
         },
         {
-          "label": "🍗 배달 타자 주문 앱 (Android)",
+          "label": "🍽️ 자리어때 광주 먹거리",
+          "url": "https://myseatcheck.com/%ea%b4%91%ec%a3%bc-%ec%b1%94%ed%94%bc%ec%96%b8%ec%8a%a4%ed%95%84%eb%93%9c-%eb%a8%b9%ea%b1%b0%eb%a6%ac/"
+        },
+        {
+          "label": "📱 앱 설치 · 배달 타자 주문 앱 (Android)",
           "url": "https://play.google.com/store/apps/details?hl=ko&id=kr.co.wylie.amoje"
         },
         {
-          "label": "🍗 배달 타자 주문 앱 (iOS)",
+          "label": "📱 앱 설치 · 배달 타자 주문 앱 (iOS)",
           "url": "https://apps.apple.com/kr/app/%EB%B0%B0%EB%8B%AC-%ED%83%80%EC%9E%90/id6742392776"
         }
       ],
-      "qrOrder": "배달 타자 앱 모바일오더·좌석 배달/픽업"
+      "qrOrder": "📱 배달 타자 앱 모바일오더·좌석 배달/픽업 (전용 앱)",
+      "floors": [
+        {
+          "id": "featured",
+          "label": "⭐ 대표먹거리"
+        },
+        {
+          "id": "all",
+          "label": "전체"
+        },
+        {
+          "id": "3f-1b",
+          "label": "3층 1루"
+        },
+        {
+          "id": "3f-3b",
+          "label": "3층 3루"
+        },
+        {
+          "id": "4f-1b",
+          "label": "1루 4층 클럽라운지"
+        },
+        {
+          "id": "4f-3b",
+          "label": "3루 4층 클럽라운지"
+        },
+        {
+          "id": "5f-1b",
+          "label": "1루 5층"
+        },
+        {
+          "id": "5f-3b",
+          "label": "3루 5층"
+        }
+      ],
+      "stores": [
+        {
+          "name": "BHC치킨",
+          "floor": "3f-1b",
+          "loc": "1루 3층",
+          "menu": [
+            {
+              "name": "순살바삭클",
+              "price": 24000
+            },
+            {
+              "name": "순살뿌링클",
+              "price": 25000
+            },
+            {
+              "name": "순살맛초킹",
+              "price": 25000
+            }
+          ],
+          "moreMenus": 2
+        },
+        {
+          "name": "CU편의점",
+          "floor": "3f-1b",
+          "loc": "1루 3층",
+          "note": "편의점"
+        },
+        {
+          "name": "STATION(새우)",
+          "floor": "3f-1b",
+          "loc": "1루 3층",
+          "menu": [
+            {
+              "name": "크림새우",
+              "price": 18000
+            },
+            {
+              "name": "칠리새우",
+              "price": 18000
+            },
+            {
+              "name": "크림닭강정",
+              "price": 18000
+            }
+          ],
+          "moreMenus": 1,
+          "featured": true,
+          "featuredRank": 1,
+          "featuredNote": "광주 명물 크림새우 18,000원 · 칠리새우 18,000원"
+        },
+        {
+          "name": "타코잇",
+          "floor": "3f-1b",
+          "loc": "1루 3층",
+          "menu": [
+            {
+              "name": "챔필밤",
+              "price": 12000
+            },
+            {
+              "name": "1루팩",
+              "price": 15000
+            },
+            {
+              "name": "2루팩",
+              "price": 15500
+            }
+          ],
+          "moreMenus": 3,
+          "featured": true,
+          "featuredRank": 3,
+          "featuredNote": "챔피언스필드 한정 챔필밤 12,000원"
+        },
+        {
+          "name": "감탄떡볶이",
+          "floor": "3f-1b",
+          "loc": "1루 3층",
+          "menu": [
+            {
+              "name": "감탄떡볶이",
+              "price": 6500
+            },
+            {
+              "name": "찰순대",
+              "price": 6500
+            },
+            {
+              "name": "닭강정",
+              "price": 9000
+            }
+          ],
+          "moreMenus": 5,
+          "featured": true,
+          "featuredRank": 2,
+          "featuredNote": "감탄떡볶이 6,500원 · 찰순대 6,500원 · 닭강정 9,000원"
+        },
+        {
+          "name": "스트릿츄러스",
+          "floor": "3f-1b",
+          "loc": "1루 3층",
+          "menu": [
+            {
+              "name": "츄러스딥",
+              "price": 7500
+            },
+            {
+              "name": "아츄(아이스크림+츄러스)",
+              "price": 6200
+            },
+            {
+              "name": "초코 아츄",
+              "price": 7200
+            }
+          ],
+          "moreMenus": 3
+        },
+        {
+          "name": "프랭크버거",
+          "floor": "3f-1b",
+          "loc": "1루 3층",
+          "menu": [
+            {
+              "name": "홈런팩(버거 2+음료 2+치즈스틱)",
+              "price": 18000
+            },
+            {
+              "name": "히트팩(통닭다리+감자+맥주 2)",
+              "price": 19000
+            },
+            {
+              "name": "프랭크버거 SET",
+              "price": 9500
+            }
+          ],
+          "moreMenus": 3,
+          "featured": true,
+          "featuredRank": 8,
+          "featuredNote": "홈런팩 18,000원 — 버거 2+음료 2+치즈스틱"
+        },
+        {
+          "name": "파파존스",
+          "floor": "3f-1b",
+          "loc": "1루 3층",
+          "menu": [
+            {
+              "name": "존스 페이버릿 L",
+              "price": 33000
+            },
+            {
+              "name": "페퍼로니 L",
+              "price": 30000
+            },
+            {
+              "name": "식스치즈 L",
+              "price": 30000
+            }
+          ],
+          "moreMenus": 2
+        },
+        {
+          "name": "BHC치킨",
+          "floor": "3f-3b",
+          "loc": "3루 3층",
+          "menu": [
+            {
+              "name": "순살바삭클",
+              "price": 24000
+            },
+            {
+              "name": "순살뿌링클",
+              "price": 25000
+            },
+            {
+              "name": "순살맛초킹",
+              "price": 25000
+            }
+          ],
+          "moreMenus": 2
+        },
+        {
+          "name": "요아정",
+          "floor": "3f-3b",
+          "loc": "3루 3층",
+          "menu": [
+            {
+              "name": "샤인 캐치의 정석",
+              "price": 17500
+            },
+            {
+              "name": "홈런의 정석",
+              "price": 18000
+            },
+            {
+              "name": "멜론 히트의 정석",
+              "price": 18000
+            }
+          ],
+          "moreMenus": 3,
+          "featured": true,
+          "featuredRank": 7,
+          "featuredNote": "홈런의 정석 18,000원 — 3층 3루"
+        },
+        {
+          "name": "CU편의점",
+          "floor": "3f-3b",
+          "loc": "3루 3층",
+          "note": "편의점"
+        },
+        {
+          "name": "BHC치킨 PUB",
+          "floor": "3f-3b",
+          "loc": "3루 3층",
+          "menu": [
+            {
+              "name": "순살바삭클",
+              "price": 24000
+            },
+            {
+              "name": "순살뿌링클",
+              "price": 25000
+            },
+            {
+              "name": "순살맛초킹",
+              "price": 25000
+            }
+          ],
+          "moreMenus": 5,
+          "featured": true,
+          "featuredRank": 6,
+          "featuredNote": "순살뿌링클 25,000원 — 3층 3루 PUB"
+        },
+        {
+          "name": "광주원샷",
+          "floor": "3f-3b",
+          "loc": "3루 3층",
+          "menu": [
+            {
+              "name": "원샷 핫 치즈스틱(음료 포함)",
+              "price": 14800
+            },
+            {
+              "name": "원샷 커리(음료 포함)",
+              "price": 12500
+            },
+            {
+              "name": "원샷 크림새우(음료 포함)",
+              "price": 14800
+            }
+          ],
+          "moreMenus": 3,
+          "featured": true,
+          "featuredRank": 5,
+          "featuredNote": "원샷 크림새우 14,800원 · 원샷 커리 12,500원"
+        },
+        {
+          "name": "감탄떡볶이",
+          "floor": "3f-3b",
+          "loc": "3루 3층",
+          "menu": [
+            {
+              "name": "감탄떡볶이",
+              "price": 6500
+            },
+            {
+              "name": "찰순대",
+              "price": 6500
+            },
+            {
+              "name": "닭강정",
+              "price": 9000
+            }
+          ],
+          "moreMenus": 5
+        },
+        {
+          "name": "스트릿츄러스",
+          "floor": "3f-3b",
+          "loc": "3루 3층",
+          "menu": [
+            {
+              "name": "츄러스딥",
+              "price": 7500
+            },
+            {
+              "name": "아츄(아이스크림+츄러스)",
+              "price": 6200
+            },
+            {
+              "name": "초코 아츄",
+              "price": 7200
+            }
+          ],
+          "moreMenus": 3
+        },
+        {
+          "name": "보영만두",
+          "floor": "3f-3b",
+          "loc": "3루 3층",
+          "menu": [
+            {
+              "name": "군만두",
+              "price": 8500
+            },
+            {
+              "name": "쫄면",
+              "price": 8500
+            },
+            {
+              "name": "A SET(쫄면2+군만두1)",
+              "price": 25500
+            }
+          ],
+          "moreMenus": 1
+        },
+        {
+          "name": "대신땅콩빵",
+          "floor": "3f-3b",
+          "loc": "3루 3층",
+          "menu": [
+            {
+              "name": "땅콩빵 40개",
+              "price": 7000
+            },
+            {
+              "name": "1인세트(땅콩빵+스파클링)",
+              "price": 8000
+            },
+            {
+              "name": "어포튀각",
+              "price": 7000
+            }
+          ],
+          "moreMenus": 1,
+          "featured": true,
+          "featuredRank": 4,
+          "featuredNote": "땅콩빵 40개 7,000원 — 3층 3루"
+        },
+        {
+          "name": "카페아모제",
+          "floor": "3f-3b",
+          "loc": "3루 3층",
+          "menu": [
+            {
+              "name": "오감 튀김(오징어&감자)",
+              "price": 10000
+            },
+            {
+              "name": "타이거즈 칠리치즈&포테이토",
+              "price": 9000
+            },
+            {
+              "name": "고구마 맛탕",
+              "price": 9000
+            }
+          ],
+          "moreMenus": 10
+        },
+        {
+          "name": "BHC치킨",
+          "floor": "5f-1b",
+          "loc": "1루 5층",
+          "menu": [
+            {
+              "name": "순살바삭클",
+              "price": 24000
+            },
+            {
+              "name": "순살뿌링클",
+              "price": 25000
+            },
+            {
+              "name": "순살맛초킹",
+              "price": 25000
+            }
+          ],
+          "moreMenus": 2
+        },
+        {
+          "name": "파파존스",
+          "floor": "5f-1b",
+          "loc": "1루 5층",
+          "menu": [
+            {
+              "name": "존스 페이버릿 L",
+              "price": 33000
+            },
+            {
+              "name": "페퍼로니 L",
+              "price": 30000
+            },
+            {
+              "name": "식스치즈 L",
+              "price": 30000
+            }
+          ],
+          "moreMenus": 2
+        },
+        {
+          "name": "XOXO핫도그·타코잇",
+          "floor": "4f-1b",
+          "loc": "1루 4층 · 1루 끝 클럽라운지",
+          "menu": [
+            {
+              "name": "치폴레새우 핫도그",
+              "price": 7900
+            },
+            {
+              "name": "불고기 핫도그",
+              "price": 6900
+            },
+            {
+              "name": "칠리치즈 핫도그",
+              "price": 6900
+            }
+          ],
+          "moreMenus": 4
+        },
+        {
+          "name": "광주원샷·자문밖",
+          "floor": "4f-1b",
+          "loc": "1루 4층 · 1루 끝 클럽라운지",
+          "menu": [
+            {
+              "name": "원샷 핫 치즈스틱(음료 포함)",
+              "price": 14800
+            },
+            {
+              "name": "원샷 커리(음료 포함)",
+              "price": 12500
+            },
+            {
+              "name": "원샷 크림새우(음료 포함)",
+              "price": 14800
+            }
+          ],
+          "moreMenus": 5
+        },
+        {
+          "name": "CU편의점",
+          "floor": "5f-3b",
+          "loc": "3루 5층",
+          "note": "편의점"
+        },
+        {
+          "name": "감탄떡볶이",
+          "floor": "5f-3b",
+          "loc": "3루 5층",
+          "menu": [
+            {
+              "name": "감탄떡볶이",
+              "price": 6500
+            },
+            {
+              "name": "찰순대",
+              "price": 6500
+            },
+            {
+              "name": "닭강정",
+              "price": 9000
+            }
+          ],
+          "moreMenus": 5
+        },
+        {
+          "name": "광주원샷·자문밖",
+          "floor": "4f-3b",
+          "loc": "3루 4층 · 3루 끝 클럽라운지",
+          "menu": [
+            {
+              "name": "원샷 핫 치즈스틱(음료 포함)",
+              "price": 14800
+            },
+            {
+              "name": "원샷 커리(음료 포함)",
+              "price": 12500
+            },
+            {
+              "name": "원샷 크림새우(음료 포함)",
+              "price": 14800
+            }
+          ],
+          "moreMenus": 5
+        },
+        {
+          "name": "프랭크버거·보영만두",
+          "floor": "4f-3b",
+          "loc": "3루 4층 · 3루 끝 클럽라운지",
+          "menu": [
+            {
+              "name": "홈런팩(버거 2+음료 2+치즈스틱)",
+              "price": 18000
+            },
+            {
+              "name": "히트팩(통닭다리+감자+맥주 2)",
+              "price": 19000
+            },
+            {
+              "name": "프랭크버거 SET",
+              "price": 9500
+            }
+          ],
+          "moreMenus": 5
+        }
+      ],
+      "seatViewUrl": "https://myseatcheck.com/%ea%b4%91%ec%a3%bc-kia-%ec%b1%94%ed%94%bc%ec%96%b8%ec%8a%a4%ed%95%84%eb%93%9c/",
+      "foodUrl": "https://myseatcheck.com/%ea%b4%91%ec%a3%bc-%ec%b1%94%ed%94%bc%ec%96%b8%ec%8a%a4%ed%95%84%eb%93%9c-%eb%a8%b9%ea%b1%b0%eb%a6%ac/",
+      "priceAsOf": "2026 시즌 메뉴판 기준 (2026-05-06 확인)"
     },
     {
       "id": "changwon",
@@ -1033,61 +6513,718 @@
         {
           "id": "1b",
           "label": "1루 홈",
-          "tip": "1루 내야 지정석 — NC 홈 응원석 쪽"
+          "tip": "1루 내야 지정석 — 1루 1층에 만재네·알통떡강정·HABANERO·빙동댕",
+          "floor": "1f-1b"
         },
         {
           "id": "c",
           "label": "중앙",
-          "tip": "중앙 테이블석 — 그라운드 정면"
+          "tip": "중앙 테이블석 — 중앙 1층에 BHC·더 비어배트(생맥주)·알통떡강정",
+          "floor": "1f-c"
         },
         {
           "id": "3b",
           "label": "3루 원정",
-          "tip": "3루 내야 지정석 — 한화 원정석은 3루 쪽"
+          "tip": "3루 내야 지정석 — 3루 1층에 코아양과·북촌손만두·노랑통닭·스테이션",
+          "floor": "1f-3b"
         },
         {
           "id": "of",
           "label": "외야",
-          "tip": "외야 지정석 — 주말에는 외야 뒤 공원 푸드트럭도 있어요"
-        }
-      ],
-      "foods": [
-        {
-          "name": "만재네 삼겹살 도시락",
-          "note": ""
-        },
-        {
-          "name": "스테이션 크림새우",
-          "note": ""
-        },
-        {
-          "name": "호남원조식당 무침회·납작만두",
-          "note": ""
-        },
-        {
-          "name": "비어배트 맥주",
-          "note": "800ml · 30,000원 · 다회용기"
-        },
-        {
-          "name": "YOGURT WORLD 요거트아이스크림",
-          "note": ""
+          "tip": "외야 잔디석 — 외야에 BHC·만재네·브뤼셀프라이·요거트월드",
+          "floor": "of"
         }
       ],
       "links": [
         {
-          "label": "자리어때 야구장 시야",
-          "url": "https://myseatcheck.com/baseball/"
+          "label": "🪑 자리어때 창원 좌석 시야",
+          "url": "https://myseatcheck.com/%ec%b0%bd%ec%9b%90-nc%ed%8c%8c%ed%81%ac-2/"
         },
         {
-          "label": "🍗 NC 다이노스 앱 스마트오더 (Android)",
+          "label": "🍽️ 자리어때 창원 먹거리",
+          "url": "https://myseatcheck.com/%ec%b0%bd%ec%9b%90nc%ed%8c%8c%ed%81%ac-%eb%a8%b9%ea%b1%b0%eb%a6%ac/"
+        },
+        {
+          "label": "📱 앱 설치 · NC 다이노스 앱 스마트오더 (Android)",
           "url": "https://play.google.com/store/apps/details?hl=ko&id=com.nc.dinos"
         },
         {
-          "label": "🍗 NC 다이노스 앱 스마트오더 (iOS)",
+          "label": "📱 앱 설치 · NC 다이노스 앱 스마트오더 (iOS)",
           "url": "https://apps.apple.com/kr/app/nc-dinos/id1495745743"
         }
       ],
-      "qrOrder": "NC 다이노스 앱 상단 스마트오더 배달/픽업 (+ 일부 매장 배달앱 포장)"
+      "qrOrder": "📱 NC 다이노스 앱 스마트오더 배달/픽업 (+ 일부 매장 배달앱 포장)",
+      "floors": [
+        {
+          "id": "featured",
+          "label": "⭐ 대표먹거리"
+        },
+        {
+          "id": "all",
+          "label": "전체"
+        },
+        {
+          "id": "1f-1b",
+          "label": "1루 1층"
+        },
+        {
+          "id": "1f-c",
+          "label": "중앙 1층"
+        },
+        {
+          "id": "1f-3b",
+          "label": "3루 1층"
+        },
+        {
+          "id": "2f",
+          "label": "2층"
+        },
+        {
+          "id": "of",
+          "label": "외야 잔디석"
+        }
+      ],
+      "stores": [
+        {
+          "name": "만재네",
+          "floor": "1f-1b",
+          "loc": "1루 1층 · 101블럭 복도",
+          "menu": [
+            {
+              "name": "만재네 세트(삼겹살 도시락+김치말이국수)",
+              "price": 25000
+            },
+            {
+              "name": "삼겹살 도시락",
+              "price": 18000
+            },
+            {
+              "name": "김치말이국수",
+              "price": 7500
+            }
+          ],
+          "moreMenus": 2,
+          "featured": true,
+          "featuredRank": 1,
+          "featuredNote": "만재네 세트 25,000원 — 삼겹살 도시락+김치말이국수"
+        },
+        {
+          "name": "반올림피자",
+          "floor": "1f-1b",
+          "loc": "1루 1층 · 103블럭 복도",
+          "menu": [
+            {
+              "name": "더블페퍼로니",
+              "price": 19900
+            },
+            {
+              "name": "체다치즈후라이",
+              "price": 20900
+            },
+            {
+              "name": "고구마올림",
+              "price": 20900
+            }
+          ],
+          "moreMenus": 4
+        },
+        {
+          "name": "구슬아이스크림",
+          "floor": "1f-1b",
+          "loc": "1루 1층 · 111블럭 복도",
+          "menu": [
+            {
+              "name": "구슬아이스크림 SMALL",
+              "price": 4000
+            },
+            {
+              "name": "구슬아이스크림 BIG",
+              "price": 10000
+            }
+          ]
+        },
+        {
+          "name": "버터구이오징어",
+          "floor": "1f-1b",
+          "loc": "1루 1층",
+          "menu": [
+            {
+              "name": "버터귀족오징어",
+              "price": 7000
+            },
+            {
+              "name": "생맥주",
+              "price": 5000
+            }
+          ]
+        },
+        {
+          "name": "빙동댕",
+          "floor": "1f-1b",
+          "loc": "1루 1층",
+          "menu": [
+            {
+              "name": "쫄깃한 홈인 팥빙수",
+              "price": 12500
+            },
+            {
+              "name": "세이프 팥인절미 빙수",
+              "price": 13500
+            },
+            {
+              "name": "상큼 딸기 안타 빙수",
+              "price": 15500
+            }
+          ],
+          "moreMenus": 8,
+          "featured": true,
+          "featuredRank": 7,
+          "featuredNote": "홈인 팥빙수 12,500원 — 1루 1층"
+        },
+        {
+          "name": "더 비어배트(생맥주)",
+          "floor": "1f-1b",
+          "loc": "1루 1층",
+          "menu": [
+            {
+              "name": "생맥주 500mL",
+              "price": 5000
+            },
+            {
+              "name": "자몽맥주 500mL",
+              "price": 6500
+            },
+            {
+              "name": "비어배트",
+              "price": 30000
+            }
+          ],
+          "moreMenus": 4
+        },
+        {
+          "name": "세븐일레븐",
+          "floor": "1f-1b",
+          "loc": "1루 1층",
+          "note": "편의점"
+        },
+        {
+          "name": "소르베",
+          "floor": "1f-1b",
+          "loc": "1루 1층",
+          "menu": [
+            {
+              "name": "버터떡(3개)",
+              "price": 7000
+            },
+            {
+              "name": "밀크아이스 + 버터떡",
+              "price": 10000
+            },
+            {
+              "name": "밀크 아이스",
+              "price": 3800
+            }
+          ],
+          "moreMenus": 1
+        },
+        {
+          "name": "알통떡강정",
+          "floor": "1f-1b",
+          "loc": "1루 1층",
+          "menu": [
+            {
+              "name": "알뽕떡강정",
+              "price": 20000
+            },
+            {
+              "name": "떡강정+맥주 500cc 세트",
+              "price": 24500
+            },
+            {
+              "name": "반반 떡강정",
+              "price": 21000
+            }
+          ],
+          "featured": true,
+          "featuredRank": 4,
+          "featuredNote": "알뽕떡강정 20,000원 — 1루 1층"
+        },
+        {
+          "name": "우이락 고추튀김",
+          "floor": "1f-1b",
+          "loc": "1루 1층",
+          "menu": [
+            {
+              "name": "오리지널 고추튀김",
+              "price": 13000
+            },
+            {
+              "name": "콘소메 고추튀김",
+              "price": 14000
+            },
+            {
+              "name": "양념·매운양념 고추튀김",
+              "price": 14000
+            }
+          ],
+          "moreMenus": 4,
+          "featured": true,
+          "featuredRank": 6,
+          "featuredNote": "오리지널 고추튀김 13,000원 — 1루 1층"
+        },
+        {
+          "name": "HABANERO",
+          "floor": "1f-1b",
+          "loc": "1루 1층",
+          "menu": [
+            {
+              "name": "포크타코 플레이트",
+              "price": 15000
+            },
+            {
+              "name": "비리아타코 플레이트",
+              "price": 15000
+            },
+            {
+              "name": "포크타코 콤보+음료",
+              "price": 16500
+            }
+          ],
+          "moreMenus": 3
+        },
+        {
+          "name": "BHC치킨",
+          "floor": "1f-c",
+          "loc": "중앙 1층",
+          "menu": [
+            {
+              "name": "반반세트(뿌링클+더블팝 or 골드킹+음료)",
+              "price": 27000
+            },
+            {
+              "name": "뿌링클",
+              "price": 25000
+            },
+            {
+              "name": "더블팝",
+              "price": 25000
+            }
+          ],
+          "moreMenus": 4
+        },
+        {
+          "name": "더 비어배트(생맥주)",
+          "floor": "1f-c",
+          "loc": "중앙 1층",
+          "menu": [
+            {
+              "name": "생맥주 500mL",
+              "price": 5000
+            },
+            {
+              "name": "자몽맥주 500mL",
+              "price": 6500
+            },
+            {
+              "name": "비어배트",
+              "price": 30000
+            }
+          ],
+          "moreMenus": 4
+        },
+        {
+          "name": "세븐일레븐",
+          "floor": "1f-c",
+          "loc": "중앙 1층",
+          "note": "편의점"
+        },
+        {
+          "name": "알통떡강정",
+          "floor": "1f-c",
+          "loc": "중앙 1층",
+          "menu": [
+            {
+              "name": "알뽕떡강정",
+              "price": 20000
+            },
+            {
+              "name": "떡강정+맥주 500cc 세트",
+              "price": 24500
+            },
+            {
+              "name": "반반 떡강정",
+              "price": 21000
+            }
+          ]
+        },
+        {
+          "name": "북촌손만두",
+          "floor": "1f-3b",
+          "loc": "3루 1층 · 115블럭 복도",
+          "menu": [
+            {
+              "name": "튀김만두",
+              "price": 11000
+            },
+            {
+              "name": "다이노세트(피/비빔냉면+짬뽕만두)",
+              "price": 17000
+            },
+            {
+              "name": "디노세트(피/비빔냉면+새끼튀김만두)",
+              "price": 21000
+            }
+          ],
+          "moreMenus": 3,
+          "featured": true,
+          "featuredRank": 5,
+          "featuredNote": "다이노세트 17,000원 — 3루 1층 115블럭 복도"
+        },
+        {
+          "name": "노랑통닭",
+          "floor": "1f-3b",
+          "loc": "3루 1층",
+          "menu": [
+            {
+              "name": "순살 후라이드 치킨",
+              "price": 25000
+            },
+            {
+              "name": "순살 양념치킨",
+              "price": 26000
+            },
+            {
+              "name": "순살 마늘치킨",
+              "price": 26000
+            }
+          ],
+          "moreMenus": 3
+        },
+        {
+          "name": "반올림피자",
+          "floor": "1f-3b",
+          "loc": "3루 1층",
+          "menu": [
+            {
+              "name": "더블페퍼로니",
+              "price": 19900
+            },
+            {
+              "name": "체다치즈후라이",
+              "price": 20900
+            },
+            {
+              "name": "고구마올림",
+              "price": 20900
+            }
+          ],
+          "moreMenus": 4
+        },
+        {
+          "name": "더 비어배트(생맥주)",
+          "floor": "1f-3b",
+          "loc": "3루 1층",
+          "menu": [
+            {
+              "name": "생맥주 500mL",
+              "price": 5000
+            },
+            {
+              "name": "자몽맥주 500mL",
+              "price": 6500
+            },
+            {
+              "name": "비어배트",
+              "price": 30000
+            }
+          ],
+          "moreMenus": 4
+        },
+        {
+          "name": "세븐일레븐",
+          "floor": "1f-3b",
+          "loc": "3루 1층",
+          "note": "편의점"
+        },
+        {
+          "name": "스타벅스",
+          "floor": "1f-3b",
+          "loc": "3루 1층",
+          "note": "카페 (메뉴 가격 미등록)"
+        },
+        {
+          "name": "스테이션",
+          "floor": "1f-3b",
+          "loc": "3루 1층",
+          "menu": [
+            {
+              "name": "크림새우",
+              "price": 18000
+            },
+            {
+              "name": "칠리새우",
+              "price": 18000
+            },
+            {
+              "name": "생맥주",
+              "price": 5000
+            }
+          ],
+          "featured": true,
+          "featuredRank": 8,
+          "featuredNote": "크림새우 18,000원 · 생맥주 5,000원 — 3루 1층"
+        },
+        {
+          "name": "코아양과",
+          "floor": "1f-3b",
+          "loc": "3루 1층",
+          "menu": [
+            {
+              "name": "상하이 버터떡(3p)",
+              "price": 7000
+            },
+            {
+              "name": "밀크셰이크",
+              "price": 6000
+            },
+            {
+              "name": "단디 솔티드 쿠키",
+              "price": 2500
+            }
+          ],
+          "moreMenus": 2,
+          "featured": true,
+          "featuredRank": 2,
+          "featuredNote": "창원 40년 전통 베이커리 — 상하이 버터떡 7,000원 · 밀크셰이크 6,000원"
+        },
+        {
+          "name": "호남원조식당",
+          "floor": "1f-3b",
+          "loc": "3루 1층",
+          "menu": [
+            {
+              "name": "호남무침회 세트",
+              "price": 21000
+            },
+            {
+              "name": "납작만두 단품",
+              "price": 5000
+            },
+            {
+              "name": "생맥주",
+              "price": 5000
+            }
+          ]
+        },
+        {
+          "name": "BHC치킨",
+          "floor": "2f",
+          "loc": "2층",
+          "menu": [
+            {
+              "name": "반반세트(뿌링클+더블팝 or 골드킹+음료)",
+              "price": 27000
+            },
+            {
+              "name": "뿌링클",
+              "price": 25000
+            },
+            {
+              "name": "더블팝",
+              "price": 25000
+            }
+          ],
+          "moreMenus": 4
+        },
+        {
+          "name": "공룡상회",
+          "floor": "2f",
+          "loc": "2층",
+          "menu": [
+            {
+              "name": "DINOS BEER",
+              "price": 6000
+            },
+            {
+              "name": "DINOS COFFEE",
+              "price": 4500
+            },
+            {
+              "name": "마라꼬치 모둠꼬치 SET",
+              "price": 15000
+            }
+          ],
+          "moreMenus": 4,
+          "featured": true,
+          "featuredRank": 3,
+          "featuredNote": "DINOS BEER 6,000원 · 마라꼬치 모둠꼬치 SET 15,000원"
+        },
+        {
+          "name": "세븐일레븐",
+          "floor": "2f",
+          "loc": "2층",
+          "note": "편의점"
+        },
+        {
+          "name": "스타벅스",
+          "floor": "2f",
+          "loc": "2층",
+          "note": "카페 (메뉴 가격 미등록)"
+        },
+        {
+          "name": "버터구이오징어",
+          "floor": "2f",
+          "loc": "2층",
+          "menu": [
+            {
+              "name": "버터귀족오징어",
+              "price": 7000
+            },
+            {
+              "name": "생맥주",
+              "price": 5000
+            }
+          ]
+        },
+        {
+          "name": "BHC치킨",
+          "floor": "of",
+          "loc": "외야 잔디석",
+          "menu": [
+            {
+              "name": "반반세트(뿌링클+더블팝 or 골드킹+음료)",
+              "price": 27000
+            },
+            {
+              "name": "뿌링클",
+              "price": 25000
+            },
+            {
+              "name": "더블팝",
+              "price": 25000
+            }
+          ],
+          "moreMenus": 4
+        },
+        {
+          "name": "만재네",
+          "floor": "of",
+          "loc": "외야 잔디석",
+          "menu": [
+            {
+              "name": "추가 삼겹살(500g)",
+              "price": 20000
+            },
+            {
+              "name": "추가 쌈야채",
+              "price": 3500
+            },
+            {
+              "name": "김치말이 국수",
+              "price": 7000
+            }
+          ],
+          "moreMenus": 5
+        },
+        {
+          "name": "브뤼셀프라이",
+          "floor": "of",
+          "loc": "외야 잔디석",
+          "menu": [
+            {
+              "name": "홈런 세트",
+              "price": 12600
+            },
+            {
+              "name": "안타 세트",
+              "price": 11600
+            },
+            {
+              "name": "2루타 세트",
+              "price": 11600
+            }
+          ],
+          "moreMenus": 2
+        },
+        {
+          "name": "상하이마라꼬치",
+          "floor": "of",
+          "loc": "외야 잔디석",
+          "menu": [
+            {
+              "name": "시그니처 모둠꼬치",
+              "price": 15000
+            },
+            {
+              "name": "2인 모둠꼬치",
+              "price": 20000
+            },
+            {
+              "name": "시그니처 SET (+500ml 음료)",
+              "price": 16500
+            }
+          ],
+          "moreMenus": 1
+        },
+        {
+          "name": "더 비어배트(생맥주)",
+          "floor": "of",
+          "loc": "외야 잔디석",
+          "menu": [
+            {
+              "name": "생맥주 500mL",
+              "price": 5000
+            },
+            {
+              "name": "자몽맥주 500mL",
+              "price": 6500
+            },
+            {
+              "name": "비어배트",
+              "price": 30000
+            }
+          ],
+          "moreMenus": 4
+        },
+        {
+          "name": "수내닭꼬치",
+          "floor": "of",
+          "loc": "외야 잔디석",
+          "menu": [
+            {
+              "name": "떡닭꼬치",
+              "price": 5500
+            },
+            {
+              "name": "파닭꼬치",
+              "price": 5500
+            }
+          ]
+        },
+        {
+          "name": "요거트월드",
+          "floor": "of",
+          "loc": "외야 잔디석",
+          "menu": [
+            {
+              "name": "두바이 MVP 월드",
+              "price": 16000
+            },
+            {
+              "name": "두바이 빅토리 월드",
+              "price": 14500
+            },
+            {
+              "name": "베리월드 승요컵",
+              "price": 6500
+            }
+          ],
+          "moreMenus": 2
+        }
+      ],
+      "seatViewUrl": "https://myseatcheck.com/%ec%b0%bd%ec%9b%90-nc%ed%8c%8c%ed%81%ac-2/",
+      "foodUrl": "https://myseatcheck.com/%ec%b0%bd%ec%9b%90nc%ed%8c%8c%ed%81%ac-%eb%a8%b9%ea%b1%b0%eb%a6%ac/",
+      "priceAsOf": "2026 시즌 메뉴판 기준"
     },
     {
       "id": "sajik",
@@ -1112,61 +7249,770 @@
         {
           "id": "1b",
           "label": "1루 홈",
-          "tip": "1루 내야 지정석 — 롯데 홈 응원석 쪽"
+          "tip": "1루 내야 지정석 — 2층 1루에 가온밀면·남도포차·땅땅치킨·밀락당·반할크림새우",
+          "floor": "2f-1b"
         },
         {
           "id": "c",
           "label": "중앙",
-          "tip": "중앙 테이블석 — 그라운드 정면"
+          "tip": "중앙 테이블석 — 3층 중앙에 박수식당·버거샵·포도X베이커스·트레져스커피",
+          "floor": "3f-c"
         },
         {
           "id": "3b",
           "label": "3루 원정",
-          "tip": "3루 내야 지정석 — 한화 원정석은 3루 쪽"
+          "tip": "3루 내야 지정석 — 2층 3루에 계란빵클럽·다리집·보영만두 · 3층 3루에 심바다·스테프핫도그",
+          "floor": "2f-3b"
         },
         {
           "id": "of",
           "label": "외야",
-          "tip": "외야 지정석 — 마음 편한 외야 뷰"
-        }
-      ],
-      "foods": [
-        {
-          "name": "박수식당 한우 육회 · 탕탕이",
-          "note": "2026 판매 1위 · 조기 매진이 잦아요"
-        },
-        {
-          "name": "송헌집 숯불 소시지",
-          "note": ""
-        },
-        {
-          "name": "반할크림새우 크림새우",
-          "note": "16,000원"
-        },
-        {
-          "name": "가온밀면 · 다리집 밀면",
-          "note": ""
-        },
-        {
-          "name": "심바다 컵물회",
-          "note": "16,000원"
+          "tip": "외야 지정석 — 2층 3루 외야(보영만두·불독스테이크)·2층 1루 외야(코카모메·상하이마라꼬치)",
+          "floor": "2f-3b-of"
         }
       ],
       "links": [
         {
-          "label": "자리어때 야구장 시야",
-          "url": "https://myseatcheck.com/baseball/"
+          "label": "🪑 자리어때 사직 좌석 시야",
+          "url": "https://myseatcheck.com/%eb%b6%80%ec%82%b0-%ec%82%ac%ec%a7%81%ec%95%bc%ea%b5%ac%ec%9e%a5/"
         },
         {
-          "label": "🍗 롯데자이언츠 앱 (Android)",
+          "label": "🍽️ 자리어때 사직 먹거리",
+          "url": "https://myseatcheck.com/%eb%b6%80%ec%82%b0-%ec%82%ac%ec%a7%81%ec%95%bc%ea%b5%ac%ec%9e%a5-%eb%a8%b9%ea%b1%b0%eb%a6%ac/"
+        },
+        {
+          "label": "🌐 모바일 주문 바로가기 · 아임오더(imorder) QR오더",
+          "url": "https://www.imorder.co.kr/C0004"
+        },
+        {
+          "label": "📱 앱 설치 · 롯데자이언츠 통합 앱 (Android)",
           "url": "https://play.google.com/store/apps/details?hl=ko&id=com.giantsclub.gifan"
         },
         {
-          "label": "🍗 롯데자이언츠 앱 (iOS)",
+          "label": "📱 앱 설치 · 롯데자이언츠 통합 앱 (iOS)",
           "url": "https://apps.apple.com/kr/app/lotte-giants-%EB%A1%AF%EB%8D%B0%EC%9E%90%EC%9D%B4%EC%96%B8%EC%B8%A0-%ED%86%B5%ED%95%A9-%EB%AA%A8%EB%B0%94%EC%9D%BC%EC%95%B1/id1579615789"
         }
       ],
-      "qrOrder": "롯데자이언츠 통합 앱 픽업 주문 가능"
+      "qrOrder": "🌐 웹 모바일오더: 아임오더(imorder) QR오더 · 롯데자이언츠 통합 앱",
+      "floors": [
+        {
+          "id": "featured",
+          "label": "⭐ 대표먹거리"
+        },
+        {
+          "id": "all",
+          "label": "전체"
+        },
+        {
+          "id": "2f-1b",
+          "label": "2층 1루"
+        },
+        {
+          "id": "3f-1b",
+          "label": "3층 1루"
+        },
+        {
+          "id": "3f-c",
+          "label": "3층 중앙"
+        },
+        {
+          "id": "4f-c",
+          "label": "4층 중앙"
+        },
+        {
+          "id": "2f-3b",
+          "label": "2층 3루"
+        },
+        {
+          "id": "3f-3b",
+          "label": "3층 3루"
+        },
+        {
+          "id": "2f-3b-of",
+          "label": "2층 3루 외야"
+        },
+        {
+          "id": "2f-1b-of",
+          "label": "2층 1루 외야"
+        },
+        {
+          "id": "ext-1f",
+          "label": "1층 외부"
+        }
+      ],
+      "stores": [
+        {
+          "name": "가온밀면",
+          "floor": "2f-1b",
+          "loc": "2층 1루",
+          "menu": [
+            {
+              "name": "가온 든든세트 - 밀면",
+              "price": 15000
+            },
+            {
+              "name": "가온 든든세트 - 촉촉한 비빔면",
+              "price": 15000
+            },
+            {
+              "name": "밀면",
+              "price": 10500
+            }
+          ],
+          "moreMenus": 3,
+          "orderUrl": "https://www.imorder.co.kr/C0004",
+          "featured": true,
+          "featuredRank": 1,
+          "featuredNote": "부산 밀면 10,500원 · 가온 든든세트 15,000원 — 2층 1루"
+        },
+        {
+          "name": "남도포차",
+          "floor": "2f-1b",
+          "loc": "2층 1루",
+          "menu": [
+            {
+              "name": "부산어묵",
+              "price": 5500
+            },
+            {
+              "name": "매운어묵",
+              "price": 6000
+            },
+            {
+              "name": "순대",
+              "price": 6500
+            }
+          ],
+          "moreMenus": 15,
+          "orderUrl": "https://www.imorder.co.kr/C0004",
+          "featured": true,
+          "featuredRank": 4,
+          "featuredNote": "부산어묵 5,500원 · 분식세트 27,000원 — 2층 1루"
+        },
+        {
+          "name": "동래라거",
+          "floor": "2f-1b",
+          "loc": "2층 1루",
+          "menu": [
+            {
+              "name": "카스 500ml",
+              "price": 5000
+            },
+            {
+              "name": "아사히 500ml",
+              "price": 7500
+            },
+            {
+              "name": "갈매기 브루잉(부산라거) 500ml",
+              "price": 6000
+            }
+          ],
+          "moreMenus": 6,
+          "orderUrl": "https://www.imorder.co.kr/C0004"
+        },
+        {
+          "name": "땅땅치킨",
+          "floor": "2f-1b",
+          "loc": "2층 1루",
+          "menu": [
+            {
+              "name": "허브순살치킨",
+              "price": 24000
+            },
+            {
+              "name": "순살양념",
+              "price": 24000
+            },
+            {
+              "name": "매콤찹스",
+              "price": 23000
+            }
+          ],
+          "moreMenus": 5,
+          "orderUrl": "https://www.imorder.co.kr/C0004",
+          "featured": true,
+          "featuredRank": 8,
+          "featuredNote": "허브순살치킨 24,000원 — 2층 1루"
+        },
+        {
+          "name": "밀락당",
+          "floor": "2f-1b",
+          "loc": "2층 1루",
+          "menu": [
+            {
+              "name": "오리지널 메론빵",
+              "price": 3900
+            },
+            {
+              "name": "아이스크림 메론빵",
+              "price": 6000
+            },
+            {
+              "name": "홈런컵 아이스크림",
+              "price": 7000
+            }
+          ],
+          "moreMenus": 10,
+          "orderUrl": "https://www.imorder.co.kr/C0004",
+          "featured": true,
+          "featuredRank": 5,
+          "featuredNote": "오리지널 메론빵 3,900원 · 아이스크림 메론빵 6,000원"
+        },
+        {
+          "name": "세븐일레븐",
+          "floor": "2f-1b",
+          "loc": "2층 1루",
+          "note": "편의점"
+        },
+        {
+          "name": "파파존스",
+          "floor": "2f-1b",
+          "loc": "2층 1루",
+          "menu": [
+            {
+              "name": "수퍼 파파스 L",
+              "price": 29500
+            },
+            {
+              "name": "존스 페이버릿 L",
+              "price": 30500
+            },
+            {
+              "name": "페퍼로니 L",
+              "price": 26500
+            }
+          ],
+          "moreMenus": 11,
+          "orderUrl": "https://www.imorder.co.kr/C0004"
+        },
+        {
+          "name": "반할크림새우",
+          "floor": "2f-1b",
+          "loc": "2층 1루",
+          "menu": [
+            {
+              "name": "크림새우 보통맛(Mild)",
+              "price": 17000
+            },
+            {
+              "name": "크림새우 매운맛(Spicy)",
+              "price": 17000
+            },
+            {
+              "name": "크림새우 크리스피(Crispy)",
+              "price": 17000
+            }
+          ],
+          "featured": true,
+          "featuredRank": 6,
+          "featuredNote": "크림새우 17,000원 — 2층 1루"
+        },
+        {
+          "name": "크리스피크림도넛",
+          "floor": "2f-1b",
+          "loc": "2층 1루",
+          "menu": [
+            {
+              "name": "베이스볼 스위트 박스",
+              "price": 24400
+            },
+            {
+              "name": "(♥팬 감사제♥) 오리지널 글레이즈드 하프더즌(6개)",
+              "price": 10800
+            },
+            {
+              "name": "베이스볼 하프더즌 6입",
+              "price": 15600
+            }
+          ],
+          "moreMenus": 37,
+          "orderUrl": "https://www.imorder.co.kr/C0004"
+        },
+        {
+          "name": "다리집",
+          "floor": "3f-1b",
+          "loc": "3층 1루",
+          "menu": [
+            {
+              "name": "떡볶이",
+              "price": 6800
+            },
+            {
+              "name": "오징어후라이드",
+              "price": 17000
+            },
+            {
+              "name": "열무국수",
+              "price": 7000
+            }
+          ],
+          "moreMenus": 12,
+          "orderUrl": "https://www.imorder.co.kr/C0004"
+        },
+        {
+          "name": "동래라거",
+          "floor": "3f-1b",
+          "loc": "3층 1루",
+          "menu": [
+            {
+              "name": "캡콘 <투혼투지:네이비>",
+              "price": 15000
+            },
+            {
+              "name": "캡콘 <올드>",
+              "price": 15000
+            },
+            {
+              "name": "캡콘 <투혼투지:블랙>",
+              "price": 15000
+            }
+          ],
+          "moreMenus": 9,
+          "orderUrl": "https://www.imorder.co.kr/C0004"
+        },
+        {
+          "name": "정선수제닭강정",
+          "floor": "3f-1b",
+          "loc": "3층 1루",
+          "menu": [
+            {
+              "name": "정선 수제 닭강정 (중)",
+              "price": 16000
+            },
+            {
+              "name": "정선 수제 닭강정 (대)",
+              "price": 26000
+            },
+            {
+              "name": "정선 수제 후라이드 (중)",
+              "price": 16000
+            }
+          ],
+          "moreMenus": 4,
+          "orderUrl": "https://www.imorder.co.kr/C0004"
+        },
+        {
+          "name": "프루토프루타",
+          "floor": "3f-1b",
+          "loc": "3층 1루",
+          "menu": [
+            {
+              "name": "바나나 바닐라 아이스크림",
+              "price": 6800
+            },
+            {
+              "name": "멜론밀크쉐이크",
+              "price": 7800
+            },
+            {
+              "name": "망고스무디",
+              "price": 7800
+            }
+          ],
+          "moreMenus": 2,
+          "orderUrl": "https://www.imorder.co.kr/C0004"
+        },
+        {
+          "name": "포도X베이커스",
+          "floor": "3f-c",
+          "loc": "3층 중앙",
+          "menu": [
+            {
+              "name": "(과일모찌) 샤인머스캣 모찌",
+              "price": 5500
+            },
+            {
+              "name": "(과일모찌) 파인애플 모찌",
+              "price": 5500
+            },
+            {
+              "name": "(과일모찌) 멜론 모찌",
+              "price": 5500
+            }
+          ],
+          "moreMenus": 28,
+          "orderUrl": "https://www.imorder.co.kr/C0004"
+        },
+        {
+          "name": "버거샵",
+          "floor": "3f-c",
+          "loc": "3층 중앙",
+          "menu": [
+            {
+              "name": "한우 스매쉬 버거 2인 세트",
+              "price": 30800
+            },
+            {
+              "name": "칠리스 치즈스틱 세트",
+              "price": 15000
+            },
+            {
+              "name": "한우 스매쉬 버거",
+              "price": 9900
+            }
+          ],
+          "moreMenus": 9,
+          "orderUrl": "https://www.imorder.co.kr/C0004"
+        },
+        {
+          "name": "트레져스커피",
+          "floor": "3f-c",
+          "loc": "3층 중앙",
+          "menu": [
+            {
+              "name": "에너지 업 아메리카노 HOT",
+              "price": 6500
+            },
+            {
+              "name": "에너지 업 아메키라노 ICE",
+              "price": 6500
+            },
+            {
+              "name": "선라이즈 치어 아메리카노 HOT",
+              "price": 7000
+            }
+          ],
+          "moreMenus": 53,
+          "orderUrl": "https://www.imorder.co.kr/C0004"
+        },
+        {
+          "name": "박수식당",
+          "floor": "3f-c",
+          "loc": "3층 중앙",
+          "menu": [
+            {
+              "name": "한우육회김밥",
+              "price": 20000
+            },
+            {
+              "name": "한우육회",
+              "price": 19000
+            },
+            {
+              "name": "박수새우볼 <기본>",
+              "price": 16000
+            }
+          ],
+          "moreMenus": 5,
+          "orderUrl": "https://www.imorder.co.kr/C0004",
+          "featured": true,
+          "featuredRank": 2,
+          "featuredNote": "한우육회김밥 20,000원 · 박수새우볼 16,000원 — 3층 중앙"
+        },
+        {
+          "name": "송헌집",
+          "floor": "3f-c",
+          "loc": "3층 중앙",
+          "menu": [
+            {
+              "name": "숯불 소세지 세트 (2ea)",
+              "price": 12000
+            },
+            {
+              "name": "숯불 소세지 할인 세트 (3ea)",
+              "price": 18000
+            }
+          ],
+          "orderUrl": "https://www.imorder.co.kr/C0004"
+        },
+        {
+          "name": "세븐일레븐",
+          "floor": "3f-c",
+          "loc": "3층 중앙",
+          "note": "편의점"
+        },
+        {
+          "name": "계란빵클럽",
+          "floor": "2f-3b",
+          "loc": "2층 3루",
+          "menu": [
+            {
+              "name": "쌔리라 세트",
+              "price": 11000
+            },
+            {
+              "name": "무바라 세트",
+              "price": 8000
+            },
+            {
+              "name": "커플 세트",
+              "price": 14400
+            }
+          ],
+          "moreMenus": 17,
+          "orderUrl": "https://www.imorder.co.kr/C0004",
+          "featured": true,
+          "featuredRank": 7,
+          "featuredNote": "쌔리라 세트 11,000원 — 2층 3루"
+        },
+        {
+          "name": "다리집",
+          "floor": "2f-3b",
+          "loc": "2층 3루",
+          "menu": [
+            {
+              "name": "떡볶이",
+              "price": 6800
+            },
+            {
+              "name": "오징어후라이드",
+              "price": 17000
+            },
+            {
+              "name": "열무국수",
+              "price": 7000
+            }
+          ],
+          "moreMenus": 12,
+          "orderUrl": "https://www.imorder.co.kr/C0004"
+        },
+        {
+          "name": "보영만두",
+          "floor": "2f-3b",
+          "loc": "2층 3루",
+          "menu": [
+            {
+              "name": "세트 A",
+              "price": 25500
+            },
+            {
+              "name": "세트 B",
+              "price": 34000
+            },
+            {
+              "name": "군만두",
+              "price": 8500
+            }
+          ],
+          "moreMenus": 4,
+          "orderUrl": "https://www.imorder.co.kr/C0004"
+        },
+        {
+          "name": "세븐일레븐",
+          "floor": "2f-3b",
+          "loc": "2층 3루",
+          "note": "편의점"
+        },
+        {
+          "name": "땅땅치킨",
+          "floor": "3f-3b",
+          "loc": "3층 3루",
+          "menu": [
+            {
+              "name": "허브순살치킨",
+              "price": 24000
+            },
+            {
+              "name": "순살양념",
+              "price": 24000
+            },
+            {
+              "name": "매콤찹스",
+              "price": 23000
+            }
+          ],
+          "moreMenus": 5,
+          "orderUrl": "https://www.imorder.co.kr/C0004"
+        },
+        {
+          "name": "세븐일레븐",
+          "floor": "3f-3b",
+          "loc": "3층 3루",
+          "note": "편의점"
+        },
+        {
+          "name": "스테프핫도그",
+          "floor": "3f-3b",
+          "loc": "3층 3루",
+          "menu": [
+            {
+              "name": "홈런팩",
+              "price": 23500
+            },
+            {
+              "name": "안타팩",
+              "price": 22500
+            },
+            {
+              "name": "에코백팩",
+              "price": 21000
+            }
+          ],
+          "moreMenus": 28,
+          "orderUrl": "https://www.imorder.co.kr/C0004"
+        },
+        {
+          "name": "심바다",
+          "floor": "3f-3b",
+          "loc": "3층 3루",
+          "menu": [
+            {
+              "name": "컵물회",
+              "price": 16000
+            },
+            {
+              "name": "한우육회물회",
+              "price": 16000
+            },
+            {
+              "name": "자이언츠초밥(10P)",
+              "price": 18000
+            }
+          ],
+          "moreMenus": 11,
+          "orderUrl": "https://www.imorder.co.kr/C0004",
+          "featured": true,
+          "featuredRank": 3,
+          "featuredNote": "컵물회 16,000원 · 자이언츠초밥 18,000원 — 3층 3루"
+        },
+        {
+          "name": "남도포차",
+          "floor": "4f-c",
+          "loc": "4층 중앙",
+          "menu": [
+            {
+              "name": "부산어묵",
+              "price": 5500
+            },
+            {
+              "name": "매운어묵",
+              "price": 6000
+            },
+            {
+              "name": "순대",
+              "price": 6500
+            }
+          ],
+          "moreMenus": 15,
+          "orderUrl": "https://www.imorder.co.kr/C0004"
+        },
+        {
+          "name": "보영만두",
+          "floor": "2f-3b-of",
+          "loc": "2층 3루 외야",
+          "menu": [
+            {
+              "name": "세트 A",
+              "price": 25500
+            },
+            {
+              "name": "세트 B",
+              "price": 34000
+            },
+            {
+              "name": "군만두",
+              "price": 8500
+            }
+          ],
+          "moreMenus": 5,
+          "orderUrl": "https://www.imorder.co.kr/C0004"
+        },
+        {
+          "name": "불독스테이크",
+          "floor": "2f-3b-of",
+          "loc": "2층 3루 외야 · 723 게이트",
+          "menu": [
+            {
+              "name": "포테이토 스테이크(샐러드·야채 제외)",
+              "price": 17500
+            }
+          ]
+        },
+        {
+          "name": "코카모메",
+          "floor": "2f-1b-of",
+          "loc": "2층 1루 외야",
+          "menu": [
+            {
+              "name": "코카모메 세트B (모밀)",
+              "price": 24000
+            },
+            {
+              "name": "장어텐동",
+              "price": 15000
+            },
+            {
+              "name": "코카모메텐동",
+              "price": 11500
+            }
+          ],
+          "moreMenus": 5,
+          "orderUrl": "https://www.imorder.co.kr/C0004"
+        },
+        {
+          "name": "상하이마라꼬치",
+          "floor": "2f-1b-of",
+          "loc": "2층 1루 외야",
+          "menu": [
+            {
+              "name": "눈꽃 망고빙수",
+              "price": 13000
+            },
+            {
+              "name": "눈꽃딸기빙수",
+              "price": 13000
+            },
+            {
+              "name": "홈런 망고딸기빙수",
+              "price": 14000
+            }
+          ],
+          "moreMenus": 7,
+          "orderUrl": "https://www.imorder.co.kr/C0004"
+        },
+        {
+          "name": "땅땅치킨",
+          "floor": "ext-1f",
+          "loc": "1층 외부",
+          "menu": [
+            {
+              "name": "비어팝",
+              "price": 14000
+            },
+            {
+              "name": "허브순살치킨",
+              "price": 24000
+            },
+            {
+              "name": "순살양념",
+              "price": 24000
+            }
+          ],
+          "moreMenus": 7,
+          "orderUrl": "https://www.imorder.co.kr/C0004"
+        },
+        {
+          "name": "세븐일레븐",
+          "floor": "ext-1f",
+          "loc": "1층 외부",
+          "note": "편의점"
+        },
+        {
+          "name": "스탠브루",
+          "floor": "ext-1f",
+          "loc": "1층 외부",
+          "menu": [
+            {
+              "name": "딥브루라떼(16oz)",
+              "price": 4000
+            },
+            {
+              "name": "밀크브루",
+              "price": 4500
+            },
+            {
+              "name": "스탠브루 티라미수",
+              "price": 5400
+            }
+          ],
+          "moreMenus": 42
+        }
+      ],
+      "seatViewUrl": "https://myseatcheck.com/%eb%b6%80%ec%82%b0-%ec%82%ac%ec%a7%81%ec%95%bc%ea%b5%ac%ec%9e%a5/",
+      "foodUrl": "https://myseatcheck.com/%eb%b6%80%ec%82%b0-%ec%82%ac%ec%a7%81%ec%95%bc%ea%b5%ac%ec%9e%a5-%eb%a8%b9%ea%b1%b0%eb%a6%ac/",
+      "orderUrl": "https://www.imorder.co.kr/C0004",
+      "orderName": "아임오더(imorder) QR오더",
+      "priceAsOf": "QR오더 2026-10-15 기준"
     }
   ]
 }
